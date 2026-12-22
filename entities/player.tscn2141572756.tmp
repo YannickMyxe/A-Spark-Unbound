@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://bf0yyk2f3hxv7"]
+
+[ext_resource type="Script" uid="uid://dev0qnj2ywtv4" path="res://entities/player.gd" id="1_gb1tc"]
+[ext_resource type="Texture2D" uid="uid://3g1i63m0bg3j" path="res://icon.svg" id="1_tcnsb"]
+[ext_resource type="Script" uid="uid://bh2d1068a1mi8" path="res://scripts/components/input_component.gd" id="3_taegk"]
+[ext_resource type="Script" uid="uid://il8v1ulw187x" path="res://scripts/components/health_component.gd" id="3_xd3k7"]
+[ext_resource type="Script" uid="uid://ui57to8slja3" path="res://scripts/components/movement_component.gd" id="4_kee72"]
+[ext_resource type="Script" uid="uid://c0pu3wq4dilrp" path="res://scripts/states/player/player_state_machine.gd" id="6_6nm46"]
+[ext_resource type="Script" uid="uid://cc6hbgft48ov8" path="res://scripts/states/player/player_idle_state.gd" id="7_ef06p"]
+[ext_resource type="Script" uid="uid://ccx14bh7cjhr0" path="res://scripts/states/player/player_move_state.gd" id="8_i623q"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tcnsb"]
+size = Vector2(123, 124)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ypkcv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_tcnsb")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=2106279596]
+script = ExtResource("1_gb1tc")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1726701518]
+position = Vector2(0, -65)
+shape = SubResource("RectangleShape2D_tcnsb")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1851368441]
+position = Vector2(0, -65)
+sprite_frames = SubResource("SpriteFrames_ypkcv")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=2115453697]
+unique_name_in_owner = true
+script = ExtResource("3_xd3k7")
+max_health = 100.0
+metadata/_custom_type_script = "uid://il8v1ulw187x"
+
+[node name="InputComponent" type="Node" parent="." unique_id=699645191]
+unique_name_in_owner = true
+script = ExtResource("3_taegk")
+metadata/_custom_type_script = "uid://bh2d1068a1mi8"
+
+[node name="MovementComponent" type="Node" parent="." unique_id=1987718707 node_paths=PackedStringArray("body", "model")]
+unique_name_in_owner = true
+script = ExtResource("4_kee72")
+body = NodePath("..")
+model = NodePath("../AnimatedSprite2D")
+metadata/_custom_type_script = "uid://ui57to8slja3"
+
+[node name="PlayerStateMachine" type="Node" parent="." unique_id=900135100 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("6_6nm46")
+initial_state = NodePath("Idle")
+metadata/_custom_type_script = "uid://c0pu3wq4dilrp"
+
+[node name="Idle" type="Node" parent="PlayerStateMachine" unique_id=1440940286 node_paths=PackedStringArray("moveState")]
+script = ExtResource("7_ef06p")
+moveState = NodePath("../Move")
+metadata/_custom_type_script = "uid://cnape8mvuwrcm"
+
+[node name="Move" type="Node" parent="PlayerStateMachine" unique_id=1788601518 node_paths=PackedStringArray("idleState")]
+script = ExtResource("8_i623q")
+idleState = NodePath("../Idle")
+metadata/_custom_type_script = "uid://cnape8mvuwrcm"

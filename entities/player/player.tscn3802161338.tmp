@@ -1,0 +1,120 @@
+[gd_scene format=3 uid="uid://bf0yyk2f3hxv7"]
+
+[ext_resource type="Script" uid="uid://dev0qnj2ywtv4" path="res://entities/player/player.gd" id="1_gb1tc"]
+[ext_resource type="Texture2D" uid="uid://dlck5b0oimt7v" path="res://assets/textures/player.png" id="2_a1qjk"]
+[ext_resource type="Script" uid="uid://bh2d1068a1mi8" path="res://scripts/components/input_component.gd" id="3_taegk"]
+[ext_resource type="Script" uid="uid://il8v1ulw187x" path="res://scripts/components/health_component.gd" id="3_xd3k7"]
+[ext_resource type="Script" uid="uid://ui57to8slja3" path="res://scripts/components/movement_component.gd" id="4_kee72"]
+[ext_resource type="Script" uid="uid://c0pu3wq4dilrp" path="res://scripts/states/player/player_state_machine.gd" id="6_6nm46"]
+[ext_resource type="Script" uid="uid://cc6hbgft48ov8" path="res://scripts/states/player/player_idle_state.gd" id="7_ef06p"]
+[ext_resource type="Script" uid="uid://ccx14bh7cjhr0" path="res://scripts/states/player/player_move_state.gd" id="8_i623q"]
+[ext_resource type="Script" uid="uid://da0hhwrydoxxn" path="res://scripts/states/player/player_dash_state.gd" id="9_ef06p"]
+[ext_resource type="Script" uid="uid://bnwt0dqh1unsi" path="res://scripts/components/abilities/dash_component.gd" id="10_tjdhl"]
+[ext_resource type="Script" uid="uid://dkcds8sm4l5ch" path="res://scripts/components/hurtbox_component.gd" id="11_x08pd"]
+[ext_resource type="PackedScene" uid="uid://j2cdorbkee34" path="res://entities/weapons/WeaponSword.tscn" id="12_a1qjk"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ypkcv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_a1qjk")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tcnsb"]
+size = Vector2(64, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(59, 58)
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=2106279596]
+script = ExtResource("1_gb1tc")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1851368441]
+position = Vector2(0, -32)
+scale = Vector2(0.4, 0.4)
+sprite_frames = SubResource("SpriteFrames_ypkcv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1726701518]
+visible = false
+position = Vector2(0, -32)
+shape = SubResource("RectangleShape2D_tcnsb")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=2115453697]
+unique_name_in_owner = true
+script = ExtResource("3_xd3k7")
+max_health = 100.0
+metadata/_custom_type_script = "uid://il8v1ulw187x"
+
+[node name="InputComponent" type="Node" parent="." unique_id=699645191]
+unique_name_in_owner = true
+script = ExtResource("3_taegk")
+metadata/_custom_type_script = "uid://bh2d1068a1mi8"
+
+[node name="MovementComponent" type="Node" parent="." unique_id=1987718707 node_paths=PackedStringArray("body", "model", "coyote_time")]
+unique_name_in_owner = true
+script = ExtResource("4_kee72")
+body = NodePath("..")
+model = NodePath("../AnimatedSprite2D")
+coyote_time = NodePath("../CoyoteTimer")
+metadata/_custom_type_script = "uid://ui57to8slja3"
+
+[node name="PlayerStateMachine" type="Node" parent="." unique_id=900135100 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("6_6nm46")
+initial_state = NodePath("Idle")
+metadata/_custom_type_script = "uid://c0pu3wq4dilrp"
+
+[node name="Idle" type="Node" parent="PlayerStateMachine" unique_id=1440940286 node_paths=PackedStringArray("moveState", "dashState", "dashAbility")]
+script = ExtResource("7_ef06p")
+moveState = NodePath("../Move")
+dashState = NodePath("../Dash")
+dashAbility = NodePath("../../DashAbilityComponent")
+metadata/_custom_type_script = "uid://cnape8mvuwrcm"
+
+[node name="Move" type="Node" parent="PlayerStateMachine" unique_id=1788601518 node_paths=PackedStringArray("idleState")]
+script = ExtResource("8_i623q")
+idleState = NodePath("../Idle")
+metadata/_custom_type_script = "uid://cnape8mvuwrcm"
+
+[node name="Dash" type="Node" parent="PlayerStateMachine" unique_id=943542126 node_paths=PackedStringArray("idleState", "moveState", "dashAbility")]
+script = ExtResource("9_ef06p")
+idleState = NodePath("../Idle")
+moveState = NodePath("../Move")
+dashAbility = NodePath("../../DashAbilityComponent")
+metadata/_custom_type_script = "uid://cnape8mvuwrcm"
+
+[node name="DashAbilityComponent" type="Node" parent="." unique_id=1963820441 node_paths=PackedStringArray("body", "cooldown")]
+unique_name_in_owner = true
+script = ExtResource("10_tjdhl")
+body = NodePath("..")
+cooldown = NodePath("DashTimer")
+unlocked = true
+metadata/_custom_type_script = "uid://bnwt0dqh1unsi"
+
+[node name="DashTimer" type="Timer" parent="DashAbilityComponent" unique_id=1513569833]
+wait_time = 0.5
+one_shot = true
+
+[node name="CoyoteTimer" type="Timer" parent="." unique_id=918274488]
+wait_time = 0.3
+one_shot = true
+
+[node name="HurtboxComponent" type="Area2D" parent="." unique_id=5280963]
+unique_name_in_owner = true
+collision_layer = 512
+collision_mask = 3
+script = ExtResource("11_x08pd")
+metadata/_custom_type_script = "uid://dkcds8sm4l5ch"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent" unique_id=1947972841]
+position = Vector2(0, -32)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="WeaponSword" parent="." unique_id=707341829 instance=ExtResource("12_a1qjk")]
+unique_name_in_owner = true
+position = Vector2(37, -25)
+scale = Vector2(0.27999967, 0.27999967)

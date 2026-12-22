@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://dooqgtmqt48wn"]
+
+[ext_resource type="Script" uid="uid://c6p2lehvlh8hu" path="res://entities/Enemies/enemy_prototype.gd" id="1_1v1x1"]
+[ext_resource type="Texture2D" uid="uid://3g1i63m0bg3j" path="res://icon.svg" id="1_twrb3"]
+[ext_resource type="Script" uid="uid://dkcds8sm4l5ch" path="res://scripts/components/hurtbox_component.gd" id="2_eqxyc"]
+[ext_resource type="Script" uid="uid://d3mdpakaxxntk" path="res://scripts/components/hitbox_component.gd" id="3_ydbok"]
+[ext_resource type="Script" uid="uid://il8v1ulw187x" path="res://scripts/components/health_component.gd" id="4_eqxyc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8cidv"]
+size = Vector2(146.66675, 140)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7guym"]
+size = Vector2(100, 93.33325)
+
+[node name="enemy_prototype" type="Node2D" unique_id=1820739268 node_paths=PackedStringArray("health", "hurtbox")]
+script = ExtResource("1_1v1x1")
+health = NodePath("HealthComponent")
+hurtbox = NodePath("Sprite2D/HurtboxComponent")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1168015984]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("1_twrb3")
+
+[node name="HurtboxComponent" type="Area2D" parent="Sprite2D" unique_id=1108229412]
+collision_layer = 2
+script = ExtResource("2_eqxyc")
+metadata/_custom_type_script = "uid://dkcds8sm4l5ch"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/HurtboxComponent" unique_id=834962194]
+visible = false
+shape = SubResource("RectangleShape2D_8cidv")
+
+[node name="HitboxComponent" type="Area2D" parent="Sprite2D" unique_id=1849830645]
+collision_layer = 0
+collision_mask = 512
+script = ExtResource("3_ydbok")
+damage = 10.0
+metadata/_custom_type_script = "uid://d3mdpakaxxntk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/HitboxComponent" unique_id=1957198532]
+shape = SubResource("RectangleShape2D_7guym")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=278771079]
+script = ExtResource("4_eqxyc")
+max_health = 10.0
+metadata/_custom_type_script = "uid://il8v1ulw187x"

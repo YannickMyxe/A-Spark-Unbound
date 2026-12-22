@@ -1,0 +1,148 @@
+[gd_scene format=3 uid="uid://j2cdorbkee34"]
+
+[ext_resource type="Script" uid="uid://t21h0syxxw0c" path="res://entities/weapons/weapon_sword.gd" id="1_gpaue"]
+[ext_resource type="Texture2D" uid="uid://w0so177r1a4w" path="res://assets/textures/sword.png" id="1_h3iq7"]
+[ext_resource type="Script" uid="uid://d3mdpakaxxntk" path="res://scripts/components/hitbox_component.gd" id="2_h3iq7"]
+
+[sub_resource type="Animation" id="Animation_h3iq7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HitboxComponent/CollisionShape2D:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_gpaue"]
+resource_name = "swing"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.23333333, 0.56666666, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(41, -67.00001), Vector2(73, -72), Vector2(65, 43)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.23333333, 0.56666666, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.5601245, 1.1248851, 1.8706064]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HitboxComponent/CollisionShape2D:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.23333333, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
+}
+
+[sub_resource type="Animation" id="Animation_dft3u"]
+resource_name = "swing_reset"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(65, 43), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.8706064, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dft3u"]
+_data = {
+&"RESET": SubResource("Animation_h3iq7"),
+&"swing": SubResource("Animation_gpaue"),
+&"swing_reset": SubResource("Animation_dft3u")
+}
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4v7s"]
+radius = 63.0
+height = 208.0
+
+[node name="WeaponSword" type="Node2D" unique_id=707341829 node_paths=PackedStringArray("animation", "hitbox", "shape")]
+script = ExtResource("1_gpaue")
+damage = 5.75
+animation = NodePath("AnimationPlayer")
+hitbox = NodePath("HitboxComponent")
+shape = NodePath("HitboxComponent/CollisionShape2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=992784528]
+texture = ExtResource("1_h3iq7")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=677370116]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_dft3u")
+
+[node name="HitboxComponent" type="Area2D" parent="." unique_id=1537743885]
+unique_name_in_owner = true
+position = Vector2(28, -32)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("2_h3iq7")
+metadata/_custom_type_script = "uid://d3mdpakaxxntk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent" unique_id=159339456]
+unique_name_in_owner = true
+position = Vector2(50, 25)
+shape = SubResource("CapsuleShape2D_g4v7s")
