@@ -7,15 +7,25 @@ class_name PlayerDashState extends State
 @export var dashAbility : DashAbilityComponent
 
 func _ready() -> void:
-	dashAbility.cooldownEnded.connect(stop)
+	dashAbility.dash_finished.connect(stop)
 
 func enterState() -> void:
-	print("Entering dash state")
 	dashAbility.activate()
 	movementComponent.allow_movement = false
-	dashAbility.start_dash(inputComponent.move_dir)
+	
+	var dash_direction = inputComponent.move_dir
+	
+	# Check if the the player is basically standing still
+	if dash_direction.is_zero_approx():
+		# If so, move the player into its looking direction
+		if movementComponent.lookDirection[0] == MovementComponent.LookDirectionHorizontal.LEFT:
+			dash_direction = Vector2.LEFT
+		else:
+			dash_direction = Vector2.RIGHT
+	
+	dashAbility.start_dash(dash_direction)
 
-func update(_delta: float) -> void:
+func physics_update(_delta: float) -> void:
 	dashAbility.update_dash(_delta)
 	pass
 	

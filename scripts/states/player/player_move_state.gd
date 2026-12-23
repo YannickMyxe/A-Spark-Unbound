@@ -4,7 +4,7 @@ class_name PlayerMoveState extends State
 @export var idleState: State
 @export var dashState: State
 
-func update(_delta: float) -> void:
+func physics_update(_delta: float) -> void:
 	if inputComponent.move_dir == Vector2.ZERO:
 		switchState(idleState)
 		pass
