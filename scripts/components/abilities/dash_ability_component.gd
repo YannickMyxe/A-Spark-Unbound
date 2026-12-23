@@ -14,12 +14,16 @@ var is_dashing: bool = false
 func start_dash(direction: Vector2) -> void:
 	if is_dashing:
 		return # Do not start a new dash while a dash is already active
+
+	# Discard vertical input
+	direction.y = 0.0 
 	
+	# Set to the facing direction if no horizontal velocity is detected
+	if is_zero_approx(direction.x):
+		direction = movement_component.facing_direction_vector()
+
 	is_dashing = true
 	dash_timer = dash_duration
-
-	# Clamp the y velocity for a horizontal dash
-	direction.y = 0.0 
 	
 	var dashVelocity := (
 		direction.normalized() * dash_speed * dash_speed_multiplier
