@@ -6,14 +6,17 @@ class_name PlayerIdleState extends State
 @export var dashAbility: AbilityWithCooldownComponent
 
 func physics_update(_delta: float) -> void:
-	if inputComponent.move_dir != Vector2.ZERO:
-		SwitchState.emit(moveState)
-		return
-	
+	# Keep Dash a higher priority than move
 	if inputComponent.dash_pressed:
 		if dashAbility.canActivate():
 			SwitchState.emit(dashState)
 			return
+	
+	if inputComponent.move_dir != Vector2.ZERO:
+		SwitchState.emit(moveState)
+		return
+	
+	
 
 func getName() -> String:
 	return "PlayerIdleState"
