@@ -13,19 +13,13 @@ func setHealth(new_hp: float) -> void:
 	health = new_hp
 
 func damage(damage_amount: float) -> void:
-	health -= damage_amount
+	health = clampf(health - damage_amount, 0.0, max_health)
 	_emit()
-	
 	if !isAlive():
 		dead.emit()
 
 func heal(heal_amount: float) -> void:
-	health += heal_amount
-	
-	# Clamp health to max hp
-	if (health > max_health):
-		health = max_health
-	
+	health = clampf(health + heal_amount, 0.0, max_health)
 	_emit()
 
 func isAlive() -> bool: 
