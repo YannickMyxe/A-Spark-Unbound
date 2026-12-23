@@ -11,12 +11,11 @@ func physics_update(_delta: float) -> void:
 		if dashAbility.canActivate():
 			SwitchState.emit(dashState)
 			return
-	
+
 	if inputComponent.move_dir != Vector2.ZERO:
 		SwitchState.emit(moveState)
 		return
-	
-	
+
 
 func getName() -> String:
 	return "PlayerIdleState"

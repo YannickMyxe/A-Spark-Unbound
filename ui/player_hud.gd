@@ -1,7 +1,7 @@
 class_name PlayerHud extends Control
 
 @export var player: Player
-@onready var progressBar : TextureProgressBar = %HpBar
+@onready var progressBar: TextureProgressBar = %HpBar
 
 func _ready() -> void:
 	player.health.health_changed.connect(_onHealthChange)
