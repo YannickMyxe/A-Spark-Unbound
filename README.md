@@ -74,7 +74,7 @@ communicating with them after their awakening.
 
 The player was created during the final conflict before the Great Collapse. The Scientist who created them recognised
 that the World Heart was failing and developed a special core with unusually high capacity and compatibility with dark
-energy. The player was originally assigned the purpose of preserving the world, but the Traveler later removed that
+energy. The player was originally assigned the purpose of preserving the world, but the Wayfinder later removed that
 binding and hid them away from the Reaper. The player therefore begins the present-day journey without the purpose for
 which they were created.
 
@@ -83,14 +83,14 @@ the beings living in it.
 
 ## 1.1 Design pillars
 
-| Pillar                    | Player promise                                                              | Design implication                                                                                                                      |
-|---------------------------|-----------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------|
-| Precision combat          | Victory comes from reading enemies and executing well.                      | Dodge, parry, interrupt, projectile interaction, stagger windows and readable boss patterns matter more than raw statistics.            |
-| Build freedom             | Players can create distinctive and unconventional loadouts.                 | Shell, core and weapon modifications interact through capacity limits and optional synergies.                                           |
-| Meaningful exploration    | Curiosity leads to abilities, upgrades, shortcuts, lore and changed routes. | Movement abilities gate critical routes; weapons can help with exploration but are never mandatory for critical progression.            |
-| An evolving world         | The world reacts to major events.                                           | Boss victories, facility changes, corruption and quests can alter NPCs, enemies, routes and services.                                   |
-| Mystery through discovery | The world does not explain itself immediately.                              | Memories, environments, NPC testimony, records and contradictions gradually reveal the collapse, the World Heart, the Traveler and Eva. |
-| Identity and purpose      | The player can choose what they become.                                     | Robot purpose-bindings, the player's removed purpose and the endings all explore autonomy, control and responsibility.                  |
+| Pillar                    | Player promise                                                              | Design implication                                                                                                                       |
+|---------------------------|-----------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------|
+| Precision combat          | Victory comes from reading enemies and executing well.                      | Dodge, parry, interrupt, projectile interaction, stagger windows and readable boss patterns matter more than raw statistics.             |
+| Build freedom             | Players can create distinctive and unconventional loadouts.                 | Shell, core and weapon modifications interact through capacity limits and optional synergies.                                            |
+| Meaningful exploration    | Curiosity leads to abilities, upgrades, shortcuts, lore and changed routes. | Movement abilities gate critical routes; weapons can help with exploration but are never mandatory for critical progression.             |
+| An evolving world         | The world reacts to major events.                                           | Boss victories, facility changes, corruption and quests can alter NPCs, enemies, routes and services.                                    |
+| Mystery through discovery | The world does not explain itself immediately.                              | Memories, environments, NPC testimony, records and contradictions gradually reveal the collapse, the World Heart, the Wayfinder and Eva. |
+| Identity and purpose      | The player can choose what they become.                                     | Robot purpose-bindings, the player's removed purpose and the endings all explore autonomy, control and responsibility.                   |
 
 ## 1.2 Design guardrails
 
@@ -135,7 +135,7 @@ the beings living in it.
 6. Revisit earlier areas with new movement abilities or changed world states; discover altered enemy populations, new
    quests and new paths.
 7. Use memories, NPC testimony and records to piece together the Great Collapse, the Scientist, the Reaper, the
-   Traveler, the World Heart, the Depths and Eva.
+   Wayfinder, the World Heart, the Depths and Eva.
 
 ## 2.2 Progression layers
 
@@ -194,7 +194,7 @@ a route to the Threshold and the Depths.
 
 | Region / facility                | Role and identity                                                                                                                                       | Status                               |
 |----------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------|
-| Broken Factory                   | Starting area: abandoned robot assembly / storage facility containing the Awakening Chamber and the Traveler’s hidden research facility.                | ESTABLISHED                          |
+| Broken Factory                   | Starting area: abandoned robot assembly / storage facility containing the Awakening Chamber and the Wayfinder’s hidden research facility.               | ESTABLISHED                          |
 | Freight Outskirts village        | Early settlement west of the Capital, near the Broken Factory. The Elder helps install the salvaged Dash component at a Repair Station.                 | ESTABLISHED DIRECTION                |
 | Capital                          | Central ancient city, civic districts, metro interchange and access to major facilities.                                                                | ESTABLISHED                          |
 | Sacred Ascents                   | Religious and processional district climbing the central hill towards the Spire; includes the early combat-calibration chamber in Lower Sacred Ascents. | ESTABLISHED DIRECTION                |
@@ -328,7 +328,7 @@ The player is an ancient robot that awakens after hundreds or possibly thousands
 mind are damaged, and they no longer know who they are, where they are or what happened before they went dormant.
 
 The player awakens in the Broken Factory, not the Crucible where they were originally meant to complete activation and
-combat training. The Traveler moved them there after the Great Collapse, removed their original purpose-binding and hid
+combat training. The Wayfinder moved them there after the Great Collapse, removed their original purpose-binding and hid
 them. The player begins the game without the assigned purpose of preserving the world.
 
 Shortly after the player's core is reactivated, Eva makes contact. The player initially assumes she is an internal core
@@ -355,7 +355,7 @@ system or operating-system assistant.
    repairs and the containment of dangerous powers continues to deteriorate.
 
 The exact sequence of the final wars, the rupture and the deaths of the remaining ancients still needs a detailed
-canonical timeline. The player's original purpose was to preserve the world, but the Traveler removed that
+canonical timeline. The player's original purpose was to preserve the world, but the Wayfinder removed that
 purpose-binding after the collapse.
 
 ## 4.3 The Scientist and the player's creation
@@ -373,28 +373,28 @@ before it was finished.
 
 The Scientist's full identity, methods, precise design goal and fate remain major narrative mysteries.
 
-## 4.4 The Traveler's intervention after the collapse
+## 4.4 The Wayfinder's intervention after the collapse
 
-The Traveler is one of the earliest robots. Before the collapse, they spent time researching the world in the Archives
+The Wayfinder is one of the earliest robots. Before the collapse, they spent time researching the world in the Archives
 and knew the Scientist, although they were not especially close.
 
-After the collapse, the Traveler travelled the world, searched for answers and investigated the World Heart. Through
+After the collapse, the Wayfinder travelled the world, searched for answers and investigated the World Heart. Through
 their research, they discovered the Scientist's work and found the player still dormant in the Crucible.
 
-The Traveler:
+The Wayfinder:
 
 - moved the player from the Crucible to the Broken Factory;
 - used knowledge of runes, ancient magic, core research and their own experiments on cores to remove the player's
   weakened purpose-binding;
 - hid the player to protect them from the Reaper and to let them exist without an assigned purpose;
 - continued researching how the world and the World Heart might be repaired;
-- eventually reactivated the player when time was running out and the conditions for the Traveler's plan were in place.
+- eventually reactivated the player when time was running out and the conditions for the Wayfinder's plan were in place.
 
-The Traveler does not initially know that Eva will be able to communicate with the player's core after awakening. The
-player's unique capacity and compatibility create a connection the Traveler did not anticipate.
+The Wayfinder does not initially know that Eva will be able to communicate with the player's core after awakening. The
+player's unique capacity and compatibility create a connection the Wayfinder did not anticipate.
 
-The Traveler may have been created as a guardian of Eva or may have taken on that role. The exact origin and nature of
-this guardianship remain OPEN. The Traveler is also unusually capable of harnessing both dark energy and plant-related
+The Wayfinder may have been created as a guardian of Eva or may have taken on that role. The exact origin and nature of
+this guardianship remain OPEN. The Wayfinder is also unusually capable of harnessing both dark energy and plant-related
 power, making them resemble the player in some respects, but their capacity is lower. They may test the player's
 abilities to determine whether the player can help repair or stabilise the world.
 
@@ -487,7 +487,7 @@ plant-based movement ability is currently selected.
   away their shared history.
 - Let the Reaper's recognition of the Scientist's name or work be a strong clue that the player's creation predates the
   present journey.
-- Do not let the Traveler know everything. Their long research history gives them substantial knowledge, but the
+- Do not let the Wayfinder know everything. Their long research history gives them substantial knowledge, but the
   player's connection with Eva is initially unknown to them.
 - Reveal the relationship between the World Heart, robot cores, the Prisons and the Depths in stages.
 
@@ -554,7 +554,8 @@ constrained by a purpose-binding.
 | Weakening binding       | The robot becomes more autonomous; its interpretation and behaviour may drift.                               |
 | Severed or lost binding | The robot is no longer constrained by the assigned purpose and can choose its own direction.                 |
 
-The Reaper illustrates a purpose that has weakened over a very long period. The player is a different case: the Traveler
+The Reaper illustrates a purpose that has weakened over a very long period. The player is a different case: the
+Wayfinder
 deliberately removed the weakened binding using knowledge of runes, ancient magic, core research and personal
 experiments.
 
@@ -589,10 +590,11 @@ reconsider how to interpret and fulfil its original purpose.
 ## 5.6 The player's removed purpose
 
 The World Heart originally assigned the player the purpose of preserving the world. The Great Collapse interrupted the
-player's activation and training in the Crucible. After the collapse, the Traveler found the player, moved them to the
-Broken Factory and removed the remaining purpose-binding.
+player's activation and training in the Crucible. After the collapse, the Wayfinder found the player, moved them to the
+Broken Factory and removed the remaining purpose-binding and their name engraved into the core.
 
-The player therefore awakens without the task that originally justified their creation. This is central to the game's
+The player therefore awakens without a name and the task that originally justified their creation. This is central to
+the game's
 theme of identity and self-determination.
 
 ---
@@ -1071,7 +1073,7 @@ implementation or details remain provisional.
 | **The Quiet Maw**                                              | The Depths                                | Void-like entity whose presence distorts or erases parts of the arena; alien rather than a conventional villain.                                                                                                                                                             | Dark Resonance is proposed, connecting to advanced Combat Archive boss rematches.                                                                    | Strong concept; details OPEN                                                        |
 | **Veyr, the Edge; Ordan, the Ward; Axiom, the Unified Form**   | Crucible                                  | Two-construct combat trial; Veyr is offensive / sword-focused, Ordan defensive / shield-focused; they fuse into Axiom.                                                                                                                                                       | Technique Weaving is proposed.                                                                                                                       | Encounter structure agreed; names/reward provisional                                |
 | **The Reaper**                                                 | Late-game encounter                       | Robot whose original purpose was to destroy ancients and robots believed responsible for evil; increasingly conflicted as its binding weakens.                                                                                                                               | Scythe; entrusts the player with responsibility for the world's fate.                                                                                | ESTABLISHED STORY DIRECTION                                                         |
-| **The Traveler**                                               | Major story confrontation; location OPEN  | One of the earliest robots; researched the world, knew the Scientist, found and freed the player after the Collapse, removed their purpose-binding and hid them.                                                                                                             | No conventional weapon or movement reward decided.                                                                                                   | Character established; confrontation details OPEN                                   |
+| **The Wayfinder**                                              | Major story confrontation; location OPEN  | One of the earliest robots; researched the world, knew the Scientist, found and freed the player after the Collapse, removed their purpose-binding and hid them.                                                                                                             | No conventional weapon or movement reward decided.                                                                                                   | Character established; confrontation details OPEN                                   |
 | **Eva**                                                        | Prisons / World Heart story               | Being from the Depths. After bindings are released, she flees towards the World Heart, absorbs its energy and eventually confronts the player.                                                                                                                               | After defeat, she is sealed inside the player's core; central to Eva ending.                                                                         | ESTABLISHED STORY DIRECTION                                                         |
 
 Nivis, the Stillwarden and the Rime Circuit are removed from the current planned roster. They may remain archived as
@@ -1169,7 +1171,7 @@ Some guardians may be protecting systems that keep other dangers contained, so t
 Optional corrupted boss versions and special refights are part of the concept.
 
 **Reward-design principle:** A boss should demonstrate the defining quality of its reward before the player receives it.
-Latch manipulates the Vault with chains before granting Grapple; Zephyr and Squall demonstrate synchronized electrical
+Latch manipulates the Vault with chains before granting Grapple; Zephyr and Squall demonstrate synchronised electrical
 blade combat before granting the Storm Blades; Kiln uses heat and pressure before granting charged Rocket Boots; Skein
 climbs and clings using mechanical legs before granting wall climbing; Aeralis uses powerful wings before granting the
 double jump.
@@ -1200,10 +1202,13 @@ After a Dark Resonance boss is defeated, that version is also added to the Comba
 separate from the ordinary boss record.
 
 Example: the Stormwatch Duet could gain an altered Dark Resonance version, extending the fight and changing its
-synchronized attack patterns.
+synchronised attack patterns. Or even adding a third clone/shaddow to expand the fight, keeping in mind the fights
+design and purpose.
 
 The exact source and presentation of Dark Resonance recreations remain OPEN, but the system should be consistent with
 the world’s dark-energy rules.
+
+The Combat Archive will display the Dark Resonance stats separate from the normal boss encounters.
 
 ## 12.7 Eva as a personalised encounter
 
@@ -1223,6 +1228,8 @@ and defeated-boss records. She copies and interprets abilities; she does not ste
 
 Eva should use a curated, readable selection rather than every recorded action at once. Players who skip optional bosses
 should still receive a complete fight, with Eva using her own abilities or other available techniques.
+
+The Combat Archive will only display Eva (and her stats) after the first boss encounter.
 
 ---
 
@@ -1253,7 +1260,7 @@ already established in the story.
 | The Lady                            | **Lady Aveline**                      | Powerful robot in a dress, known through stories and rumours. Details remain OPEN.                                                                                                                                                                           |
 | Plant shopkeeper                    | **Burl**                              | Runs a shop in a plant settlement.                                                                                                                                                                                                                           |
 | Plant artisan / plant scientist     | **Yarrow**                            | Plant character who improves the player's robotic powers through plant-based upgrades; distinct from the robot plant scientist unless later merged.                                                                                                          |
-| The Traveler                        | **The Traveler**                      | One of the earliest robots; researched the world, knew the Scientist, found and freed the player after the collapse, and has a long history connected to Eva. **Aster** is a possible name found in an old record, but whether it is ever confirmed is OPEN. |
+| Aster, The Wayfinder                | **The Wayfinder**                     | One of the earliest robots; researched the world, knew the Scientist, found and freed the player after the collapse, and has a long history connected to Eva. **Aster** is a possible name found in an old record, but whether it is ever confirmed is OPEN. |
 | The Reaper                          | **The Reaper**                        | Robot with an ancient purpose to destroy robots and ancients to restore peace. Its binding has weakened, and it becomes conflicted. Gives the Scythe to the player.                                                                                          |
 | Eva / the voice                     | **Eva**                               | Presents herself as an internal assistant; communicates through the player's core while pursuing a separate, initially unclear purpose.                                                                                                                      |
 | The Scientist                       | **The Scientist**                     | Keep the title until a major revelation, if a personal name is ever revealed.                                                                                                                                                                                |
@@ -1270,8 +1277,17 @@ Use different naming traditions to make the world feel culturally varied:
 - Beings from the Depths can have simple, distinctive names or unsettling epithets.
 
 Reserve elaborate titles for characters with meaningful reputations. Names can reinforce the themes of identity and
-purpose: Morrow may choose their own name; Meridian may be an alias; the Traveler's original name may never be
+purpose: Morrow may choose their own name; Meridian may be an alias; the Wayfinder's original name may never be
 confirmed; Mote may only be a nickname; and the Reaper can remain known by its title.
+
+The player gains the title 'The Wanderer' from the village elder in the Freight outskirts village. Thenceforth they will
+sometimes be called by that title. Depending on a characters behaviour, they might call the player by other names.
+The player would be referenced as a "Stray", first referenced by the guardian of the broken factory since their name
+could not be read, used mostly in a negative sense but depends on the character.
+
+The players true title at the end of the game will be 'The Spark Unbound', referencing multiple aspects of the game. The
+spark references the robots relegion/cores, while Unbound references the fact that the player was stripped of their name
+and title. This is reserved for a final reveal in the post-game/credits.
 
 ## 13.3 Relationship and dialogue rules
 
@@ -1282,8 +1298,11 @@ confirmed; Mote may only be a nickname; and the Reaper can remain known by its t
   possible.
 - NPCs can travel using the metro and may visit or reside in the player's expandable metro cart.
 - The train/metro cart can become a recurring social hub where NPCs interact with each other, not only with the player.
-- The Traveler should have substantial knowledge but must not know everything. In particular, they initially do not know
+- The Wayfinder should have substantial knowledge but must not know everything. In particular, they initially do not
+  know
   that Eva can communicate with the player's core.
+- Make rumours spread about the player, using their multiple titles (depending on the character). Having multiple moods
+  or characteristics, like not saying their title, expecting someone-else or something differently looking, etc.
 
 ---
 
@@ -1332,7 +1351,7 @@ The player has lost their memories and original purpose. Memory fragments reveal
 - the creation of the first robots and the World Heart;
 - the Scientist's work;
 - events that contradict NPC explanations;
-- the history of the Reaper and Traveler;
+- the history of the Reaper and Wayfinder;
 - the relationship between the ancient world and the Depths.
 
 Bosses may provide memories that reveal their own history and purpose.
@@ -1343,6 +1362,81 @@ A possible expansion is to let the player's core resonate with ancient machines,
 of the past. Some echoes would be narrative-only; others could temporarily reconstruct machinery or reveal routes and
 puzzle solutions. This idea connects memory, exploration and environmental puzzles, but it is a WORKING DIRECTION rather
 than a locked mechanic.
+
+## 14.5 Player Saves
+
+The player would be allowed to store multiple saves, depending on selected options icons will appear displaying the
+selected options. Example: Hardcore mode
+
+The player would be able to tag/name their save files to differentiate them. Examples: hardcore, no-damage, speedrun,
+100% etc.
+
+## 14.6 Combat Archives, records and statistics
+
+The Combat Archives will be a location where data about certain boss fights would be stored. It would contain a general
+statistics page, with playtime, deaths, game completion etc.
+It would also contain a way to refight the boss by simulations. Bosses will be added when encountered and show limited
+stats, like attempts, damage dealt etc. After their first defeat more stats would open, like most used weapon, most used
+weapon victories
+
+The records would hold multiple sections displaying their respective stats:
+
+- The normal encounters (combined stats/averages)
+- First encounter
+- Latest encounter
+- The Dark Resonance encounters (combined stats/averages)
+- First Dark Resonance encounter
+
+### 14.6.1 Rematches
+
+The player would be able to select a boss in the list of bosses defeated and be able to see their respective stats.
+There would be a button to start a boss fight simulation, allowing the player to rematch a boss without any changes to
+the fight.
+
+### 14.6.2 Dark Resonance
+
+After unlocking *certain darkenergy* ability the player can try to fight a Dark Resonance version of the bossfight.
+These would become harder by adding new attacks, dealing more damage and/or being faster.
+
+Example Stormduet:
+Gain a third twin shadow, instead of 2 bosses now you have to fight a faster version and a third one.
+
+### 14.6.3 Archive achievements
+
+The records would reveal achievements for a given boss, ranging from the generic to unique ones, the current list of
+generic achievements includes:
+
+- Unscathed: Defeat a boss without your HP being lowered. (You can use blocks/parries)
+- Untouched: Defeat a boss without losing HP and without being hit.
+- Overwhelmed: Defeat a boss without healing any HP. (cannot use the players heal or any other form of healing)
+- Swift: Defeat a boss under a certain time frame
+- ... More can be added ...
+
+### 14.6.4 Tracked stats
+
+Here is a list of the currently decided stats to track
+
+- Total attempts
+- Total Victories
+- Total damage dealt (round up)
+- Average damage dealt (in either a percentage or flat rounded up stats)
+- Total damage taken (round up)
+- Average damage taken (in either a percentage or flat rounded up stats)
+- Fastest victory: timeframe in minutes : seconds
+- Total parries
+- Total perfect parries
+- Total perfect dodges
+- Total (successful) interrupts
+- Total amount of heals used/total amount of HP healed (either successfully healed amount or the flat hp healed)
+- Most used weapon
+- Most used weapon (victories): only counting victories
+- Time first encounter
+- Time first victory
+- Time latest victory
+- Total time spent in fight
+- Average encounter duration: how long on average a fight lasts
+- Longest no damage streak: How many times this boss was defeated without taking damage in a row
+-
 
 ---
 
@@ -1499,7 +1593,7 @@ unique biome shops, Forges, Sanctums or important NPC locations.
 - Weapon-specific components and technique records.
 - Maps, route records and transit information.
 - Anchor Points or relay components for Major Anchors.
-- Records and discoveries related to the Scientist, Traveler, Reaper, World Heart and Depths.
+- Records and discoveries related to the Scientist, Wayfinder, Reaper, World Heart and Depths.
 
 ## 17.3 Major quests and the advanced endings
 
@@ -1511,7 +1605,7 @@ Important requirements are expected to include:
 - completing the relevant plant storyline and obtaining the Verdant Heart;
 - establishing the necessary relationship with the Overgrown and Plant Queen;
 - discovering the true nature of the Depths and preparing the core to withstand its dark-energy pressure;
-- uncovering the relevant history of the Traveler, Scientist and Eva;
+- uncovering the relevant history of the Wayfinder, Scientist and Eva;
 - investigating the World Heart and its relationship to the ancient containment and repair systems;
 - completing the other major narrative questlines.
 
@@ -1664,7 +1758,8 @@ branches can be completed in a flexible order.
 47. **Crucible:** Return to the facility where the player was meant to complete activation and combat training. Discover
     original diagnostics and the truth about the player's intended role. The Veyr / Ordan / Axiom trial and Technique
     Weaving remain proposed.
-48. **Prisons:** Explore the containment facility and uncover the truth about Eva, the Traveler and the Binding Chamber.
+48. **Prisons:** Explore the containment facility and uncover the truth about Eva, the Wayfinder and the Binding
+    Chamber.
     The player should have seen or heard of the Prisons earlier; access to Eva remains gated until late story
     requirements are met.
 49. **Spire descent / restoration:** Return to Sacred Ascents, descend into the Spire’s Foundations and Resonance
@@ -1675,7 +1770,7 @@ branches can be completed in a flexible order.
 50. **Release:** The player releases Eva from her Binding Chamber. Eva escapes through ancient infrastructure and the
     Capital towards the World Heart.
 51. **Pursuit and confrontation:** Follow Eva to the Heartward Vault / World Heart. The encounter brings together the
-    player's discoveries about their core, the Depths, the Traveler, the Scientist and the World Heart.
+    player's discoveries about their core, the Depths, the Wayfinder, the Scientist and the World Heart.
 
 The four ending concepts and their unresolved implementation details remain in Sections 18.2–18.8. The current
 preference is to avoid requiring a full replay for every ending: consider recording completed ending outcomes and
@@ -1757,19 +1852,37 @@ The intended sequence is:
 
 1. Complete the standard endings and unlock the advanced ending routes.
 2. Complete the relevant major questlines, including the plant storyline and Verdant Heart progression.
-3. Prepare the core to withstand the Depths and discover the nature of the void-like beings.
+3. Prepare the core/shell to withstand the Depths and discover the nature of the void-like beings.
 4. Uncover the truth about Eva and her connection to the player's core.
 5. Release Eva's bindings in the Prisons.
 6. Follow Eva as she flees towards the World Heart and absorbs a significant amount of its dark energy.
 7. Fight Eva and defeat her.
-8. Seal Eva inside the player's core. Her original void influence and impulses are locked away, leaving her in a blank
-   state.
-9. Resolve the depleted World Heart and the broader consequences of the collapse. The exact method is still OPEN.
-10. In the epilogue, Eva gradually develops her own emotions and eventually takes full control of the player's body. She
-    does not realise that the player's consciousness remains somewhere within the core.
+8. The player gets knocked on the ground after the battle from the excessive amount of damage taken.
+9. Eva starts losing control over her body and starts leaking dark energy.
+10. The player tries to save Eva by reaching out her hand to Eva.
+11. Eva acts confused, starts to calm down and then touches the players hand.
+12. Eva energy begins to flow around the players arm, slowly draining Eva, eventually the energy reaches the players
+    core.
+13. When Eva is fully absorbed by the players core, the player falls down completely
+14. The screen fades to black.
+15. Eva wakes up.
+16. Her original void influence and impulses are locked away, leaving her in a blank
+    state.
+17. In the epilogue, Eva starts to travel the world, visiting old locations. The player (not the player character) can
+    take control over Eva and talking to NPC's
+18. She gradually develops her own emotions. She does not realise that the player's consciousness remains somewhere
+    within the core.
+19. Show the last scene about Eva visiting what seems to be the players grave. With some dialogue about regret,
+    emotions, wishing to travel with the player etc.
+20. Finally showing a tear from Eva
+21. Fades the screen to black, pause, show the boss title bar with the players true name and the given title 'Spark
+    Unbound'
+22. Show a glitch/corrupted or even Dark-Energy around the name and title.
+23. Switch the name to Eva and the title to 'The Unwritten'
+24. Show the credits.
 
-The final scenes may show Eva travelling beyond the playable world and visiting the player's grave. Her grief suggests
-that she has developed an emotional identity and that the player may still exist within her. This also leaves open a
+The final scenes might show Eva travelling beyond the playable world and visiting the player's grave. Her grief suggests
+that she has developed an emotional identity and that the player still exists within her. This also leaves open a
 possible sequel in which Eva travels to understand the lingering consciousness inside her core and potentially find a
 way to free the original player; this is a narrative possibility, not a production commitment.
 
@@ -1796,7 +1909,7 @@ The ending should explicitly resolve or acknowledge:
 - whether robot purpose-bindings are permanently removed;
 - whether the ancient containment systems are restored;
 - what happens to other dangerous powers from the Depths;
-- what the Traveler and Reaper do after the final events;
+- what the Wayfinder and Reaper do after the final events;
 - how the green-blood infection and plant societies are affected.
 
 ## 18.8 Narrative theme across the endings
@@ -1826,7 +1939,7 @@ layouts.
 - Awakening Chamber where the player begins.
 - Abandoned production, storage and logistics spaces.
 - Early tutorial for movement, combat, Repair Stations and basic exploration.
-- Deeper hidden section containing the Traveler's secret research facility.
+- Deeper hidden section containing the Wayfinder's secret research facility.
 - Evidence that someone moved the player from the Crucible after the collapse and altered their purpose-binding.
 
 **Narrative question:** Why am I here, and who moved me?
@@ -1952,7 +2065,7 @@ It branches from the Conduit Galleries in the Underworks; it is not directly ben
 
 - Historical records and research about the World Heart, Scientist and ancient civilisation.
 - Contradictory accounts of the Great Collapse.
-- Traveler's earlier research history.
+- Wayfinder's earlier research history.
 - Sunken extension with water-based traversal, currents, flooded rooms and submerged mechanisms.
 - Possible connection to the Vault.
 - Nacre, the Drowned Curator, is a proposed submerged guardian with mechanical tentacles, currents and whirlpools.
@@ -2117,7 +2230,7 @@ The Depths are not a prison for Eva. They are where beings like Eva originate or
 - Cells and chambers for dangerous entities and experiments.
 - Decaying runic containment systems.
 - Eva's isolated Binding Chamber, made with powerful runes and dark magic.
-- Evidence of the Traveler's guardianship or history with Eva.
+- Evidence of the Wayfinder's guardianship or history with Eva.
 - The release sequence that sends Eva fleeing towards the World Heart.
 
 ## 19.17 Spire and World Heart / Crown
@@ -2180,86 +2293,94 @@ named location needs the scale of a full biome.
 
 ## 20.3 Open design decisions
 
-| Topic                    | What remains to decide                                                                                                                                                                                                               |
-|--------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| World Heart architecture | Exact division between energy reservoir, robot core support, purpose-binding reinforcement, infrastructure power and containment of dangerous dark powers.                                                                           |
-| Purpose-binding          | How often the World Heart refreshed bindings; how quickly they weaken; whether all robots lose bindings at the same rate.                                                                                                            |
-| Traveler's original role | Whether the Traveler was created specifically as Eva's guardian or took on that role later.                                                                                                                                          |
-| Traveler's plan          | Exact reason the activation happens at that particular moment and what conditions needed to be in place.                                                                                                                             |
-| Traveler's knowledge     | Which details about Eva, the Scientist and the World Heart are known to the Traveler, and what remains unknown.                                                                                                                      |
-| Scientist                | Identity, motives, fate, precise core design and relationship to the Reaper and Traveler.                                                                                                                                            |
-| Player's creation        | Exact final-conflict sequence, what remained incomplete in the Crucible and how the player was meant to be activated.                                                                                                                |
-| Eva's bindings           | Exact relationship between the Prisons' runes and the World Heart's energy; how the weakening World Heart affects Eva's prison.                                                                                                      |
-| Eva's escape             | How much World Heart energy Eva absorbs, how the player follows her from the Prisons to the Heart and what remains after the fight.                                                                                                  |
-| Eva's containment        | Exact mechanism by which the player's core suppresses her void influence and how her emotional identity begins developing.                                                                                                           |
-| Depths access            | Exact equipment, vessel or elevator requirement and the core stability upgrade needed to survive there.                                                                                                                              |
-| Verdant Heart            | Exact acquisition, mechanics and how controlled symbiosis differs from raw green-blood infection.                                                                                                                                    |
-| Ending 3                 | What happens to the physical World Heart, repair network, purpose system and containment mechanisms after its power is sealed in the player.                                                                                         |
-| Eva ending               | How the depleted World Heart is resolved after Eva absorbs its energy; whether the remaining system is repaired or reconfigured; fate of repairs, Anchors, purposes and containment.                                                 |
-| Ending unlocks           | Exact rules for recording the first two endings and unlocking Containment and Eva; whether the player returns to before the final choice.                                                                                            |
-| Ending 2 consequences    | How quickly Repair Stations and Anchors fail, which robots rely on the World Heart and which can survive independently.                                                                                                              |
-| Core-upgrade resource    | One shared resource for health/energy/stability, or separate resources; exact costs, caps and reallocation. Core upgrades are applied at Forges.                                                                                     |
-| Energy architecture      | Exact Core Energy and Combat Resonance generation/cost rules.                                                                                                                                                                        |
-| Parry ability            | Unlock location, exact cost, timing windows, what can be parried and how perfect parries refund resonance.                                                                                                                           |
-| Weapon progression       | Which upgrades use Pure Steel, weapon-specific components or a generic resource; technique slots and specialisation rules.                                                                                                           |
-| Weapon roster            | Whether all seven current weapons are in scope; exact spear moveset and role.                                                                                                                                                        |
-| Weapon mastery rewards   | Which mastery challenges unlock techniques, cosmetics, records or modifications.                                                                                                                                                     |
-| Weapon special mixing    | Whether late-game progression allows special abilities to be mixed across weapons.                                                                                                                                                   |
-| Map system               | Capacity cost of Geolocator, Quill and mini-map; when the map is integrated permanently into the shell.                                                                                                                              |
-| Death edge cases         | What happens after repeated deaths, during recovery, in boss encounters or when recovering from a distant area.                                                                                                                      |
-| World-state persistence  | Which NPC deaths, area changes and corrupted states are permanent; which can be reversed or stabilised.                                                                                                                              |
-| Combat Archive           | Exact statistics and rewards for standard and Dark Resonance boss rematches.                                                                                                                                                         |
-| Boss naming and rewards  | Confirm remaining working names and provisional rewards for Nythra, Voltrix, Nacre, Veyr, Ordan and Axiom; decide the Greenhouse guardian. Lumen’s title and placement and the Stormwatch Duet’s role are current working decisions. |
-| Eva encounter            | Number of weapons and boss techniques she can use; how her selection remains personalised but readable.                                                                                                                              |
-| Geography                | Exact world map, ability-gate placement, metro connections, Anchor adjacency and final sub-area boundaries. The current critical-path sequence is documented in Section 18.1.                                                        |
-| Rime Peaks               | Final map placement, scale and detailed sub-area layout within the Mountain Biome; Aeralis is the main guardian and the optional Stormwatch Duet occupies the summit.                                                                |
-| Area scope               | Which named regions are full biomes, facilities, sub-areas or optional branches.                                                                                                                                                     |
-| Accessibility            | Remappable controls, visual telegraph alternatives, subtitles, difficulty assistance and configurable challenge settings.                                                                                                            |
-| Art and audio direction  | Character silhouettes, architecture, colour language, environmental storytelling, sound design and biome themes.                                                                                                                     |
-| Game title               | “A Spark Unbound” is the preferred working title, but remains provisional pending creative review, trademark and store-title clearance.                                                                                              |
-| Production scope         | Content estimates, dependencies, staffing assumptions and what can be cut.                                                                                                                                                           |
+| Topic                     | What remains to decide                                                                                                                                                                                                               |
+|---------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| World Heart architecture  | Exact division between energy reservoir, robot core support, purpose-binding reinforcement, infrastructure power and containment of dangerous dark powers.                                                                           |
+| Purpose-binding           | How often the World Heart refreshed bindings; how quickly they weaken; whether all robots lose bindings at the same rate.                                                                                                            |
+| Wayfinder's original role | Whether the Wayfinder was created specifically as Eva's guardian or took on that role later.                                                                                                                                         |
+| Wayfinder's plan          | Exact reason the activation happens at that particular moment and what conditions needed to be in place.                                                                                                                             |
+| Wayfinder's knowledge     | Which details about Eva, the Scientist and the World Heart are known to the Wayfinder, and what remains unknown.                                                                                                                     |
+| Scientist                 | Identity, motives, fate, precise core design and relationship to the Reaper and Wayfinder.                                                                                                                                           |
+| Player's creation         | Exact final-conflict sequence, what remained incomplete in the Crucible and how the player was meant to be activated.                                                                                                                |
+| Eva's bindings            | Exact relationship between the Prisons' runes and the World Heart's energy; how the weakening World Heart affects Eva's prison.                                                                                                      |
+| Eva's escape              | How much World Heart energy Eva absorbs, how the player follows her from the Prisons to the Heart and what remains after the fight.                                                                                                  |
+| Eva's containment         | Exact mechanism by which the player's core suppresses her void influence and how her emotional identity begins developing.                                                                                                           |
+| Depths access             | Exact equipment, vessel or elevator requirement and the core stability upgrade needed to survive there.                                                                                                                              |
+| Verdant Heart             | Exact acquisition, mechanics and how controlled symbiosis differs from raw green-blood infection.                                                                                                                                    |
+| Ending 3                  | What happens to the physical World Heart, repair network, purpose system and containment mechanisms after its power is sealed in the player.                                                                                         |
+| Eva ending                | How the depleted World Heart is resolved after Eva absorbs its energy; whether the remaining system is repaired or reconfigured; fate of repairs, Anchors, purposes and containment.                                                 |
+| Ending unlocks            | Exact rules for recording the first two endings and unlocking Containment and Eva; whether the player returns to before the final choice.                                                                                            |
+| Ending 2 consequences     | How quickly Repair Stations and Anchors fail, which robots rely on the World Heart and which can survive independently.                                                                                                              |
+| Core-upgrade resource     | One shared resource for health/energy/stability, or separate resources; exact costs, caps and reallocation. Core upgrades are applied at Forges.                                                                                     |
+| Energy architecture       | Exact Core Energy and Combat Resonance generation/cost rules.                                                                                                                                                                        |
+| Parry ability             | Unlock location, exact cost, timing windows, what can be parried and how perfect parries refund resonance.                                                                                                                           |
+| Weapon progression        | Which upgrades use Pure Steel, weapon-specific components or a generic resource; technique slots and specialisation rules.                                                                                                           |
+| Weapon roster             | Whether all seven current weapons are in scope; exact spear moveset and role.                                                                                                                                                        |
+| Weapon mastery rewards    | Which mastery challenges unlock techniques, cosmetics, records or modifications.                                                                                                                                                     |
+| Weapon special mixing     | Whether late-game progression allows special abilities to be mixed across weapons.                                                                                                                                                   |
+| Map system                | Capacity cost of Geolocator, Quill and mini-map; when the map is integrated permanently into the shell.                                                                                                                              |
+| Death edge cases          | What happens after repeated deaths, during recovery, in boss encounters or when recovering from a distant area.                                                                                                                      |
+| World-state persistence   | Which NPC deaths, area changes and corrupted states are permanent; which can be reversed or stabilised.                                                                                                                              |
+| Combat Archive            | Exact statistics and rewards for standard and Dark Resonance boss rematches.                                                                                                                                                         |
+| Boss naming and rewards   | Confirm remaining working names and provisional rewards for Nythra, Voltrix, Nacre, Veyr, Ordan and Axiom; decide the Greenhouse guardian. Lumen’s title and placement and the Stormwatch Duet’s role are current working decisions. |
+| Eva encounter             | Number of weapons and boss techniques she can use; how her selection remains personalised but readable.                                                                                                                              |
+| Geography                 | Exact world map, ability-gate placement, metro connections, Anchor adjacency and final sub-area boundaries. The current critical-path sequence is documented in Section 18.1.                                                        |
+| Rime Peaks                | Final map placement, scale and detailed sub-area layout within the Mountain Biome; Aeralis is the main guardian and the optional Stormwatch Duet occupies the summit.                                                                |
+| Area scope                | Which named regions are full biomes, facilities, sub-areas or optional branches.                                                                                                                                                     |
+| Accessibility             | Remappable controls, visual telegraph alternatives, subtitles, difficulty assistance and configurable challenge settings.                                                                                                            |
+| Art and audio direction   | Character silhouettes, architecture, colour language, environmental storytelling, sound design and biome themes.                                                                                                                     |
+| Game title                | “A Spark Unbound” is the preferred working title, but remains provisional pending creative review, trademark and store-title clearance.                                                                                              |
+| Production scope          | Content estimates, dependencies, staffing assumptions and what can be cut.                                                                                                                                                           |
 
 ---
 
 # Appendix A. Terminology and system boundaries
 
-| Term                                   | Meaning in this document                                                                                                                                                                         |
-|----------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Viridans                               | Preferred collective name for the sentient plant peoples; does not imply a single biological origin.                                                                                             |
-| Ilyra, Queen of the Verdant Court      | Preferred name and title for the Plant Queen; also known as the Briar Queen.                                                                                                                     |
-| Latch, the Vault Warden                | Proposed Vault guardian whose chains manipulate massive objects and arena structures; grants Grapple.                                                                                            |
-| Zephyr and Squall, the Stormwatch Duet | Proposed electric duo; complementary melee and ranged roles, synchronized attacks; grants the Storm Blades.                                                                                      |
-| Kiln, the Ember Colossus               | Proposed Foundry boss; grants charged Rocket Boots for the Launch ability.                                                                                                                       |
-| Abyssal Stabilisation                  | Working name for a Forge-applied core enhancement needed to withstand the Depths; not a boss drop.                                                                                               |
-| Rime Peaks                             | Proposed high-altitude ice and mountain biome; not yet approved for final scope.                                                                                                                 |
-| World Heart                            | Central ancient reservoir/regulator. Assigns and reinforces robot purposes, supports core repair and synchronisation, powers infrastructure and is involved in containing dangerous dark powers. |
-| Core / Soul Core                       | The robot's sealed inner container of dark energy. The player's core is unusually high-capacity and compatible. It is never replaced.                                                            |
-| Shell                                  | The mechanical body around the core. Contains body slots, gadgets and installed modifications; capacity is reinforced at Forges.                                                                 |
-| Purpose                                | A task or direction assigned to a robot by the World Heart. A robot interprets it but is bound to fulfil it while the binding remains strong.                                                    |
-| Purpose-binding                        | The magical/rune-based constraint that ties a robot to its assigned purpose. It weakens without World Heart reinforcement.                                                                       |
-| Darkness / dark energy                 | Energy associated with the Depths and contained in robot cores. Safely sealed inside intact cores; dangerous when uncontrolled or external.                                                      |
-| Corruption                             | External dark-energy infection that destabilises a life form.                                                                                                                                    |
-| Green blood                            | Plant-associated infection/manifestation arising from interaction between plant life and dark energy. It can cause loss of control and identity.                                                 |
-| Verdant Heart                          | A controlled core state or progression unlock associated with a stable relationship to green-blood energy. Required for Ending 3 and the Eva ending; exact implementation OPEN.                  |
-| Depths                                 | Deep, alien domain inhabited by void-like beings and dangerous dark-energy phenomena. Not a prison.                                                                                              |
-| Void-like beings                       | Entities from the Depths whose nature is to spread nothingness; they do not have ordinary emotions or personal goals.                                                                            |
-| Eva                                    | A being from the Depths, imprisoned in the Prisons. After release she flees to the World Heart, absorbs energy and is eventually sealed in the player's core.                                    |
-| Traveler                               | One of the earliest robots; after the collapse, found the player, removed their purpose-binding, hid and later reactivated them. May have been Eva's guardian.                                   |
-| Reaper                                 | Robot whose original purpose was to destroy ancients and robots to restore peace. Its binding has weakened, allowing conflict and reinterpretation.                                              |
-| Scientist                              | Ancient researcher who recognised the World Heart was failing and created the player's special core during the final conflict.                                                                   |
-| Sanctum                                | A deliberately mysterious ancient or plant-associated location tied to unusual energy and special upgrades. Its true purpose is revealed later.                                                  |
-| Repair Station                         | Standard save and maintenance point; restores the player and uses the ancient network to repair shells and stabilise cores.                                                                      |
-| Major Anchor                           | Large ancient facility supporting core synchronisation, repair-network functions and teleportation.                                                                                              |
-| Anchor Point                           | A teleport destination or component recovered through exploration and linked to a Major Anchor. Exact component architecture remains to be finalised.                                            |
-| Metro / train                          | One transport system. The player's metro cart can expand into a multi-carriage mobile hub.                                                                                                       |
-| Combat Resonance                       | Combat resource used for parrying and weapon-special or other combat actions; perfect parries restore some.                                                                                      |
-| Core Energy                            | Resource primarily used for healing and selected utilities.                                                                                                                                      |
-| Combat Archive                         | Player-menu system recording weapons, enemies, bosses and player combat history; stores standard and Dark Resonance boss rematches and provides material for Eva's encounter.                    |
-| Pure Steel                             | Mechanical material used to improve shell capacity and potentially weapons at Forges.                                                                                                            |
-| Scrap                                  | General currency used in shops and potentially other basic transactions; carried scrap is at risk on death, banked scrap is protected if the bank feature is implemented.                        |
-| Prisons                                | Artificial ancient containment facility in the world above. Eva's Binding Chamber is located here.                                                                                               |
-| Cradle                                 | Underground robot-creation facility beneath the Capital; creates cores, shells and purpose-assignment systems.                                                                                   |
-| Crucible                               | Separate activation and combat-training facility in the Capital’s inner district where the player was originally meant to complete activation and training.                                      |
+| Term                                   | Meaning in this document                                                                                                                                                                                                                                                                    |
+|----------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Viridans                               | Preferred collective name for the sentient plant peoples; does not imply a single biological origin.                                                                                                                                                                                        |
+| Ilyra, Queen of the Verdant Court      | Preferred name and title for the Plant Queen; also known as the Briar Queen.                                                                                                                                                                                                                |
+| Latch, the Vault Warden                | Proposed Vault guardian whose chains manipulate massive objects and arena structures; grants Grapple.                                                                                                                                                                                       |
+| Zephyr and Squall, the Stormwatch Duet | Proposed electric duo; complementary melee and ranged roles, synchronized attacks; grants the Storm Blades.                                                                                                                                                                                 |
+| Kiln, the Ember Colossus               | Proposed Foundry boss; grants charged Rocket Boots for the Launch ability.                                                                                                                                                                                                                  |
+| Abyssal Stabilisation                  | Working name for a Forge-applied core enhancement needed to withstand the Depths; not a boss drop.                                                                                                                                                                                          |
+| Rime Peaks                             | Proposed high-altitude ice and mountain biome; not yet approved for final scope.                                                                                                                                                                                                            |
+| World Heart                            | Central ancient reservoir/regulator. Assigns and reinforces robot purposes, supports core repair and synchronisation, powers infrastructure and is involved in containing dangerous dark powers.                                                                                            |
+| Core / Soul Core                       | The robot's sealed inner container of dark energy. The player's core is unusually high-capacity and compatible. It is never replaced.                                                                                                                                                       |
+| Shell                                  | The mechanical body around the core. Contains body slots, gadgets and installed modifications; capacity is reinforced at Forges.                                                                                                                                                            |
+| Purpose                                | A task or direction assigned to a robot by the World Heart. A robot interprets it but is bound to fulfil it while the binding remains strong.                                                                                                                                               |
+| Purpose-binding                        | The magical/rune-based constraint that ties a robot to its assigned purpose. It weakens without World Heart reinforcement.                                                                                                                                                                  |
+| Darkness / dark energy                 | Energy associated with the Depths and contained in robot cores. Safely sealed inside intact cores; dangerous when uncontrolled or external.                                                                                                                                                 |
+| Corruption                             | External dark-energy infection that destabilises a life form.                                                                                                                                                                                                                               |
+| Green blood                            | Plant-associated infection/manifestation arising from interaction between plant life and dark energy. It can cause loss of control and identity.                                                                                                                                            |
+| Verdant Heart                          | A controlled core state or progression unlock associated with a stable relationship to green-blood energy. Required for Ending 3 and the Eva ending; exact implementation OPEN.                                                                                                             |
+| Depths                                 | Deep, alien domain inhabited by void-like beings and dangerous dark-energy phenomena. Not a prison.                                                                                                                                                                                         |
+| Void-like beings                       | Entities from the Depths whose nature is to spread nothingness; they do not have ordinary emotions or personal goals.                                                                                                                                                                       |
+| Eva                                    | A being from the Depths, imprisoned in the Prisons. After release she flees to the World Heart, absorbs energy and is eventually sealed in the player's core.                                                                                                                               |
+| Wayfinder, Aster                       | One of the earliest robots; after the collapse, found the player, removed their purpose-binding, hid and later reactivated them. May have been Eva's guardian.                                                                                                                              |
+| Reaper                                 | Robot whose original purpose was to destroy ancients and robots to restore peace. Its binding has weakened, allowing conflict and reinterpretation.                                                                                                                                         |
+| Scientist                              | Ancient researcher who recognised the World Heart was failing and created the player's special core during the final conflict.                                                                                                                                                              |
+| Sanctum                                | A deliberately mysterious ancient or plant-associated location tied to unusual energy and special upgrades. Its true purpose is revealed later.                                                                                                                                             |
+| Repair Station                         | Standard save and maintenance point; restores the player and uses the ancient network to repair shells and stabilise cores.                                                                                                                                                                 |
+| Major Anchor                           | Large ancient facility supporting core synchronisation, repair-network functions and teleportation.                                                                                                                                                                                         |
+| Anchor Point                           | A teleport destination or component recovered through exploration and linked to a Major Anchor. Exact component architecture remains to be finalised.                                                                                                                                       |
+| Metro / train                          | One transport system. The player's metro cart can expand into a multi-carriage mobile hub.                                                                                                                                                                                                  |
+| Combat Resonance                       | Combat resource used for parrying and weapon-special or other combat actions; perfect parries restore some.                                                                                                                                                                                 |
+| Core Energy                            | Resource primarily used for healing and selected utilities.                                                                                                                                                                                                                                 |
+| Combat Archive                         | Player-menu system recording weapons, enemies, bosses and player combat history; stores standard and Dark Resonance boss rematches and provides material for Eva's encounter.                                                                                                               |
+| Pure Steel                             | Mechanical material used to improve shell capacity and potentially weapons at Forges.                                                                                                                                                                                                       |
+| Scrap                                  | General currency used in shops and potentially other basic transactions; carried scrap is at risk on death, banked scrap is protected if the bank feature is implemented.                                                                                                                   |
+| Prisons                                | Artificial ancient containment facility in the world above. Eva's Binding Chamber is located here.                                                                                                                                                                                          |
+| Cradle                                 | Underground robot-creation facility beneath the Capital; creates cores, shells and purpose-assignment systems.                                                                                                                                                                              |
+| Crucible                               | Separate activation and combat-training facility in the Capital’s inner district where the player was originally meant to complete activation and training.                                                                                                                                 |
+| The stray                              | A name given to the player with a negative conotation                                                                                                                                                                                                                                       |
+| The Wanderer                           | The title given to the player and used troughout the world, given by The elder.                                                                                                                                                                                                             |
+| Spark Unbound                          | The players title on game completion, mentioning the robot religion and current game name. The unbound part means that her porpose and name where removed, becoming free of the system.                                                                                                     |
+| The unwritten                          | Eva's title on game completion, it means that Eva's story is not written yet, she still has a purpose left, she has to write her own story given her new life, new emotions and a new body.                                                                                                 |
+| Core engraving                         | Putting rune's on a pure steel core to enhance its features, it is used to seal the dark engergy inside and to give a robot a purpose and name. This can degrade over time and can be restored trough the repair stations or the World Heart or with an extreme amount of expert knowledge. |
+| Unscathed                              | Beating a boss without losing any health                                                                                                                                                                                                                                                    |
+| Untouched                              | Beating a boss without losing any health and without being hit, using parry counts as being hit.                                                                                                                                                                                            |
+|                                        |
 
 # Appendix B. Working principles for future additions
 
@@ -2289,10 +2410,10 @@ named location needs the scale of a full biome.
 | Depths barrier                  | **Deep Seal** (preferred working name)                   | Unnamed gate mechanism.                                                                  |
 | First descent                   | **The Black Descent** (optional working name)            | Unnamed access passage.                                                                  |
 | Depths sub-regions              | Nullreach, The Still, The Black Wound (suggestions only) | No confirmed sub-region names.                                                           |
-| Skein title                     | **Skein, the Loomwright**                                | Skein, the Hollow Weaver.                                                                |
-| Lumen title                     | **Lumen, the Dawnbound Seraph** (working title)          | Lumen, the Hollow Seraph.                                                                |
+| Skein title                     | **Skein, the Hollow Weaver**                                | Skein, the Loomwright.                                                                |
+| Lumen title                     | **Lumen, the Dawnbound Seraph/Unbound Bloom** (working title)          | Lumen, the Hollow Seraph.                                                                |
 | Twin Leaves / electric duo      | **Zephyr and Squall, the Stormwatch Duet**               | Stormbound Pair; separate plant-themed Overgrown Twin Leaves boss encounter.             |
 | Ice guardian                    | Removed from current roster                              | Nivis, the Stillwarden and Rime Circuit retained only as archived concepts.              |
+| Traveler| The wayfinder, Aster| The traveler|
 
-The names in this appendix are working names unless explicitly marked established. “A Spark Unbound” is not a claim of
-title availability or legal clearance.
+The names in this appendix are working names unless explicitly marked established. “A Spark Unbound” is not a claim of title availability or legal clearance.
