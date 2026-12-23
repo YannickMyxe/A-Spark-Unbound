@@ -12,15 +12,7 @@ func _ready() -> void:
 func enterState() -> void:
 	dashAbility.activate()
 	movementComponent.allow_movement = false
-	
-	var dash_direction: Vector2 = inputComponent.move_dir
-	
-	# Check if the the player is basically standing still
-	if dash_direction.is_zero_approx():
-		# If so, move the player into its looking direction
-		dash_direction = movementComponent.facing_direction_vector()
-	
-	dashAbility.start_dash(dash_direction)
+	dashAbility.start_dash(inputComponent.move_dir)
 
 func physics_update(_delta: float) -> void:
 	dashAbility.update_dash(_delta)
