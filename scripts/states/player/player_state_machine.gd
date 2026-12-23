@@ -10,16 +10,6 @@ func _ready() -> void:
 	switch_state(initial_state)
 	pass
 
-func _process(delta: float) -> void:
-	if current_state:
-		current_state.update(delta)
-	pass
-	
-func _physics_process(delta: float) -> void:
-	if current_state:
-		current_state.update_pysics(delta)
-	pass
-
 func switch_state(new_state: State) -> void:
 	if (new_state == current_state) : return
 	
@@ -40,3 +30,7 @@ func _get_state_name(state: State) -> String:
 		return state.getName()
 	return "NULL"
 	
+
+func physics_update(delta: float) -> void:
+	if current_state:
+		current_state.physics_update(delta)

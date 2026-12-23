@@ -6,6 +6,7 @@ class_name Player extends CharacterBody2D
 @onready var dashAbility: DashAbilityComponent = %DashAbilityComponent
 @onready var hurtBox: HurtboxComponent = %HurtboxComponent
 @onready var weapon : WeaponComponent = %WeaponSword
+@onready var stateMachine : PlayerStateMachine = %PlayerStateMachine
 
 func _ready() -> void:
 	dashAbility.speed = movement.speed
@@ -17,12 +18,16 @@ func _ready() -> void:
 	pass
 
 func _physics_process(delta: float) -> void:
-	
 	inputComponent.update()
 	
 	movement.direction = inputComponent.move_dir
 	movement.wants_to_jump = inputComponent.jump_pressed
-	movement.tick(delta)
+	
+	# First: let state_machine handle player state
+	stateMachine.physics_update(delta)
+	
+	# Second: Let movementCompontent apply the movement
+	movement.tick(delta)  
 	
 	if (inputComponent.attack_pressed):
 		weapon.attack()

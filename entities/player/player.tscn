@@ -64,6 +64,7 @@ coyote_time = NodePath("../CoyoteTimer")
 metadata/_custom_type_script = "uid://ui57to8slja3"
 
 [node name="PlayerStateMachine" type="Node" parent="." unique_id=900135100 node_paths=PackedStringArray("initial_state")]
+unique_name_in_owner = true
 script = ExtResource("6_6nm46")
 initial_state = NodePath("Idle")
 metadata/_custom_type_script = "uid://c0pu3wq4dilrp"
