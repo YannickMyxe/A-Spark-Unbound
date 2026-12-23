@@ -76,10 +76,11 @@ dashState = NodePath("../Dash")
 dashAbility = NodePath("../../DashAbilityComponent")
 metadata/_custom_type_script = "uid://cnape8mvuwrcm"
 
-[node name="Move" type="Node" parent="PlayerStateMachine" unique_id=1788601518 node_paths=PackedStringArray("idleState", "dashState")]
+[node name="Move" type="Node" parent="PlayerStateMachine" unique_id=1788601518 node_paths=PackedStringArray("idleState", "dashState", "dashAbility")]
 script = ExtResource("8_i623q")
 idleState = NodePath("../Idle")
 dashState = NodePath("../Dash")
+dashAbility = NodePath("../../DashAbilityComponent")
 metadata/_custom_type_script = "uid://cnape8mvuwrcm"
 
 [node name="Dash" type="Node" parent="PlayerStateMachine" unique_id=943542126 node_paths=PackedStringArray("idleState", "moveState", "dashAbility")]
