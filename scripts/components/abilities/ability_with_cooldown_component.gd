@@ -8,7 +8,7 @@ func _ready() -> void:
 	cooldown.timeout.connect(reset)
 
 func activate() -> void:
-	if not canActivate(): pass
+	if not canActivate(): return
 	
 	super.activate()
 	cooldown.start()
