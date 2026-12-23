@@ -19,6 +19,9 @@ var lookDirection = [LookDirectionHorizontal.RIGHT, LookDirectionVertical.NEUTRA
 signal VerticalLookDirectionChanged(direction: LookDirectionVertical)
 signal HorizontalLookDirectionChanged(direction: LookDirectionHorizontal)
 
+var velocity_override_active := false
+var velocity_override := Vector2.ZERO
+
 enum LookDirectionVertical {
 	NEUTRAL, UP, DOWN
 }
@@ -31,6 +34,16 @@ func tick(delta: float) -> void:
 	if body == null:
 		return
 	
+	if velocity_override_active:
+		body.velocity = velocity_override
+	else:
+		_normal_movement_hanlder(delta)
+	
+	
+	body.move_and_slide()
+
+# Apply un-overriden movement
+func _normal_movement_hanlder(delta: float) -> void:
 	if allow_movement:
 		body.velocity.x = direction.x * speed
 		updateLookDirection()
@@ -51,8 +64,6 @@ func tick(delta: float) -> void:
 		body.velocity.y = jump_velocity
 		wants_to_jump = false
 		_coyote_jumped = true
-	
-	body.move_and_slide()
 
 # Calculates if the player can jump
 func can_jump(is_on_floor: bool) -> bool:
@@ -120,3 +131,10 @@ func _update_horizontal(dir: LookDirectionHorizontal) -> void:
 	lookDirection[0] = dir
 	HorizontalLookDirectionChanged.emit(dir)
 	pass
+
+func set_velocity_override(new_velocity: Vector2) -> void:
+	velocity_override = new_velocity
+	velocity_override_active = true
+
+func clear_velocity_override() -> void:
+	velocity_override_active = false
