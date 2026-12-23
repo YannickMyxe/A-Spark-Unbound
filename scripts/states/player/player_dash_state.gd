@@ -13,15 +13,12 @@ func enterState() -> void:
 	dashAbility.activate()
 	movementComponent.allow_movement = false
 	
-	var dash_direction = inputComponent.move_dir
+	var dash_direction: Vector2 = inputComponent.move_dir
 	
 	# Check if the the player is basically standing still
 	if dash_direction.is_zero_approx():
 		# If so, move the player into its looking direction
-		if movementComponent.lookDirection[0] == MovementComponent.LookDirectionHorizontal.LEFT:
-			dash_direction = Vector2.LEFT
-		else:
-			dash_direction = Vector2.RIGHT
+		dash_direction = movementComponent.facing_direction_vector()
 	
 	dashAbility.start_dash(dash_direction)
 
