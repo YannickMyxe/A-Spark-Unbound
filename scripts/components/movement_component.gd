@@ -35,6 +35,8 @@ func tick(delta: float) -> void:
 	if body == null:
 		return
 	
+	# Stop doing normal movement when override is activated
+	# Current: Stops everything, including gravity, future updates might require to add vert/horizontal override itself
 	if velocity_override_active:
 		body.velocity = velocity_override
 	else:
