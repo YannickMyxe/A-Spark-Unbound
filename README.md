@@ -1058,7 +1058,7 @@ implementation or details remain provisional.
 | Boss / encounter                                               | Location                                  | Encounter identity                                                                                                                                                                                                                                                           | Reward / consequence                                                                                                                                 | Status                                                                              |
 |----------------------------------------------------------------|-------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
 | **Cargo-hauler**                                               | Broken Factory                            | Large, slow, rusted and overgrown cargo robot blocking the route to the elevator.                                                                                                                                                                                            | Salvageable locomotion component; enables Sprint + Dash after the Elder installs it.                                                                 | ESTABLISHED DIRECTION                                                               |
-| **Skein, the Loomwright**                                      | Loomworks                                 | Engineer-like mechanical spider; first encounter treats the player as a threat.                                                                                                                                                                                              | Mechanical spider legs / Wall Climb on first visit. Later helps install Anchor Joints and Retrieval Winch refinement after the conflict is resolved. | ESTABLISHED DIRECTION; title replaces “Hollow Weaver” to avoid collision with Lumen |
+| **Skein, the Hollow Weaver**                                      | Loomworks                                 | Engineer-like mechanical spider; first encounter treats the player as a threat.                                                                                                                                                                                              | Mechanical spider legs / Wall Climb on first visit. Later helps install Anchor Joints and Retrieval Winch refinement after the conflict is resolved. | |
 | **Latch, the Vault Warden**                                    | Vault                                     | Ancient retrieval and security automaton using chains and winches to manipulate storage objects and arena structures.                                                                                                                                                        | Grapple: pulls player towards valid enemies, objects, anchors or walls.                                                                              | WORKING DIRECTION; role and reward agreed                                           |
 | **Aeralis, the Stormwing**                                     | Sky Aerie, Mountain Biome                 | Giant eagle-like guardian using wind, dives and aerial attacks.                                                                                                                                                                                                              | Wings / Double Jump.                                                                                                                                 | WORKING DIRECTION; main mountain guardian                                           |
 | **Zephyr and Squall, the Stormwatch Duet**                     | Stormwatch Observatory, Rime Peaks summit | Optional paired electric automatons. Zephyr specialises in close-range blade attacks; Squall in ranged electrical attacks. They coordinate readable synchronized combinations, including Storm Circuit.                                                                      | Storm Blades. Optional encounter; summit destination and reward.                                                                                     | WORKING DIRECTION; replaces “Stormbound Pair” and Twin Leaves Storm Blades reward   |
@@ -1265,6 +1265,29 @@ already established in the story.
 | Eva / the voice                     | **Eva**                               | Presents herself as an internal assistant; communicates through the player's core while pursuing a separate, initially unclear purpose.                                                                                                                      |
 | The Scientist                       | **The Scientist**                     | Keep the title until a major revelation, if a personal name is ever revealed.                                                                                                                                                                                |
 
+### 13.1.1 Queen Ilyra — The Wanderer's name
+
+During the protagonist's first meeting with Queen Ilyra in the Overgrown, she asks for their name.
+
+Interaction:
+- Ilyra politely asks the protagonist's name.
+- The protagonist cannot provide one.
+- Ilyra notices the hesitation and realises something is unusual.
+- She understands that the protagonist has lost more than their memories: their identity has been removed.
+- Her knowledge of ancient robot creation and core inscriptions allows her to recognise the significance of this absence.
+- She doesn't immediately know who removed the protagonist's identity or why.
+  
+Illustrative dialogue:
+  Ilyra: "Tell me, little Wanderer. What is your name?"
+
+(The protagonist remains silent.)
+
+Ilyra: "You do not know?"
+
+"Curious... Even your core carries no inscription?"
+
+"A name is not a purpose, little one. Do not mistake the absence of one for the absence of the other."
+
 ## 13.2 Naming conventions and identity
 
 Use different naming traditions to make the world feel culturally varied:
@@ -1289,6 +1312,11 @@ The players true title at the end of the game will be 'The Spark Unbound', refer
 spark references the robots relegion/cores, while Unbound references the fact that the player was stripped of their name
 and title. This is reserved for a final reveal in the post-game/credits.
 
+The rumours about the player spread, some react differently then others, some examples are
+- "So you're the Wanderer? You're smaller than I imagined!"
+- NPCs who refuse to acknowledge the title and continue calling the protagonist a Stray or a nobody.
+- Bragg refusing to believe the protagonist is responsible for the stories.
+
 ## 13.3 Relationship and dialogue rules
 
 - Equipment should not generally alter NPC affinity or make characters like/dislike the player.
@@ -1303,6 +1331,17 @@ and title. This is reserved for a final reveal in the post-game/credits.
   that Eva can communicate with the player's core.
 - Make rumours spread about the player, using their multiple titles (depending on the character). Having multiple moods
   or characteristics, like not saying their title, expecting someone-else or something differently looking, etc.
+
+### 13.3.1 Player name and title
+
+The player gets called 'Stray' for the first time by the Broken Factory guardian, here is how such conversation could go.
+
+- UNREGISTERED UNIT DETECTED
+- Identification scan initiated.
+- Name/designation not found.
+- Core inscription missing.
+- Purpose-binding absent.
+- The guardian calls the protagonist a Stray.
 
 ---
 
@@ -1373,11 +1412,9 @@ The player would be able to tag/name their save files to differentiate them. Exa
 
 ## 14.6 Combat Archives, records and statistics
 
-The Combat Archives will be a location where data about certain boss fights would be stored. It would contain a general
-statistics page, with playtime, deaths, game completion etc.
-It would also contain a way to refight the boss by simulations. Bosses will be added when encountered and show limited
-stats, like attempts, damage dealt etc. After their first defeat more stats would open, like most used weapon, most used
-weapon victories
+The Combat Archives will be a location where data about certain boss fights would be stored. It would contain a general statistics page, with playtime, deaths, game completion etc.
+It would also contain a way to refight the boss by simulations. Bosses will be added when encountered and show limited stats, like attempts, damage dealt etc.
+After their first defeat more stats would open, like most used weapon, most used weapon victories
 
 The records would hold multiple sections displaying their respective stats:
 
@@ -1389,9 +1426,9 @@ The records would hold multiple sections displaying their respective stats:
 
 ### 14.6.1 Rematches
 
+When a player has successfully defeated a boss the boss will gain a button in the Combat Archive to start a rematch. 
 The player would be able to select a boss in the list of bosses defeated and be able to see their respective stats.
-There would be a button to start a boss fight simulation, allowing the player to rematch a boss without any changes to
-the fight.
+There would be a button to start a boss fight simulation, allowing the player to rematch a boss without any changes to the fight.
 
 ### 14.6.2 Dark Resonance
 
@@ -1656,8 +1693,7 @@ branches can be completed in a flexible order.
 
 ### Chapter III — Overgrown and the eastern water story
 
-12. **Overgrown:** Meet Ilyra and the Viridans. Develop the relationship with the Verdant Court and learn that the
-    Viridans need access to old water-distribution routes.
+12. **Overgrown:** Meet Ilyra and the Viridans. Develop the relationship with the Verdant Court and learn that the Viridans need access to old water-distribution routes. Queen Ilyra asks the player their name. Ref: #13.1.1
 13. **Upper East Archive:** Wall Climb opens access to the upper Archive above Stillwater Grotto. The player obtains
     basic flippers.
 14. **Sunken Archives, first visit:** Explore accessible shallow submerged sections, learn about the Collapse and
@@ -1881,6 +1917,10 @@ The intended sequence is:
 23. Switch the name to Eva and the title to 'The Unwritten'
 24. Show the credits.
 
+In the playable section with Eva, you can talk to NPC's you found on your journey, when you talk to them, they sometimes give you some lines showing that they are confused about Eva's presence. 
+- "Welcome back, Wanderer. You look different."
+- "Wanderer... no, something is off. Who are you?"
+
 The final scenes might show Eva travelling beyond the playable world and visiting the player's grave. Her grief suggests
 that she has developed an emotional identity and that the player still exists within her. This also leaves open a
 possible sequel in which Eva travels to understand the lingering consciousness inside her core and potentially find a
@@ -1961,7 +2001,7 @@ layouts.
 
 **Features:**
 
-- Plant Queen as leader/protector.
+- Plant Queen as leader/protector. Has a large knowledgebase about the world, including robots.
 - Plant settlements, shops and plant NPCs.
 - Green-blood infection and controlled plant abilities.
 - Faction distrust rooted in ancient exploitation.
@@ -2027,10 +2067,9 @@ It branches from the Conduit Galleries in the Underworks; it is not directly ben
 - Research chambers, cultivation rooms and overgrown laboratories.
 - Records of ancient plant experiments and the creation / spread of green blood.
 - Plant specimens, containment failures and altered plant enemies.
-- Lumen, the Dawnbound Seraph, is located here. Lumen uses light-based attacks; damage to its shell reveals plant-like
-  internal workings.
-- Lumen grants Glide, providing controlled horizontal travel and long-gap traversal. This replaces the former “Lumen,
-  the Hollow Seraph” title to avoid a naming collision with Skein’s former “Hollow Weaver” title.
+- Lumen, the Dawnbound Seraph, is located here. Lumen uses light-based attacks; damage to its shell reveals plant-like internal workings.
+- Lumen grants Glide, providing controlled horizontal travel and long-gap traversal. 
+- Lumen's title was changed from the Hollow Seraph to the Dawnbound Seraph, avoiding repetition of the Hollow epithet already associated with Skein.
 - The Greenhouse entrance and lower rooms may be discovered earlier; Double Jump opens the upper botanical chambers and
   Lumen encounter.
 
@@ -2414,6 +2453,5 @@ named location needs the scale of a full biome.
 | Lumen title                     | **Lumen, the Dawnbound Seraph/Unbound Bloom** (working title)          | Lumen, the Hollow Seraph.                                                                |
 | Twin Leaves / electric duo      | **Zephyr and Squall, the Stormwatch Duet**               | Stormbound Pair; separate plant-themed Overgrown Twin Leaves boss encounter.             |
 | Ice guardian                    | Removed from current roster                              | Nivis, the Stillwarden and Rime Circuit retained only as archived concepts.              |
-| Traveler| The wayfinder, Aster| The traveler|
 
 The names in this appendix are working names unless explicitly marked established. “A Spark Unbound” is not a claim of title availability or legal clearance.
