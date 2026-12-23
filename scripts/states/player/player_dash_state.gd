@@ -13,6 +13,7 @@ func enterState() -> void:
 	dashAbility.activate()
 	movementComponent.allow_movement = false
 	dashAbility.direction = inputComponent.move_dir
+	dashAbility.start_dash()
 
 func update(_delta: float) -> void:
 	dashAbility.tick(_delta)

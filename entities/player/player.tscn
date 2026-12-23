@@ -89,10 +89,11 @@ moveState = NodePath("../Move")
 dashAbility = NodePath("../../DashAbilityComponent")
 metadata/_custom_type_script = "uid://cnape8mvuwrcm"
 
-[node name="DashAbilityComponent" type="Node" parent="." unique_id=1963820441 node_paths=PackedStringArray("body", "cooldown")]
+[node name="DashAbilityComponent" type="Node" parent="." unique_id=1963820441 node_paths=PackedStringArray("body", "movement_component", "cooldown")]
 unique_name_in_owner = true
 script = ExtResource("10_tjdhl")
 body = NodePath("..")
+movement_component = NodePath("../MovementComponent")
 cooldown = NodePath("DashTimer")
 unlocked = true
 metadata/_custom_type_script = "uid://bnwt0dqh1unsi"
