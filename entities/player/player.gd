@@ -9,7 +9,7 @@ class_name Player extends CharacterBody2D
 @onready var stateMachine : PlayerStateMachine = %PlayerStateMachine
 
 func _ready() -> void:
-	dashAbility.speed = movement.speed
+	dashAbility.dash_speed = movement.speed
 	hurtBox.on_hit_recieved.connect(_on_hit_damage_player)
 	health.dead.connect(_player_died)
 	

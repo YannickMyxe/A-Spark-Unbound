@@ -10,13 +10,13 @@ func _ready() -> void:
 	dashAbility.cooldownEnded.connect(stop)
 
 func enterState() -> void:
+	print("Entering dash state")
 	dashAbility.activate()
 	movementComponent.allow_movement = false
-	dashAbility.direction = inputComponent.move_dir
-	dashAbility.start_dash()
+	dashAbility.start_dash(inputComponent.move_dir)
 
 func update(_delta: float) -> void:
-	dashAbility.tick(_delta)
+	dashAbility.update_dash(_delta)
 	pass
 	
 func stop() -> void:
