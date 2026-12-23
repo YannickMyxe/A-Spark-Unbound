@@ -25,6 +25,8 @@ func heal(heal_amount: float) -> void:
 	# Clamp health to max hp
 	if (health > max_health):
 		health = max_health
+	
+	_emit()
 
 func isAlive() -> bool: 
 	return health > 0
