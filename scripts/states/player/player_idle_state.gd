@@ -8,11 +8,12 @@ class_name PlayerIdleState extends State
 func physics_update(_delta: float) -> void:
 	if inputComponent.move_dir != Vector2.ZERO:
 		SwitchState.emit(moveState)
+		return
 	
 	if inputComponent.dash_pressed:
 		if dashAbility.canActivate():
 			SwitchState.emit(dashState)
-	pass
+			return
 
 func getName() -> String:
 	return "PlayerIdleState"
