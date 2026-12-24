@@ -20,7 +20,7 @@ func _ready() -> void:
 	target = get_tree().get_first_node_in_group("player") as CharacterBody2D
 	
 	if not target:
-		printerr("Cannot find player")
+		push_warning("Enemy could not find the Player!")
 	pass
 
 func _on_hit_received(hitbox: HitboxComponent) -> void:
