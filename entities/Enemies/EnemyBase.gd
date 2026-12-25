@@ -54,6 +54,12 @@ func get_distance_to_target() -> float:
 			target.global_position
 	)
 
+func get_horizontal_distance_to_target() -> float:
+	if not is_instance_valid(target):
+		return INF
+	
+	return absf(target.global_position.x - global_position.x)
+
 func get_stop_distance() -> float:
 	if attacks.is_empty():
 		return 0.0

@@ -40,7 +40,7 @@ func physics_update(delta: float) -> void:
 	pass
 
 func pick_attack() -> bool:
-	var distance: float = enemy.get_distance_to_target()
+	var distance: float = enemy.get_horizontal_distance_to_target()
 	var options: Array[AttackData] = []
 	var weights := PackedFloat32Array()
 	
