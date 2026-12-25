@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bj2cqrxhrw7py"]
 
-[ext_resource type="Script" uid="uid://b3yqdf76cf8x5" path="res://entities/Enemies/BasicEnemy/basic_enemy.gd" id="1_630ee"]
+[ext_resource type="Script" uid="uid://b3yqdf76cf8x5" path="res://entities/Enemies/BasicEnemy/Basic_enemy.gd" id="1_630ee"]
 [ext_resource type="Texture2D" uid="uid://dlck5b0oimt7v" path="res://assets/textures/player.png" id="2_sx2rm"]
 [ext_resource type="Script" uid="uid://dkcds8sm4l5ch" path="res://scripts/components/hurtbox_component.gd" id="3_lo63u"]
 [ext_resource type="Script" uid="uid://d3mdpakaxxntk" path="res://scripts/components/hitbox_component.gd" id="4_630ee"]

@@ -3,7 +3,6 @@ class_name BasicEnemyChaseState extends State
 @onready var enemy: EnemyBase = get_owner() as EnemyBase
 
 @export var attack_state: State
-@export var attack_range: float = 65.0
 @export var vertical_tolerance: float = 48.0
 # States
 @export var idleState : State
@@ -32,7 +31,7 @@ func physics_update(_delta: float) -> void:
 		return
 	
 	# Player is within melee range.
-	if horizontal_distance <= attack_range and vertical_distance <= vertical_tolerance:
+	if horizontal_distance <= enemy.attack_range and vertical_distance <= vertical_tolerance:
 		enemy.velocity.x = 0.0
 		print("Going to attack!")
 		# switchState(attack_state)
