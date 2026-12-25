@@ -18,9 +18,12 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	inputComponent.update()
 
-	facing.look_direction(inputComponent.move_dir)
+	# Pass input to the appropriate components
+	movement.direction = inputComponent.move_dir
 	movement.wants_to_jump = inputComponent.jump_pressed
 
+	facing.look_direction(inputComponent.move_dir)
+	
 	# First: let state_machine handle player state
 	stateMachine.physics_update(delta)
 

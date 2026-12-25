@@ -35,10 +35,18 @@ size = Vector2(59, 58)
 script = ExtResource("1_gb1tc")
 metadata/_edit_group_ = true
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1851368441]
+[node name="SpritePivot" type="Node2D" parent="." unique_id=796786626]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="SpritePivot" unique_id=1851368441]
 position = Vector2(0, -32)
 scale = Vector2(0.4, 0.4)
 sprite_frames = SubResource("SpriteFrames_ypkcv")
+
+[node name="WeaponSword" parent="SpritePivot" unique_id=707341829 instance=ExtResource("12_a1qjk")]
+unique_name_in_owner = true
+position = Vector2(37, -25)
+scale = Vector2(0.27999967, 0.27999967)
+damage = 5.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1726701518]
 visible = false
@@ -60,7 +68,7 @@ metadata/_custom_type_script = "uid://bh2d1068a1mi8"
 unique_name_in_owner = true
 script = ExtResource("4_kee72")
 body = NodePath("..")
-model = NodePath("../AnimatedSprite2D")
+model = NodePath("../SpritePivot/AnimatedSprite2D")
 coyote_time = NodePath("../CoyoteTimer")
 metadata/_custom_type_script = "uid://ui57to8slja3"
 
@@ -119,14 +127,8 @@ metadata/_custom_type_script = "uid://dkcds8sm4l5ch"
 position = Vector2(0, -32)
 shape = SubResource("RectangleShape2D_g4v7s")
 
-[node name="WeaponSword" parent="." unique_id=707341829 instance=ExtResource("12_a1qjk")]
-unique_name_in_owner = true
-position = Vector2(37, -25)
-scale = Vector2(0.27999967, 0.27999967)
-damage = 5.0
-
 [node name="FacingComponent" type="Node" parent="." unique_id=577962468 node_paths=PackedStringArray("facing_root")]
 unique_name_in_owner = true
 script = ExtResource("13_j3ovn")
-facing_root = NodePath("..")
+facing_root = NodePath("../SpritePivot")
 metadata/_custom_type_script = "uid://1wdd0meh6i1"
