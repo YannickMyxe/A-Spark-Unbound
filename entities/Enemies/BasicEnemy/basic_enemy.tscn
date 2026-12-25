@@ -9,15 +9,16 @@
 [ext_resource type="Script" uid="uid://kb0y84eaa2c6" path="res://entities/Enemies/BasicEnemy/basic_enemy_state_machine.gd" id="7_sx2rm"]
 [ext_resource type="Script" uid="uid://cyxdix6tpmnit" path="res://entities/Enemies/BasicEnemy/states/basic_enemy_idle_state.gd" id="8_630ee"]
 [ext_resource type="Script" uid="uid://bobme5gs3m4v1" path="res://entities/Enemies/BasicEnemy/states/basic_enemy_chase_state.gd" id="9_8ghef"]
+[ext_resource type="Script" uid="uid://1wdd0meh6i1" path="res://scripts/components/facing_component.gd" id="10_8ghef"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ht3sd"]
+size = Vector2(72, 69)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_74ll1"]
 size = Vector2(42, 42)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vppc5"]
 size = Vector2(44, 45)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ht3sd"]
-size = Vector2(72, 69)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_74ll1"]
 radius = 250.0
@@ -27,12 +28,26 @@ collision_layer = 2
 collision_mask = 5
 script = ExtResource("1_630ee")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=451155044]
-shape = SubResource("RectangleShape2D_74ll1")
+[node name="SpritePivot" type="Node2D" parent="." unique_id=1466486111]
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1570349355]
+[node name="Sprite2D" type="Sprite2D" parent="SpritePivot" unique_id=1570349355]
 scale = Vector2(0.26875, 0.26875)
 texture = ExtResource("2_sx2rm")
+
+[node name="AttackPivot" type="Node2D" parent="SpritePivot" unique_id=2031215815]
+
+[node name="HitboxComponent" type="Area2D" parent="SpritePivot/AttackPivot" unique_id=1611362609]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("4_630ee")
+metadata/_custom_type_script = "uid://d3mdpakaxxntk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpritePivot/AttackPivot/HitboxComponent" unique_id=568256630]
+position = Vector2(125, -7)
+shape = SubResource("RectangleShape2D_ht3sd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=451155044]
+shape = SubResource("RectangleShape2D_74ll1")
 
 [node name="HurtboxComponent" type="Area2D" parent="." unique_id=499405584]
 unique_name_in_owner = true
@@ -44,18 +59,6 @@ metadata/_custom_type_script = "uid://dkcds8sm4l5ch"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent" unique_id=1332855051]
 position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_vppc5")
-
-[node name="AttackPivot" type="Node2D" parent="." unique_id=2031215815]
-
-[node name="HitboxComponent" type="Area2D" parent="AttackPivot" unique_id=1611362609]
-collision_layer = 0
-collision_mask = 4
-script = ExtResource("4_630ee")
-metadata/_custom_type_script = "uid://d3mdpakaxxntk"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackPivot/HitboxComponent" unique_id=568256630]
-position = Vector2(125, -7)
-shape = SubResource("RectangleShape2D_ht3sd")
 
 [node name="HealthComponent" type="Node" parent="." unique_id=766530733]
 unique_name_in_owner = true
@@ -91,3 +94,9 @@ metadata/_custom_type_script = "uid://cyxdix6tpmnit"
 script = ExtResource("9_8ghef")
 idleState = NodePath("../BasicEnemyIdleState")
 metadata/_custom_type_script = "uid://bobme5gs3m4v1"
+
+[node name="FacingComponent" type="Node" parent="." unique_id=468440005 node_paths=PackedStringArray("facing_root")]
+unique_name_in_owner = true
+script = ExtResource("10_8ghef")
+facing_root = NodePath("../SpritePivot/AttackPivot")
+metadata/_custom_type_script = "uid://1wdd0meh6i1"

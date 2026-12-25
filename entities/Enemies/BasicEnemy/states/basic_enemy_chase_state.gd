@@ -1,11 +1,10 @@
 class_name BasicEnemyChaseState extends State
 
 @onready var enemy: EnemyBase = get_owner() as EnemyBase
-
-@export var attack_state: State
 @export var vertical_tolerance: float = 48.0
 # States
 @export var idleState : State
+@export var attack_state: State
 
 func physics_update(_delta: float) -> void:
 	
@@ -23,6 +22,9 @@ func physics_update(_delta: float) -> void:
 	var horizontal_distance: float = absf(target_offset.x)
 	var vertical_distance: float = absf(target_offset.y)
 
+	# Face the enemy at their target
+	enemy.facing.look_horizontal(target_offset.x)
+	
 	# Check whether the player is too far away.
 	if enemy.get_distance_to_target() > enemy.disengage_range:
 		enemy.target = null

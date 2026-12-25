@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://bnwt0dqh1unsi" path="res://scripts/components/abilities/dash_ability_component.gd" id="10_tjdhl"]
 [ext_resource type="Script" uid="uid://dkcds8sm4l5ch" path="res://scripts/components/hurtbox_component.gd" id="11_x08pd"]
 [ext_resource type="PackedScene" uid="uid://j2cdorbkee34" path="res://entities/weapons/WeaponSword.tscn" id="12_a1qjk"]
+[ext_resource type="Script" uid="uid://1wdd0meh6i1" path="res://scripts/components/facing_component.gd" id="13_j3ovn"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ypkcv"]
 animations = [{
@@ -90,10 +91,11 @@ moveState = NodePath("../Move")
 dashAbility = NodePath("../../DashAbilityComponent")
 metadata/_custom_type_script = "uid://cnape8mvuwrcm"
 
-[node name="DashAbilityComponent" type="Node" parent="." unique_id=1963820441 node_paths=PackedStringArray("movement_component", "cooldown")]
+[node name="DashAbilityComponent" type="Node" parent="." unique_id=1963820441 node_paths=PackedStringArray("movement_component", "facing", "cooldown")]
 unique_name_in_owner = true
 script = ExtResource("10_tjdhl")
 movement_component = NodePath("../MovementComponent")
+facing = NodePath("../FacingComponent")
 cooldown = NodePath("DashTimer")
 unlocked = true
 metadata/_custom_type_script = "uid://bnwt0dqh1unsi"
@@ -121,3 +123,10 @@ shape = SubResource("RectangleShape2D_g4v7s")
 unique_name_in_owner = true
 position = Vector2(37, -25)
 scale = Vector2(0.27999967, 0.27999967)
+damage = 5.0
+
+[node name="FacingComponent" type="Node" parent="." unique_id=577962468 node_paths=PackedStringArray("facing_root")]
+unique_name_in_owner = true
+script = ExtResource("13_j3ovn")
+facing_root = NodePath("..")
+metadata/_custom_type_script = "uid://1wdd0meh6i1"

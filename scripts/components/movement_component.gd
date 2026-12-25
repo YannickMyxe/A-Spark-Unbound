@@ -15,21 +15,8 @@ var _coyote_jumped := false  # if already jumped in coyote time
 var direction := Vector2.ZERO
 var wants_to_jump := false
 
-var horizontal_look_direction: LookDirectionHorizontal = LookDirectionHorizontal.RIGHT
-var vertical_look_direction: LookDirectionVertical = LookDirectionVertical.NEUTRAL
-signal VerticalLookDirectionChanged(direction: LookDirectionVertical)
-signal HorizontalLookDirectionChanged(direction: LookDirectionHorizontal)
-
 var velocity_override_active := false
 var velocity_override := Vector2.ZERO
-
-enum LookDirectionVertical {
-	NEUTRAL, UP, DOWN
-}
-
-enum LookDirectionHorizontal {
-	LEFT, RIGHT
-}
 
 func tick(delta: float) -> void:
 	if body == null:
@@ -48,8 +35,6 @@ func tick(delta: float) -> void:
 func _normal_movement_handler(delta: float) -> void:
 	if allow_movement:
 		body.velocity.x = direction.x * speed
-		updateLookDirection()
-	# showDirection(lookDirection)
 
 	var is_on_floor: bool = body.is_on_floor()
 	# Handle Gravity when not touching the floor
@@ -88,64 +73,9 @@ func stop_coyote_jump() -> void:
 	_coyote_jumped = false
 	pass
 
-func updateLookDirection() -> void:
-	# Set the looking direction based on the direction vector
-	if direction.x > 0:
-		_update_horizontal(LookDirectionHorizontal.RIGHT)
-	elif direction.x < 0:
-		_update_horizontal(LookDirectionHorizontal.LEFT)
-
-	# If not looking up or down, you can also look neutral unlike Left/Right
-	if direction.y < 0:
-		_update_vertical(LookDirectionVertical.UP)
-	elif direction.y > 0:
-		_update_vertical(LookDirectionVertical.DOWN)
-	else:
-		_update_vertical(LookDirectionVertical.NEUTRAL)
-
-	pass
-
-func showDirection() -> void:
-	var H_Dir := "Left" if horizontal_look_direction == LookDirectionHorizontal.LEFT else "Right"
-	var V_Dir: String
-
-	match vertical_look_direction:
-		LookDirectionVertical.DOWN:
-			V_Dir = "Down"
-		LookDirectionVertical.UP:
-			V_Dir = "Up"
-		LookDirectionVertical.NEUTRAL:
-			V_Dir = "Neutral"
-
-	print("Looking: [%s, %s]" % [H_Dir, V_Dir])
-	pass
-
-func _update_vertical(dir: LookDirectionVertical) -> void:
-	if dir == vertical_look_direction: return
-
-	vertical_look_direction = dir
-	VerticalLookDirectionChanged.emit(dir)
-	pass
-
-func _update_horizontal(dir: LookDirectionHorizontal) -> void:
-	if dir == horizontal_look_direction: return
-
-	horizontal_look_direction = dir
-	HorizontalLookDirectionChanged.emit(dir)
-	pass
-
 func set_velocity_override(new_velocity: Vector2) -> void:
 	velocity_override = new_velocity
 	velocity_override_active = true
 
 func clear_velocity_override() -> void:
 	velocity_override_active = false
-
-func facing_direction_vector() -> Vector2:
-	if horizontal_look_direction == LookDirectionHorizontal.LEFT:
-		return Vector2.LEFT
-	else:
-		return Vector2.RIGHT
-
-func facing_direction() -> LookDirectionHorizontal:
-	return horizontal_look_direction

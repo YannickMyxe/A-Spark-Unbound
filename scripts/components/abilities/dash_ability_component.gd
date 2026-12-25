@@ -5,6 +5,7 @@ class_name DashAbilityComponent extends AbilityWithCooldownComponent
 @export var dash_speed_multiplier: float = 4.5  # To amplify the speed without having to write a massive speed number
 @export var dash_duration: float = 0.2
 @export var movement_component: MovementComponent
+@export var facing: FacingComponent
 
 signal dash_finished
 
@@ -20,7 +21,7 @@ func start_dash(direction: Vector2) -> void:
 
 	# Set to the facing direction if no horizontal velocity is detected
 	if is_zero_approx(direction.x):
-		direction = movement_component.facing_direction_vector()
+		direction = facing.facing_direction_vector()
 
 	is_dashing = true
 	dash_timer = dash_duration
