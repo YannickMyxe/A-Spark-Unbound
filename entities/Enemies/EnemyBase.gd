@@ -1,7 +1,8 @@
 class_name EnemyBase extends CharacterBody2D
 
-@export var health: HealthComponent
-@export var hurtbox: HurtboxComponent
+@onready var health: HealthComponent = %HealthComponent
+@onready var hurtbox: HurtboxComponent = %HurtboxComponent
+@onready var detection_area: Area2D = %DetectionArea
 
 @export var detection_range : float = 255
 @export var attack_range : float = 55
@@ -9,8 +10,7 @@ class_name EnemyBase extends CharacterBody2D
 @export var attack_telegraph : float = 0.45
 @export var attack_active_duration : float = 0.15
 @export var recovery_duration : float = 0.65
-@export var Disengage_range : float = 355
-@export var detection_area: Area2D
+@export var disengage_range : float = 355
 
 var target : CharacterBody2D = null
 
