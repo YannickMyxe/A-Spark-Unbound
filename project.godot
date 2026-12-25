@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Project_metro"
+config/name="A_Spark_Unbound"
 run/main_scene="uid://bei63mpq7vfyu"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
