@@ -47,4 +47,4 @@ func physics_update(_delta: float) -> void:
 	enemy.velocity.x = signf(target_offset.x) * enemy.movement_speed
 
 func getName() -> String:
-	return "BasicEnemy::ChaseState"
+	return "BasicEnemy::Chase"

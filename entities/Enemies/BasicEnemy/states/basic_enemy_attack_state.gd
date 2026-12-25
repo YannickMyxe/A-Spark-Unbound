@@ -74,4 +74,7 @@ func enterState() -> void:
 func exitState() -> void:
 	enemy.velocity.x = 0
 	enemy.hitbox_shape.set_deferred("disabled", true)
-	ready_at[current_attack] = Time.get_ticks_msec() + int(current_attack.cooldown * 1000)	
+	ready_at[current_attack] = Time.get_ticks_msec() + int(current_attack.cooldown * 1000)
+
+func getName() -> String:
+	return "BasicEnemy::Attack"

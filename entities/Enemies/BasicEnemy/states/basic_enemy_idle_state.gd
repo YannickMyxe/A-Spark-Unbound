@@ -10,4 +10,4 @@ func physics_update(_delta: float) -> void:
 		switchState(chaseState)
 
 func getName() -> String:
-	return "BasicEnemy::IdleState"
+	return "BasicEnemy::Idle"
