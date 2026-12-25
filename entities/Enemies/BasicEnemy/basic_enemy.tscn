@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bj2cqrxhrw7py"]
 
-[ext_resource type="Script" uid="uid://c2huvmirk38gc" path="res://entities/Enemies/EnemyBase.gd" id="1_5y7ca"]
+[ext_resource type="Script" uid="uid://b3yqdf76cf8x5" path="res://entities/Enemies/BasicEnemy/basic_enemy.gd" id="1_630ee"]
 [ext_resource type="Texture2D" uid="uid://dlck5b0oimt7v" path="res://assets/textures/player.png" id="2_sx2rm"]
 [ext_resource type="Script" uid="uid://dkcds8sm4l5ch" path="res://scripts/components/hurtbox_component.gd" id="3_lo63u"]
 [ext_resource type="Script" uid="uid://d3mdpakaxxntk" path="res://scripts/components/hitbox_component.gd" id="4_630ee"]
@@ -22,13 +22,10 @@ size = Vector2(72, 69)
 [sub_resource type="CircleShape2D" id="CircleShape2D_74ll1"]
 radius = 250.0
 
-[node name="BasicEnemy" type="CharacterBody2D" unique_id=1041520096 node_paths=PackedStringArray("health", "hurtbox", "detection_area")]
+[node name="BasicEnemy" type="CharacterBody2D" unique_id=1041520096]
 collision_layer = 2
 collision_mask = 5
-script = ExtResource("1_5y7ca")
-health = NodePath("HealthComponent")
-hurtbox = NodePath("HurtboxComponent")
-detection_area = NodePath("DetectionArea")
+script = ExtResource("1_630ee")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=451155044]
 position = Vector2(-2, 0)
@@ -38,6 +35,8 @@ shape = SubResource("RectangleShape2D_74ll1")
 texture = ExtResource("2_sx2rm")
 
 [node name="HurtboxComponent" type="Area2D" parent="." unique_id=499405584]
+collision_layer = 2
+collision_mask = 0
 script = ExtResource("3_lo63u")
 metadata/_custom_type_script = "uid://dkcds8sm4l5ch"
 
@@ -48,6 +47,8 @@ shape = SubResource("RectangleShape2D_vppc5")
 [node name="AttackPivot" type="Node2D" parent="." unique_id=2031215815]
 
 [node name="HitboxComponent" type="Area2D" parent="AttackPivot" unique_id=1611362609]
+collision_layer = 0
+collision_mask = 4
 script = ExtResource("4_630ee")
 metadata/_custom_type_script = "uid://d3mdpakaxxntk"
 
@@ -72,8 +73,10 @@ collision_mask = 4
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=964869695]
 shape = SubResource("CircleShape2D_74ll1")
 
-[node name="BasicEnemyStateMachine" type="Node" parent="." unique_id=474420577]
+[node name="BasicEnemyStateMachine" type="Node" parent="." unique_id=474420577 node_paths=PackedStringArray("initial_state")]
+unique_name_in_owner = true
 script = ExtResource("7_sx2rm")
+initial_state = NodePath("BasicEnemyIdleState")
 metadata/_custom_type_script = "uid://kb0y84eaa2c6"
 
 [node name="BasicEnemyIdleState" type="Node" parent="BasicEnemyStateMachine" unique_id=1585411465 node_paths=PackedStringArray("chaseState")]

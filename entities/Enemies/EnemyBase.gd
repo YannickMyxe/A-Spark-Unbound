@@ -1,4 +1,4 @@
-class_name EnemyBase extends Node2D
+class_name EnemyBase extends CharacterBody2D
 
 @export var health: HealthComponent
 @export var hurtbox: HurtboxComponent
@@ -42,10 +42,15 @@ func on_enemy_death() -> void:
 	queue_free()
 	pass
 
-func _on_body_entered(target: Node2D) -> void:
+func _on_body_entered(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		target = body as CharacterBody2D
+		print("Enemy detected player")
 	pass
 
-func _on_body_exited(target: Node2D) -> void:
+func _on_body_exited(body: Node2D) -> void:
+	if body == target:
+		print("Player left detection area")
 	pass
 
 func get_distance_to_target() -> float:
