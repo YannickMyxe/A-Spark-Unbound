@@ -47,29 +47,6 @@ func physics_update(delta: float) -> void:
 	
 	pass
 
-func pick_attack() -> bool:
-	var distance: float = enemy.get_horizontal_distance_to_target()
-	var options: Array[AttackData] = []
-	var weights := PackedFloat32Array()
-	
-	for attack in enemy.attacks:
-		if distance < attack.min_range or distance > attack.max_range:
-			continue
-		
-		# Check the individual cooldown
-		if Time.get_ticks_msec() < ready_at.get(attack, 0):
-			continue
-		
-		options.append(attack)
-		weights.append(attack.weight)
-
-	if options.is_empty():
-		return false
-	
-	current_attack = options[rng.rand_weighted(weights)]
-	print("Picked {}", [current_attack])
-	return true
-
 func choose_attack_or_chase(chase_weight: float) -> bool:
 	var distance := enemy.get_horizontal_distance_to_target()
 
@@ -102,6 +79,7 @@ func choose_attack_or_chase(chase_weight: float) -> bool:
 
 	# Index 0 represents Chase.
 	if selected_index == 0:
+		print("[%s] Decided to keep chasing." % enemy.name)
 		return false
 
 	# Remaining indices represent attacks.
@@ -110,6 +88,14 @@ func choose_attack_or_chase(chase_weight: float) -> bool:
 	return true
 
 func enterState() -> void:
+	var attack_name := current_attack.resource_path.get_file().get_basename()
+
+	print("[%s] Starting attack: %s | Damage: %.1f" % [
+		enemy.name,
+		attack_name,
+		current_attack.damage
+	])
+	
 	# Each enemy needs its own shape, or they'd all resize together
 	var shape := RectangleShape2D.new()
 	shape.size = current_attack.hitbox_size
