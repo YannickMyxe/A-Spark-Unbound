@@ -84,8 +84,7 @@ script = ExtResource("8_630ee")
 chaseState = NodePath("../BasicEnemyChaseState")
 metadata/_custom_type_script = "uid://cyxdix6tpmnit"
 
-[node name="BasicEnemyChaseState" type="Node" parent="BasicEnemyStateMachine" unique_id=1520235015 node_paths=PackedStringArray("enemy", "idleState")]
+[node name="BasicEnemyChaseState" type="Node" parent="BasicEnemyStateMachine" unique_id=1520235015 node_paths=PackedStringArray("idleState")]
 script = ExtResource("9_8ghef")
-enemy = NodePath("../..")
 idleState = NodePath("../BasicEnemyIdleState")
 metadata/_custom_type_script = "uid://bobme5gs3m4v1"

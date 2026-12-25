@@ -1,6 +1,6 @@
 class_name BasicEnemy extends EnemyBase
 
-@onready var stateMachine: BasicEnemyChaseState = %BasicEnemyStateMachine
+@onready var stateMachine: BasicEnemyStateMachine = %BasicEnemyStateMachine
 
 func _physics_process(delta: float) -> void:
 	
