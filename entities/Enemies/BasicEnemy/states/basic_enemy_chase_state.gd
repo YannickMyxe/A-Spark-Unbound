@@ -24,4 +24,3 @@ func physics_update(_delta: float) -> void:
 
 func getName() -> String:
 	return "BasicEnemy::ChaseState"
-

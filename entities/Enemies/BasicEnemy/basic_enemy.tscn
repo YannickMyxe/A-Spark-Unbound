@@ -7,6 +7,8 @@
 [ext_resource type="Script" uid="uid://il8v1ulw187x" path="res://scripts/components/health_component.gd" id="5_8ghef"]
 [ext_resource type="Script" uid="uid://ilvri5tl6jf5" path="res://scripts/components/stagger_component.gd" id="6_rifd2"]
 [ext_resource type="Script" uid="uid://kb0y84eaa2c6" path="res://entities/Enemies/BasicEnemy/basic_enemy_state_machine.gd" id="7_sx2rm"]
+[ext_resource type="Script" uid="uid://cyxdix6tpmnit" path="res://entities/Enemies/BasicEnemy/states/basic_enemy_idle_state.gd" id="8_630ee"]
+[ext_resource type="Script" uid="uid://bobme5gs3m4v1" path="res://entities/Enemies/BasicEnemy/states/basic_enemy_chase_state.gd" id="9_8ghef"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_74ll1"]
 size = Vector2(160, 162)
@@ -73,3 +75,11 @@ shape = SubResource("CircleShape2D_74ll1")
 [node name="BasicEnemyStateMachine" type="Node" parent="." unique_id=474420577]
 script = ExtResource("7_sx2rm")
 metadata/_custom_type_script = "uid://kb0y84eaa2c6"
+
+[node name="BasicEnemyIdleState" type="Node" parent="BasicEnemyStateMachine" unique_id=1585411465]
+script = ExtResource("8_630ee")
+metadata/_custom_type_script = "uid://cyxdix6tpmnit"
+
+[node name="BasicEnemyChaseState" type="Node" parent="BasicEnemyStateMachine" unique_id=1520235015]
+script = ExtResource("9_8ghef")
+metadata/_custom_type_script = "uid://bobme5gs3m4v1"
