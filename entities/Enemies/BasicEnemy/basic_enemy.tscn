@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://cyxdix6tpmnit" path="res://entities/Enemies/BasicEnemy/states/basic_enemy_idle_state.gd" id="8_630ee"]
 [ext_resource type="Script" uid="uid://bobme5gs3m4v1" path="res://entities/Enemies/BasicEnemy/states/basic_enemy_chase_state.gd" id="9_8ghef"]
 [ext_resource type="Script" uid="uid://1wdd0meh6i1" path="res://scripts/components/facing_component.gd" id="10_8ghef"]
+[ext_resource type="Script" uid="uid://yv0c1rdt1gas" path="res://entities/Enemies/BasicEnemy/states/basic_enemy_attack_state.gd" id="10_rifd2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ht3sd"]
 size = Vector2(72, 69)
@@ -94,6 +95,11 @@ metadata/_custom_type_script = "uid://cyxdix6tpmnit"
 script = ExtResource("9_8ghef")
 idleState = NodePath("../BasicEnemyIdleState")
 metadata/_custom_type_script = "uid://bobme5gs3m4v1"
+
+[node name="BasicEnemyAttackState" type="Node" parent="BasicEnemyStateMachine" unique_id=1735288678 node_paths=PackedStringArray("idleState")]
+script = ExtResource("10_rifd2")
+idleState = NodePath("../BasicEnemyIdleState")
+metadata/_custom_type_script = "uid://yv0c1rdt1gas"
 
 [node name="FacingComponent" type="Node" parent="." unique_id=468440005 node_paths=PackedStringArray("facing_root")]
 unique_name_in_owner = true
