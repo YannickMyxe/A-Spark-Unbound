@@ -48,6 +48,7 @@ metadata/_custom_type_script = "uid://d3mdpakaxxntk"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SpritePivot/AttackPivot/HitboxComponent" unique_id=568256630]
 position = Vector2(125, -7)
 shape = SubResource("RectangleShape2D_ht3sd")
+disabled = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=451155044]
 shape = SubResource("RectangleShape2D_74ll1")

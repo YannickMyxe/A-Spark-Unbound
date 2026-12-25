@@ -1,7 +1,6 @@
 class_name BasicEnemyAttackState extends State
 
 @onready var enemy: EnemyBase = get_owner() as EnemyBase
-@export var facing: FacingComponent
 # States
 @export var idleState : State
 
@@ -14,7 +13,7 @@ var time_left: float = 0.0
 var ready_at := {}
 var rng := RandomNumberGenerator.new() 
 
-func physics_process(delta: float) -> void:
+func physics_update(delta: float) -> void:
 	if not is_instance_valid(enemy.target):
 		# No valid target found, switching to Idle
 		switchState(idleState)

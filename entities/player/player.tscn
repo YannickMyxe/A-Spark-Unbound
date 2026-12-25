@@ -118,7 +118,7 @@ one_shot = true
 
 [node name="HurtboxComponent" type="Area2D" parent="." unique_id=5280963]
 unique_name_in_owner = true
-collision_layer = 512
+collision_layer = 4
 collision_mask = 3
 script = ExtResource("11_x08pd")
 metadata/_custom_type_script = "uid://dkcds8sm4l5ch"
