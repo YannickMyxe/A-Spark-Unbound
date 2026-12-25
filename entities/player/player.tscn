@@ -5,10 +5,10 @@
 [ext_resource type="Script" uid="uid://bh2d1068a1mi8" path="res://scripts/components/input_component.gd" id="3_taegk"]
 [ext_resource type="Script" uid="uid://il8v1ulw187x" path="res://scripts/components/health_component.gd" id="3_xd3k7"]
 [ext_resource type="Script" uid="uid://ui57to8slja3" path="res://scripts/components/movement_component.gd" id="4_kee72"]
-[ext_resource type="Script" uid="uid://c0pu3wq4dilrp" path="res://scripts/states/player/player_state_machine.gd" id="6_6nm46"]
-[ext_resource type="Script" uid="uid://cc6hbgft48ov8" path="res://scripts/states/player/player_idle_state.gd" id="7_ef06p"]
-[ext_resource type="Script" uid="uid://ccx14bh7cjhr0" path="res://scripts/states/player/player_move_state.gd" id="8_i623q"]
-[ext_resource type="Script" uid="uid://da0hhwrydoxxn" path="res://scripts/states/player/player_dash_state.gd" id="9_ef06p"]
+[ext_resource type="Script" path="res://scripts/states/player/player_state_machine.gd" id="6_6nm46"]
+[ext_resource type="Script" path="res://scripts/states/player/player_idle_state.gd" id="7_ef06p"]
+[ext_resource type="Script" path="res://scripts/states/player/player_move_state.gd" id="8_i623q"]
+[ext_resource type="Script" path="res://scripts/states/player/player_dash_state.gd" id="9_ef06p"]
 [ext_resource type="Script" uid="uid://bnwt0dqh1unsi" path="res://scripts/components/abilities/dash_ability_component.gd" id="10_tjdhl"]
 [ext_resource type="Script" uid="uid://dkcds8sm4l5ch" path="res://scripts/components/hurtbox_component.gd" id="11_x08pd"]
 [ext_resource type="PackedScene" uid="uid://j2cdorbkee34" path="res://entities/weapons/WeaponSword.tscn" id="12_a1qjk"]
@@ -30,7 +30,7 @@ size = Vector2(64, 64)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(59, 58)
 
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=2106279596 groups=["player"]]
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=2106279596]
 script = ExtResource("1_gb1tc")
 metadata/_edit_group_ = true
 
