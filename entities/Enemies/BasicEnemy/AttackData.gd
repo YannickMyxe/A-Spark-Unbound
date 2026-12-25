@@ -1,6 +1,6 @@
 class_name AttackData extends Resource
 
-@export var damage: float = 1
+@export var damage: float = 10
 @export_group("Range")
 @export var min_range: float = 0
 @export var max_range: float = 75
