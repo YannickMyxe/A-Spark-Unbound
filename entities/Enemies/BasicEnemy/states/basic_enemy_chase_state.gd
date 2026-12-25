@@ -19,7 +19,7 @@ func physics_update(_delta: float) -> void:
 			enemy.target.global_position - enemy.global_position
 	)
 	
-	var horizontal_distance: float = absf(target_offset.x)
+	var horizontal_distance: float = enemy.get_horizontal_distance_to_target()
 	var vertical_distance: float = absf(target_offset.y)
 
 	# Face the enemy at their target
