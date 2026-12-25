@@ -12,6 +12,7 @@ var target : CharacterBody2D = null
 
 @export var disengage_range: float = 355
 @export var movement_speed: float = 45
+@export var preferred_engagement_distance: float = 65.0
 
 func _ready() -> void:
 	health.health_changed.connect(_on_hp_change)
@@ -61,9 +62,4 @@ func get_horizontal_distance_to_target() -> float:
 	return absf(target.global_position.x - global_position.x)
 
 func get_stop_distance() -> float:
-	if attacks.is_empty():
-		return 0.0
-	var closest := INF
-	for attack in attacks:
-		closest = minf(closest, attack.max_range)
-	return closest
+	return preferred_engagement_distance

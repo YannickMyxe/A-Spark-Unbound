@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="AttackData" format=3 uid="uid://cvxqh4vdkeuks"]
+
+[ext_resource type="Script" uid="uid://6vi3tr7njk1y" path="res://entities/Enemies/BasicEnemy/AttackData.gd" id="1_8eltf"]
+
+[resource]
+script = ExtResource("1_8eltf")
+weight = 2.5
+damage = 16.0
+min_range = 35.0
+max_range = 125.0
+telegraph = 0.55
+active = 0.18
+recovery = 0.75
+cooldown = 1.8
+hitbox_size = Vector2(85, 65)
+hitbox_offset = Vector2(55, -7)
+lunge_speed = 70.0
+metadata/_custom_type_script = "uid://6vi3tr7njk1y"

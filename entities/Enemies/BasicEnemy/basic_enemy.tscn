@@ -3,9 +3,11 @@
 [ext_resource type="Script" uid="uid://b3yqdf76cf8x5" path="res://entities/Enemies/BasicEnemy/Basic_enemy.gd" id="1_630ee"]
 [ext_resource type="Texture2D" uid="uid://dlck5b0oimt7v" path="res://assets/textures/player.png" id="2_sx2rm"]
 [ext_resource type="Script" uid="uid://6vi3tr7njk1y" path="res://entities/Enemies/BasicEnemy/AttackData.gd" id="2_u6i63"]
-[ext_resource type="Resource" uid="uid://dfxpyagtt0q30" path="res://entities/Enemies/BasicEnemy/basic_melee_attack.tres" id="3_172v0"]
+[ext_resource type="Resource" uid="uid://xjvcx4537q63" path="res://entities/Enemies/BasicEnemy/attackdata/dash_melee_attack.tres" id="3_fbcly"]
 [ext_resource type="Script" uid="uid://dkcds8sm4l5ch" path="res://scripts/components/hurtbox_component.gd" id="3_lo63u"]
 [ext_resource type="Script" uid="uid://d3mdpakaxxntk" path="res://scripts/components/hitbox_component.gd" id="4_630ee"]
+[ext_resource type="Resource" uid="uid://cvxqh4vdkeuks" path="res://entities/Enemies/BasicEnemy/attackdata/heavy_melee_attack.tres" id="4_qqtxy"]
+[ext_resource type="Resource" uid="uid://dfxpyagtt0q30" path="res://entities/Enemies/BasicEnemy/attackdata/quick_melee_attack.tres" id="5_4wuls"]
 [ext_resource type="Script" uid="uid://il8v1ulw187x" path="res://scripts/components/health_component.gd" id="5_8ghef"]
 [ext_resource type="Script" uid="uid://ilvri5tl6jf5" path="res://scripts/components/stagger_component.gd" id="6_rifd2"]
 [ext_resource type="Script" uid="uid://kb0y84eaa2c6" path="res://entities/Enemies/BasicEnemy/basic_enemy_state_machine.gd" id="7_sx2rm"]
@@ -30,7 +32,7 @@ radius = 250.0
 collision_layer = 2
 collision_mask = 5
 script = ExtResource("1_630ee")
-attacks = Array[ExtResource("2_u6i63")]([ExtResource("3_172v0")])
+attacks = Array[ExtResource("2_u6i63")]([ExtResource("3_fbcly"), ExtResource("4_qqtxy"), ExtResource("5_4wuls")])
 
 [node name="SpritePivot" type="Node2D" parent="." unique_id=1466486111]
 

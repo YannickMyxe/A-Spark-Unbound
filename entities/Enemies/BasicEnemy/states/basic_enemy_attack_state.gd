@@ -13,6 +13,9 @@ var time_left: float = 0.0
 var ready_at := {}
 var rng := RandomNumberGenerator.new() 
 
+func _ready() -> void:
+	rng.randomize()
+
 func physics_update(delta: float) -> void:
 	if not is_instance_valid(enemy.target):
 		# No valid target found, switching to Idle
@@ -27,6 +30,11 @@ func physics_update(delta: float) -> void:
 		Phase.TELEGRAPH:
 			phase = Phase.ACTIVE
 			time_left = current_attack.active
+
+			# Start this specific attack's cooldown.
+			ready_at[current_attack] = Time.get_ticks_msec() \
+					+ int(current_attack.cooldown * 1000.0)
+
 			enemy.velocity.x = direction * current_attack.lunge_speed
 			enemy.hitbox_shape.set_deferred("disabled", false)
 		Phase.ACTIVE:
@@ -47,14 +55,19 @@ func pick_attack() -> bool:
 	for attack in enemy.attacks:
 		if distance < attack.min_range or distance > attack.max_range:
 			continue
+		
+		# Check the individual cooldown
 		if Time.get_ticks_msec() < ready_at.get(attack, 0):
 			continue
+		
 		options.append(attack)
 		weights.append(attack.weight)
 
 	if options.is_empty():
 		return false
+	
 	current_attack = options[rng.rand_weighted(weights)]
+	print("Picked {}", [current_attack])
 	return true
 
 func enterState() -> void:
@@ -74,7 +87,6 @@ func enterState() -> void:
 func exitState() -> void:
 	enemy.velocity.x = 0
 	enemy.hitbox_shape.set_deferred("disabled", true)
-	ready_at[current_attack] = Time.get_ticks_msec() + int(current_attack.cooldown * 1000)
 
 func getName() -> String:
 	return "BasicEnemy::Attack"

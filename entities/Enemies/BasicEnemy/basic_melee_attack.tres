@@ -1,7 +1,0 @@
-[gd_resource type="Resource" script_class="AttackData" format=3 uid="uid://dfxpyagtt0q30"]
-
-[ext_resource type="Script" uid="uid://6vi3tr7njk1y" path="res://entities/Enemies/BasicEnemy/AttackData.gd" id="1_4ukd3"]
-
-[resource]
-script = ExtResource("1_4ukd3")
-metadata/_custom_type_script = "uid://6vi3tr7njk1y"
