@@ -5,15 +5,13 @@ class_name EnemyBase extends CharacterBody2D
 @onready var detection_area: Area2D = %DetectionArea
 @onready var facing: FacingComponent = %FacingComponent
 
-@export var detection_range : float = 255
-@export var attack_range : float = 55
-@export var movement_speed : float = 90
-@export var attack_telegraph : float = 0.45
-@export var attack_active_duration : float = 0.15
-@export var recovery_duration : float = 0.65
-@export var disengage_range : float = 355
-
+@export var attacks: Array[AttackData] = []
+@onready var hitbox: HitboxComponent = %HitboxComponent
+@onready var hitbox_shape: CollisionShape2D = %HitboxComponent.get_node("CollisionShape2D")
 var target : CharacterBody2D = null
+
+@export var disengage_range: float = 355
+@export var movement_speed: float = 45
 
 func _ready() -> void:
 	health.health_changed.connect(_on_hp_change)
@@ -55,3 +53,11 @@ func get_distance_to_target() -> float:
 	return global_position.distance_to(
 			target.global_position
 	)
+
+func get_stop_distance() -> float:
+	if attacks.is_empty():
+		return 0.0
+	var closest := INF
+	for attack in attacks:
+		closest = minf(closest, attack.max_range)
+	return closest

@@ -38,9 +38,11 @@ texture = ExtResource("2_sx2rm")
 [node name="AttackPivot" type="Node2D" parent="SpritePivot" unique_id=2031215815]
 
 [node name="HitboxComponent" type="Area2D" parent="SpritePivot/AttackPivot" unique_id=1611362609]
+unique_name_in_owner = true
 collision_layer = 0
 collision_mask = 4
 script = ExtResource("4_630ee")
+damage = 1.0
 metadata/_custom_type_script = "uid://d3mdpakaxxntk"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SpritePivot/AttackPivot/HitboxComponent" unique_id=568256630]
@@ -91,9 +93,10 @@ script = ExtResource("8_630ee")
 chaseState = NodePath("../BasicEnemyChaseState")
 metadata/_custom_type_script = "uid://cyxdix6tpmnit"
 
-[node name="BasicEnemyChaseState" type="Node" parent="BasicEnemyStateMachine" unique_id=1520235015 node_paths=PackedStringArray("idleState")]
+[node name="BasicEnemyChaseState" type="Node" parent="BasicEnemyStateMachine" unique_id=1520235015 node_paths=PackedStringArray("idleState", "attack_state")]
 script = ExtResource("9_8ghef")
 idleState = NodePath("../BasicEnemyIdleState")
+attack_state = NodePath("../BasicEnemyAttackState")
 metadata/_custom_type_script = "uid://bobme5gs3m4v1"
 
 [node name="BasicEnemyAttackState" type="Node" parent="BasicEnemyStateMachine" unique_id=1735288678 node_paths=PackedStringArray("idleState")]

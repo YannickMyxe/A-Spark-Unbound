@@ -4,7 +4,7 @@ class_name BasicEnemyChaseState extends State
 @export var vertical_tolerance: float = 48.0
 # States
 @export var idleState : State
-@export var attack_state: State
+@export var attack_state: BasicEnemyAttackState
 
 func physics_update(_delta: float) -> void:
 	
@@ -31,18 +31,20 @@ func physics_update(_delta: float) -> void:
 		enemy.velocity.x = 0.0
 		switchState(idleState)
 		return
-	
-	# Player is within melee range.
-	if horizontal_distance <= enemy.attack_range and vertical_distance <= vertical_tolerance:
+
+	# Attack if one is off cooldown and in range
+	if vertical_distance <= vertical_tolerance and attack_state.pick_attack():
 		enemy.velocity.x = 0.0
-		print("Going to attack!")
-		# switchState(attack_state)
+		switchState(attack_state)
 		return
 
-	# Otherwise, move towards the player.
-	enemy.velocity.x = (
-		signf(target_offset.x) * enemy.movement_speed
-	)
+	# Close enough, but waiting for a cooldown
+	if horizontal_distance <= enemy.get_stop_distance():
+		enemy.velocity.x = 0.0
+		return
+
+	# Otherwise, move towards the player
+	enemy.velocity.x = signf(target_offset.x) * enemy.movement_speed
 
 func getName() -> String:
 	return "BasicEnemy::ChaseState"
