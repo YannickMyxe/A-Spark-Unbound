@@ -31,8 +31,8 @@ script = ExtResource("1_1m6my")
 layout_mode = 0
 offset_left = 24.0
 offset_top = 33.0
-offset_right = 374.0
-offset_bottom = 130.0
+offset_right = 640.0
+offset_bottom = 116.0
 
 [node name="NinePatchRect" type="NinePatchRect" parent="MarginContainer" unique_id=1657313959]
 layout_mode = 2
@@ -45,10 +45,10 @@ patch_margin_right = 181
 unique_name_in_owner = true
 show_behind_parent = true
 layout_mode = 0
-offset_left = 126.0
-offset_top = 18.0
-offset_right = 330.0
-offset_bottom = 88.0
+offset_left = 129.0
+offset_top = 15.0
+offset_right = 589.0
+offset_bottom = 75.0
 value = 50.0
 rounded = true
 nine_patch_stretch = true
