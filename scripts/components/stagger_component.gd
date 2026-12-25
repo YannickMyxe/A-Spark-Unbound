@@ -1,4 +1,4 @@
-class_name StagerableEnemyBase extends EnemyBase
+class_name StaggerComponent extends Node
 
 
 # Called when the node enters the scene tree for the first time.

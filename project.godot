@@ -31,10 +31,6 @@ folder_colors={
 "res://assets/textures/": "green"
 }
 
-[global_group]
-
-player="The player character"
-
 [input]
 
 move_left={

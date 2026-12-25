@@ -40,18 +40,18 @@ func tick(delta: float) -> void:
 	if velocity_override_active:
 		body.velocity = velocity_override
 	else:
-		_normal_movement_hanlder(delta)
+		_normal_movement_handler(delta)
 
 	body.move_and_slide()
 
 # Apply un-overriden movement
-func _normal_movement_hanlder(delta: float) -> void:
+func _normal_movement_handler(delta: float) -> void:
 	if allow_movement:
 		body.velocity.x = direction.x * speed
 		updateLookDirection()
 	# showDirection(lookDirection)
 
-	var is_on_floor = body.is_on_floor()
+	var is_on_floor: bool = body.is_on_floor()
 	# Handle Gravity when not touching the floor
 
 	if not is_on_floor:

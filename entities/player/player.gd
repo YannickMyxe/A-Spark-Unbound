@@ -26,7 +26,7 @@ func _physics_process(delta: float) -> void:
 	# First: let state_machine handle player state
 	stateMachine.physics_update(delta)
 
-	# Second: Let movementCompontent apply the movement
+	# Second: Let movementComponent apply the movement
 	movement.tick(delta)
 
 	if (inputComponent.attack_pressed):

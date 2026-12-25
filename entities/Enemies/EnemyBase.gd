@@ -1,4 +1,4 @@
-class_name EnemyBase extends Node
+class_name EnemyBase extends Node2D
 
 @export var health: HealthComponent
 @export var hurtbox: HurtboxComponent
@@ -10,13 +10,20 @@ class_name EnemyBase extends Node
 @export var attack_active_duration : float = 0.15
 @export var recovery_duration : float = 0.65
 @export var Disengage_range : float = 355
+@export var detection_area: Area2D
 
-var target : CharacterBody2D
+var target : CharacterBody2D = null
 
 func _ready() -> void:
 	health.health_changed.connect(_on_hp_change)
 	hurtbox.on_hit_recieved.connect(_on_hit_received)
 	health.dead.connect(on_enemy_death)
+
+	# connect player detection
+	detection_area.body_entered.connect(_on_body_entered)
+	detection_area.body_exited.connect(_on_body_exited)
+	
+	# Try to find the player and assign it as a target
 	target = get_tree().get_first_node_in_group("player") as CharacterBody2D
 	
 	if not target:
@@ -34,3 +41,17 @@ func _on_hp_change(current: float, max_hp: float) -> void:
 func on_enemy_death() -> void:
 	queue_free()
 	pass
+
+func _on_body_entered(target: Node2D) -> void:
+	pass
+
+func _on_body_exited(target: Node2D) -> void:
+	pass
+
+func get_distance_to_target() -> float:
+	if not is_instance_valid(target):
+		return INF
+
+	return global_position.distance_to(
+			target.global_position
+	)

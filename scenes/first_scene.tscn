@@ -2,8 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://bf0yyk2f3hxv7" path="res://entities/player/player.tscn" id="1_mgu5x"]
 [ext_resource type="Texture2D" uid="uid://4gv5i7m6l5ra" path="res://assets/textures/stone_quick.png" id="2_j4aoe"]
-[ext_resource type="PackedScene" uid="uid://dooqgtmqt48wn" path="res://entities/Enemies/EnemyPrototype.tscn" id="3_cmunl"]
 [ext_resource type="PackedScene" uid="uid://brvulb0ipdm0x" path="res://ui/player_hud.tscn" id="4_d3xhb"]
+[ext_resource type="PackedScene" uid="uid://bj2cqrxhrw7py" path="res://entities/Enemies/BasicEnemy/basic_enemy.tscn" id="4_h1gsm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mgu5x"]
 size = Vector2(31.864422, 32)
@@ -96,9 +96,9 @@ position = Vector2(564, 322)
 collision_layer = 4
 collision_mask = 3
 
-[node name="Enemy" parent="." unique_id=1820739268 instance=ExtResource("3_cmunl")]
-position = Vector2(200, 600)
-
 [node name="PlayerHud" parent="." unique_id=581537080 node_paths=PackedStringArray("player") instance=ExtResource("4_d3xhb")]
 z_index = 25
 player = NodePath("../Player")
+
+[node name="BasicEnemy" parent="." unique_id=1041520096 instance=ExtResource("4_h1gsm")]
+position = Vector2(208, 532)
