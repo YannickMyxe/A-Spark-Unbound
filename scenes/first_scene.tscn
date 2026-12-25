@@ -93,8 +93,6 @@ shape = SubResource("RectangleShape2D_mgu5x")
 
 [node name="Player" parent="." unique_id=2034292600 instance=ExtResource("1_mgu5x")]
 position = Vector2(564, 322)
-collision_layer = 4
-collision_mask = 3
 
 [node name="PlayerHud" parent="." unique_id=581537080 node_paths=PackedStringArray("player") instance=ExtResource("4_d3xhb")]
 z_index = 25
