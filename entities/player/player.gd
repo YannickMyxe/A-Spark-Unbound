@@ -44,9 +44,7 @@ func _player_died() -> void:
 	pass
 
 func _h_dir_changed(dir: MovementComponent.LookDirectionHorizontal) -> void:
-	movement.showDirection()
 	pass
 
 func _v_dir_changed(dir: MovementComponent.LookDirectionVertical) -> void:
-	movement.showDirection()
 	pass

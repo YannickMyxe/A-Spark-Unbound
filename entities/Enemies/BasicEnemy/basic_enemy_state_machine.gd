@@ -13,7 +13,7 @@ func _ready() -> void:
 func switch_state(new_state: State) -> void:
 	if (new_state == current_state): return
 
-	# print("Switching state: %s -> %s" % [_get_state_name(current_state), _get_state_name(new_state)])
+	print("Switching state: %s -> %s" % [_get_state_name(current_state), _get_state_name(new_state)])
 
 	if current_state:
 		current_state.exitState()

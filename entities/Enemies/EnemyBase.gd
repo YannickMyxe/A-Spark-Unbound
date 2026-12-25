@@ -23,12 +23,6 @@ func _ready() -> void:
 	detection_area.body_entered.connect(_on_body_entered)
 	detection_area.body_exited.connect(_on_body_exited)
 	
-	# Try to find the player and assign it as a target
-	target = get_tree().get_first_node_in_group("player") as CharacterBody2D
-	
-	if not target:
-		push_warning("Enemy could not find the Player!")
-	pass
 
 func _on_hit_received(hitbox: HitboxComponent) -> void:
 	health.damage(hitbox.damage)
@@ -43,7 +37,7 @@ func on_enemy_death() -> void:
 	pass
 
 func _on_body_entered(body: Node2D) -> void:
-	if body.is_in_group("player"):
+	if body.is_in_group("Player"):
 		target = body as CharacterBody2D
 		print("Enemy detected player")
 	pass

@@ -5,7 +5,7 @@ class_name BasicEnemyIdleState extends State
 @export var chaseState : State
 
 func physics_update(_delta: float) -> void:
-
+	
 	if is_instance_valid(enemy.target):
 		switchState(chaseState)
 
