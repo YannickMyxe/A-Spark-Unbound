@@ -76,10 +76,13 @@ shape = SubResource("CircleShape2D_74ll1")
 script = ExtResource("7_sx2rm")
 metadata/_custom_type_script = "uid://kb0y84eaa2c6"
 
-[node name="BasicEnemyIdleState" type="Node" parent="BasicEnemyStateMachine" unique_id=1585411465]
+[node name="BasicEnemyIdleState" type="Node" parent="BasicEnemyStateMachine" unique_id=1585411465 node_paths=PackedStringArray("chaseState")]
 script = ExtResource("8_630ee")
+chaseState = NodePath("../BasicEnemyChaseState")
 metadata/_custom_type_script = "uid://cyxdix6tpmnit"
 
-[node name="BasicEnemyChaseState" type="Node" parent="BasicEnemyStateMachine" unique_id=1520235015]
+[node name="BasicEnemyChaseState" type="Node" parent="BasicEnemyStateMachine" unique_id=1520235015 node_paths=PackedStringArray("enemy", "idleState")]
 script = ExtResource("9_8ghef")
+enemy = NodePath("../..")
+idleState = NodePath("../BasicEnemyIdleState")
 metadata/_custom_type_script = "uid://bobme5gs3m4v1"
