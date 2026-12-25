@@ -11,10 +11,10 @@
 [ext_resource type="Script" uid="uid://bobme5gs3m4v1" path="res://entities/Enemies/BasicEnemy/states/basic_enemy_chase_state.gd" id="9_8ghef"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_74ll1"]
-size = Vector2(160, 162)
+size = Vector2(42, 42)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vppc5"]
-size = Vector2(161, 162)
+size = Vector2(44, 45)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ht3sd"]
 size = Vector2(72, 69)
@@ -28,10 +28,10 @@ collision_mask = 5
 script = ExtResource("1_630ee")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=451155044]
-position = Vector2(-2, 0)
 shape = SubResource("RectangleShape2D_74ll1")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1570349355]
+scale = Vector2(0.26875, 0.26875)
 texture = ExtResource("2_sx2rm")
 
 [node name="HurtboxComponent" type="Area2D" parent="." unique_id=499405584]
@@ -42,7 +42,7 @@ script = ExtResource("3_lo63u")
 metadata/_custom_type_script = "uid://dkcds8sm4l5ch"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent" unique_id=1332855051]
-position = Vector2(-1.5, 1)
+position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_vppc5")
 
 [node name="AttackPivot" type="Node2D" parent="." unique_id=2031215815]
