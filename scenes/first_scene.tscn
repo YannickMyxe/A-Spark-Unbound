@@ -99,4 +99,4 @@ z_index = 25
 player = NodePath("../Player")
 
 [node name="BasicEnemy" parent="." unique_id=1041520096 instance=ExtResource("4_h1gsm")]
-position = Vector2(208, 532)
+position = Vector2(137, 577)
