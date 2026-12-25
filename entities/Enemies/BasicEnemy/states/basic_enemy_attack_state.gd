@@ -70,6 +70,45 @@ func pick_attack() -> bool:
 	print("Picked {}", [current_attack])
 	return true
 
+func choose_attack_or_chase(chase_weight: float) -> bool:
+	var distance := enemy.get_horizontal_distance_to_target()
+
+	var options: Array[AttackData] = []
+	var weights := PackedFloat32Array()
+
+	# First option is always Chase.
+	weights.append(maxf(chase_weight, 0.0))
+
+	for attack in enemy.attacks:
+		# Check attack range.
+		if distance < attack.min_range or distance > attack.max_range:
+			continue
+
+		# Check individual cooldown.
+		if Time.get_ticks_msec() < ready_at.get(attack, 0):
+			continue
+
+		if attack.weight <= 0.0:
+			continue
+
+		options.append(attack)
+		weights.append(attack.weight)
+
+	if options.is_empty():
+		return false
+
+	# Select between Chase and available attacks.
+	var selected_index := rng.rand_weighted(weights)
+
+	# Index 0 represents Chase.
+	if selected_index == 0:
+		return false
+
+	# Remaining indices represent attacks.
+	current_attack = options[selected_index - 1]
+
+	return true
+
 func enterState() -> void:
 	# Each enemy needs its own shape, or they'd all resize together
 	var shape := RectangleShape2D.new()
