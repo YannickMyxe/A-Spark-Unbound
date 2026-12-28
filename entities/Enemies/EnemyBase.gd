@@ -24,8 +24,8 @@ func _ready() -> void:
 	detection_area.body_exited.connect(_on_body_exited)
 	
 
-func _on_hit_received(hitbox: HitboxComponent) -> void:
-	health.damage(hitbox.damage)
+func _on_hit_received(other_hitbox: HitboxComponent) -> void:
+	health.damage(other_hitbox.damage)
 	pass
 
 func _on_hp_change(current: float, max_hp: float) -> void:

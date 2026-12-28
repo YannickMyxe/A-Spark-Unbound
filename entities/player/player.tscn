@@ -72,6 +72,12 @@ model = NodePath("../SpritePivot/AnimatedSprite2D")
 coyote_time = NodePath("../CoyoteTimer")
 metadata/_custom_type_script = "uid://ui57to8slja3"
 
+[node name="FacingComponent" type="Node" parent="." unique_id=577962468 node_paths=PackedStringArray("facing_root")]
+unique_name_in_owner = true
+script = ExtResource("13_j3ovn")
+facing_root = NodePath("../SpritePivot")
+metadata/_custom_type_script = "uid://1wdd0meh6i1"
+
 [node name="PlayerStateMachine" type="Node" parent="." unique_id=900135100 node_paths=PackedStringArray("initial_state")]
 unique_name_in_owner = true
 script = ExtResource("6_6nm46")
@@ -126,9 +132,3 @@ metadata/_custom_type_script = "uid://dkcds8sm4l5ch"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent" unique_id=1947972841]
 position = Vector2(0, -32)
 shape = SubResource("RectangleShape2D_g4v7s")
-
-[node name="FacingComponent" type="Node" parent="." unique_id=577962468 node_paths=PackedStringArray("facing_root")]
-unique_name_in_owner = true
-script = ExtResource("13_j3ovn")
-facing_root = NodePath("../SpritePivot")
-metadata/_custom_type_script = "uid://1wdd0meh6i1"
