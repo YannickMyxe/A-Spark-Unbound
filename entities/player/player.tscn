@@ -46,6 +46,7 @@ scale = Vector2(0.4, 0.4)
 sprite_frames = SubResource("SpriteFrames_ypkcv")
 
 [node name="WeaponHolder" type="Node2D" parent="SpritePivot" unique_id=287122602]
+unique_name_in_owner = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1726701518]
 visible = false
