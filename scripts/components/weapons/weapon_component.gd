@@ -20,7 +20,7 @@ func _ready() -> void:
 func attack() -> void
 
 func playAnimation(animation_name: StringName) -> void:
-	animation.play(animation_name, speed_multiplier)
+	animation.play(animation_name, -1.0,speed_multiplier)
 	pass
 
 func on_animation_finished(animationName: StringName) -> void:
