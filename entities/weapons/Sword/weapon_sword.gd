@@ -7,7 +7,8 @@ func _ready() -> void:
 	pass
 
 func attack() -> void:
-	playAnimation(&"light")
+	# Use the definition name
+	use_attack(&"sword.light_attack")
 	pass
 
 func _reset(animationName: StringName) -> void:
