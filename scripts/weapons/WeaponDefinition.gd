@@ -15,3 +15,6 @@ class_name WeaponDefinition extends Resource
 
 # Resource consumption.
 @export var special_energy_cost: float = 0.0
+
+# Every attack this weapon can perform.
+@export var attacks: Array[WeaponAttackDefinition] = []
