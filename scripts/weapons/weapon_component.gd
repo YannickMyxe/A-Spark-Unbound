@@ -69,9 +69,9 @@ func use_attack(attack_id: StringName) -> bool:
 			attack_definition = atk
 			break
 
-		if attack_definition == null:
-			push_warning("Unknown weapon attack: " + str(attack_id))
-			return false
+	if attack_definition == null:
+		push_warning("Unknown weapon attack: " + str(attack_id))
+		return false
 
 	# For now, this weapon component supports melee attacks.
 	if attack_definition.attack_type != WeaponAttackDefinition.AttackType.MELEE:
