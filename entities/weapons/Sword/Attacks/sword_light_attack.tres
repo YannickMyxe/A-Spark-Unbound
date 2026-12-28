@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="WeaponAttackDefinition" format=3 uid="uid://by1kwb7vt5omt"]
+
+[ext_resource type="Script" uid="uid://dnv0t8v1rg85m" path="res://scripts/weapons/WeaponAttackDefinition.gd" id="1_atv12"]
+
+[resource]
+script = ExtResource("1_atv12")
+id = &"sword.light_attack"
+animation_name = &"light"
+cooldown = 0.35
+metadata/_custom_type_script = "uid://dnv0t8v1rg85m"

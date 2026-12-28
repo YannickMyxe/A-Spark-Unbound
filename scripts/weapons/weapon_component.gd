@@ -1,7 +1,6 @@
 @abstract
 class_name WeaponComponent extends Node
 
-@export var damage: float
 @export var speed_multiplier: float = 1.0
 
 @export var animation: AnimationPlayer
@@ -10,10 +9,25 @@ class_name WeaponComponent extends Node
 
 signal attack_finished(animation_name: StringName)
 
+var definition: WeaponDefinition
+
+# Runtime state
+var cooldowns: Dictionary = {}
+var active_attack: WeaponAttackDefinition
+var is_attacking: bool = false
+
+func configure(new_definition: WeaponDefinition) -> void:
+	definition = new_definition
+
 func _ready() -> void:
-	hitbox.damage = damage
+	if definition == null:
+		push_error("Weapon has no WeaponDefinition!")
+		return
+
+	hitbox.damage = definition.base_damage
 	shape.disabled = true
-	animation.animation_finished.connect(on_animation_finished)
+	
+	animation.animation_finished.connect(_on_animation_finished)
 	pass
 
 @abstract
@@ -23,7 +37,81 @@ func playAnimation(animation_name: StringName) -> void:
 	animation.play(animation_name, -1.0,speed_multiplier)
 	pass
 
-func on_animation_finished(animationName: StringName) -> void:
-	if (animationName == "RESET"): return
-	attack_finished.emit(animationName)
+func _on_animation_finished(animation_name: StringName) -> void:
+
+	if active_attack == null:
+		return
+
+	if animation_name != active_attack.animation_name:
+		return
+
+	is_attacking = false
+	active_attack = null
+
+	attack_finished.emit(animation_name)
 	pass
+
+
+func use_attack(attack_id: StringName) -> bool:
+
+	if definition == null or is_attacking:
+		print("Already attacking")
+		return false
+
+	if cooldowns.has(attack_id):
+		print("Attack still on cooldown")
+		return false
+	
+	var attack_definition: WeaponAttackDefinition = null
+	
+	for atk in definition.attacks:
+		if atk.id == attack_id:
+			attack_definition = atk
+			break
+
+		if attack_definition == null:
+			push_warning("Unknown weapon attack: " + str(attack_id))
+			return false
+
+	# For now, this weapon component supports melee attacks.
+	if attack_definition.attack_type != WeaponAttackDefinition.AttackType.MELEE:
+		push_warning("This weapon component only supports melee attacks.")
+		return false
+	
+	if not animation.has_animation(attack_definition.animation_name):
+		push_error("Missing animation: " + str(attack_definition.animation_name))
+		return false
+	
+	# Configure the hitbox for this specific attack.
+	hitbox.damage = (
+		definition.base_damage *
+		attack_definition.damage_multiplier
+	)
+	
+	# Start attack.
+	is_attacking = true
+	active_attack = attack_definition
+	
+	if attack_definition.cooldown > 0.0:
+			cooldowns[attack_id] = attack_definition.cooldown
+	
+	animation.play(
+	attack_definition.animation_name,
+	-1.0,
+	definition.attack_speed_multiplier
+	)
+	
+	return true
+
+
+func _process(delta: float) -> void:
+	# Update individual attack cooldowns.
+	for attack_id in cooldowns.keys():
+		var remaining: float = cooldowns[attack_id] - delta
+
+		# Remove cooldown from the list
+		if remaining <= 0.0:
+			cooldowns.erase(attack_id)
+		else:
+			# Update the remaining cooldown
+			cooldowns[attack_id] = remaining

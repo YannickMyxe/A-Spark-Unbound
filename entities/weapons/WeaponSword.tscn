@@ -1,6 +1,6 @@
-[gd_scene format=3 uid="uid://j2cdorbkee34"]
+[gd_scene format=3 uid="uid://cfs0suadgqbwg"]
 
-[ext_resource type="Script" uid="uid://t21h0syxxw0c" path="res://entities/weapons/weapon_sword.gd" id="1_gpaue"]
+[ext_resource type="Script" path="res://entities/weapons/weapon_sword.gd" id="1_gpaue"]
 [ext_resource type="Texture2D" uid="uid://w0so177r1a4w" path="res://assets/textures/sword.png" id="1_h3iq7"]
 [ext_resource type="Script" uid="uid://d3mdpakaxxntk" path="res://scripts/components/hitbox_component.gd" id="2_h3iq7"]
 
@@ -44,7 +44,7 @@ tracks/2/keys = {
 }
 
 [sub_resource type="Animation" id="Animation_gpaue"]
-resource_name = "swing"
+resource_name = "light"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -112,7 +112,7 @@ tracks/1/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_dft3u"]
 _data = {
 &"RESET": SubResource("Animation_h3iq7"),
-&"swing": SubResource("Animation_gpaue"),
+&"light": SubResource("Animation_gpaue"),
 &"swing_reset": SubResource("Animation_dft3u")
 }
 
@@ -122,7 +122,6 @@ height = 208.0
 
 [node name="WeaponSword" type="Node2D" unique_id=707341829 node_paths=PackedStringArray("animation", "hitbox", "shape")]
 script = ExtResource("1_gpaue")
-damage = 5.75
 animation = NodePath("AnimationPlayer")
 hitbox = NodePath("HitboxComponent")
 shape = NodePath("HitboxComponent/CollisionShape2D")

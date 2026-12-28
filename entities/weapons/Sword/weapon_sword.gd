@@ -1,4 +1,4 @@
-class_name SwordWeapon extends WeaponComponent
+class_name WeaponSword extends WeaponComponent
 
 func _ready() -> void:
 	super._ready()
@@ -7,7 +7,7 @@ func _ready() -> void:
 	pass
 
 func attack() -> void:
-	playAnimation("swing")
+	playAnimation(&"light")
 	pass
 
 func _reset(animationName: StringName) -> void:

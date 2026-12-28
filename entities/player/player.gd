@@ -5,14 +5,23 @@ class_name Player extends CharacterBody2D
 @onready var movement: MovementComponent = %MovementComponent
 @onready var dashAbility: DashAbilityComponent = %DashAbilityComponent
 @onready var hurtBox: HurtboxComponent = %HurtboxComponent
-@onready var weapon: WeaponComponent = %WeaponSword
 @onready var stateMachine: PlayerStateMachine = %PlayerStateMachine
 @onready var facing: FacingComponent = %FacingComponent
+
+# Player weapon
+@export var starting_weapon: WeaponDefinition
+@onready var weapon_holder: Node2D = %WeaponHolder
+var weapon: WeaponComponent
 
 func _ready() -> void:
 	dashAbility.dash_speed = movement.speed
 	hurtBox.on_hit_recieved.connect(_on_hit_damage_player)
 	health.dead.connect(_player_died)
+
+	if starting_weapon != null:
+		equip_weapon(starting_weapon)
+	else:
+		push_error("Player has no starting weapon assigned!")
 	pass
 
 func _physics_process(delta: float) -> void:
@@ -30,7 +39,7 @@ func _physics_process(delta: float) -> void:
 	# Second: Let movementComponent apply the movement
 	movement.tick(delta)
 
-	if (inputComponent.attack_pressed):
+	if inputComponent.attack_pressed and is_instance_valid(weapon):
 		weapon.attack()
 
 	pass
@@ -48,4 +57,34 @@ func _h_dir_changed(dir: FacingComponent.LookDirectionHorizontal) -> void:
 	pass
 
 func _v_dir_changed(dir: FacingComponent.LookDirectionVertical) -> void:
+	pass
+
+func equip_weapon(newWeapon: WeaponDefinition) -> void:
+	if newWeapon == null:
+		return
+
+	if newWeapon.weapon_scene == null:
+		push_error("Weapon has no scene assigned!")
+		return
+
+	# Remove the currently equipped weapon.
+	if is_instance_valid(weapon):
+		weapon.queue_free()
+
+	# Create the new weapon.
+	var instance: Node = newWeapon.weapon_scene.instantiate()
+	
+	if not instance is WeaponComponent:
+		push_error("Weapon scene does not contain a WeaponComponent!")
+		instance.free()
+		return
+
+	weapon = instance as WeaponComponent
+
+	# Give the weapon its definition.
+	weapon.configure(newWeapon)
+	
+	# Add it to the player.
+	weapon_holder.add_child(weapon)
+	
 	pass

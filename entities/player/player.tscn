@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dev0qnj2ywtv4" path="res://entities/player/player.gd" id="1_gb1tc"]
 [ext_resource type="Texture2D" uid="uid://dlck5b0oimt7v" path="res://assets/textures/player.png" id="2_a1qjk"]
+[ext_resource type="Resource" uid="uid://fe3gpf55smy5" path="res://entities/weapons/Sword/SwordDefinition.tres" id="2_j3ovn"]
 [ext_resource type="Script" uid="uid://bh2d1068a1mi8" path="res://scripts/components/input_component.gd" id="3_taegk"]
 [ext_resource type="Script" uid="uid://il8v1ulw187x" path="res://scripts/components/health_component.gd" id="3_xd3k7"]
 [ext_resource type="Script" uid="uid://ui57to8slja3" path="res://scripts/components/movement_component.gd" id="4_kee72"]
@@ -11,7 +12,6 @@
 [ext_resource type="Script" uid="uid://da0hhwrydoxxn" path="res://entities/player/states/player_dash_state.gd" id="9_ef06p"]
 [ext_resource type="Script" uid="uid://bnwt0dqh1unsi" path="res://scripts/components/abilities/dash_ability_component.gd" id="10_tjdhl"]
 [ext_resource type="Script" uid="uid://dkcds8sm4l5ch" path="res://scripts/components/hurtbox_component.gd" id="11_x08pd"]
-[ext_resource type="PackedScene" uid="uid://j2cdorbkee34" path="res://entities/weapons/WeaponSword.tscn" id="12_a1qjk"]
 [ext_resource type="Script" uid="uid://1wdd0meh6i1" path="res://scripts/components/facing_component.gd" id="13_j3ovn"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ypkcv"]
@@ -35,6 +35,7 @@ size = Vector2(59, 58)
 collision_layer = 4
 collision_mask = 3
 script = ExtResource("1_gb1tc")
+starting_weapon = ExtResource("2_j3ovn")
 metadata/_edit_group_ = true
 
 [node name="SpritePivot" type="Node2D" parent="." unique_id=796786626]
@@ -44,11 +45,7 @@ position = Vector2(0, -32)
 scale = Vector2(0.4, 0.4)
 sprite_frames = SubResource("SpriteFrames_ypkcv")
 
-[node name="WeaponSword" parent="SpritePivot" unique_id=707341829 instance=ExtResource("12_a1qjk")]
-unique_name_in_owner = true
-position = Vector2(37, -25)
-scale = Vector2(0.27999967, 0.27999967)
-damage = 5.0
+[node name="WeaponHolder" type="Node2D" parent="SpritePivot" unique_id=287122602]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1726701518]
 visible = false

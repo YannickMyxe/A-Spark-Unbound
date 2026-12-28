@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeaponDefinition" format=3 uid="uid://fe3gpf55smy5"]
+
+[ext_resource type="Script" uid="uid://dnv0t8v1rg85m" path="res://scripts/weapons/WeaponAttackDefinition.gd" id="1_flskn"]
+[ext_resource type="Resource" uid="uid://by1kwb7vt5omt" path="res://entities/weapons/Sword/Attacks/sword_light_attack.tres" id="2_s582i"]
+[ext_resource type="Script" uid="uid://c4sqgxn2660ua" path="res://scripts/weapons/WeaponDefinition.gd" id="2_u2faa"]
+[ext_resource type="PackedScene" uid="uid://j2cdorbkee34" path="res://entities/weapons/Sword/WeaponSword.tscn" id="4_ol7dh"]
+
+[resource]
+script = ExtResource("2_u2faa")
+id = &"weapon.sword"
+display_name = "Energy Sword"
+description = "A sword infused with powerfull energy"
+weapon_scene = ExtResource("4_ol7dh")
+attacks = Array[ExtResource("1_flskn")]([ExtResource("2_s582i")])
+metadata/_custom_type_script = "uid://c4sqgxn2660ua"
