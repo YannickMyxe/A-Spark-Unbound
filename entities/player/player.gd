@@ -86,5 +86,9 @@ func equip_weapon(newWeapon: WeaponDefinition) -> void:
 	
 	# Add it to the player.
 	weapon_holder.add_child(weapon)
+
+	# Set the weapon pos and scale
+	weapon.position = starting_weapon.equip_position
+	weapon.scale = starting_weapon.equip_scale
 	
 	pass

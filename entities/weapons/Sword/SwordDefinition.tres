@@ -12,4 +12,6 @@ display_name = "Energy Sword"
 description = "A sword infused with powerfull energy"
 weapon_scene = ExtResource("4_ol7dh")
 attacks = Array[ExtResource("1_flskn")]([ExtResource("2_s582i")])
+equip_position = Vector2(37, -25)
+equip_scale = Vector2(0.28, 0.28)
 metadata/_custom_type_script = "uid://c4sqgxn2660ua"

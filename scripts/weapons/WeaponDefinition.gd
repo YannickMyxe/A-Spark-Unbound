@@ -18,3 +18,7 @@ class_name WeaponDefinition extends Resource
 
 # Every attack this weapon can perform.
 @export var attacks: Array[WeaponAttackDefinition] = []
+
+@export_group("Visuals")
+@export var equip_position: Vector2 = Vector2.ZERO
+@export var equip_scale: Vector2 = Vector2.ONE
