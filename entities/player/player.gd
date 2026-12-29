@@ -16,7 +16,7 @@ var weapon: WeaponComponent
 
 func _ready() -> void:
 	dashAbility.dash_speed = movement.speed
-	hurtBox.on_hit_recieved.connect(_on_hit_damage_player)
+	hurtBox.on_hit_received.connect(_on_hit_damage_player)
 	health.dead.connect(_player_died)
 
 	if starting_weapon != null:

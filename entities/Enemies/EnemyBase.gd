@@ -16,7 +16,7 @@ var target : CharacterBody2D = null
 
 func _ready() -> void:
 	health.health_changed.connect(_on_hp_change)
-	hurtbox.on_hit_recieved.connect(_on_hit_received)
+	hurtbox.on_hit_received.connect(_on_hit_received)
 	health.dead.connect(on_enemy_death)
 
 	# connect player detection
