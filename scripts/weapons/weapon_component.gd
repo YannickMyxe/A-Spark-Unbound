@@ -58,11 +58,12 @@ func use_attack(attack_id: StringName) -> bool:
 		return false
 
 	if is_attacking:
-		print("Already attacking. Active attack: ", active_attack.id)
+		print("Already attacking | ", active_attack.id, " | Cooldown: ", cooldowns.get(attack_id, 0.0))
 		return false
 
 	if cooldowns.has(attack_id):
-		print("Attack on cooldown: ", cooldowns[attack_id])
+		print("Attack on cooldown: ", attack_id,
+				" | Remaining: ", cooldowns[attack_id])
 		return false
 	
 	var attack_definition: WeaponAttackDefinition = null
