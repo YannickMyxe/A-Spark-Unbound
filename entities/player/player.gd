@@ -7,6 +7,7 @@ class_name Player extends CharacterBody2D
 @onready var hurtBox: HurtboxComponent = %HurtboxComponent
 @onready var stateMachine: PlayerStateMachine = %PlayerStateMachine
 @onready var facing: FacingComponent = %FacingComponent
+@onready var invulnerability: InvulnerabilityComponent = %InvulnerabilityComponent
 
 # Player weapon
 @export var starting_weapon: WeaponDefinition
@@ -45,12 +46,17 @@ func _physics_process(delta: float) -> void:
 	pass
 
 func _on_hit_damage_player(hit_box: HitboxComponent) -> void:
+	if invulnerability.is_invulnerable(): 
+		print("Cannot damage the player, invulnerable")
+		pass
+	
 	health.damage(hit_box.damage)
+	invulnerability.start_invulnerability_timer()
 	pass
 
 func _player_died() -> void:
 	print("Player died")
-	hurtBox.invincible = true
+	health.reset_health()
 	pass
 
 func _h_dir_changed(dir: FacingComponent.LookDirectionHorizontal) -> void:

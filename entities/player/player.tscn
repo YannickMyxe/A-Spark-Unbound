@@ -84,6 +84,7 @@ facing_root = NodePath("../SpritePivot")
 metadata/_custom_type_script = "uid://1wdd0meh6i1"
 
 [node name="InvulnerabilityComponent" type="Node" parent="." unique_id=1928735213 node_paths=PackedStringArray("invulnerability_timer")]
+unique_name_in_owner = true
 script = ExtResource("8_afbqv")
 invulnerability_timer = NodePath("InvulnrebilityTimer")
 metadata/_custom_type_script = "uid://butwu3sboijmu"
