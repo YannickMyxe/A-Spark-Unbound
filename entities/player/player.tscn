@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://ui57to8slja3" path="res://scripts/components/movement_component.gd" id="4_kee72"]
 [ext_resource type="Script" uid="uid://c0pu3wq4dilrp" path="res://entities/player/states/player_state_machine.gd" id="6_6nm46"]
 [ext_resource type="Script" uid="uid://cc6hbgft48ov8" path="res://entities/player/states/player_idle_state.gd" id="7_ef06p"]
+[ext_resource type="Script" uid="uid://butwu3sboijmu" path="res://scripts/components/invulnerability_component.gd" id="8_afbqv"]
 [ext_resource type="Script" uid="uid://ccx14bh7cjhr0" path="res://entities/player/states/player_move_state.gd" id="8_i623q"]
 [ext_resource type="Script" uid="uid://da0hhwrydoxxn" path="res://entities/player/states/player_dash_state.gd" id="9_ef06p"]
 [ext_resource type="Script" uid="uid://bnwt0dqh1unsi" path="res://scripts/components/abilities/dash_ability_component.gd" id="10_tjdhl"]
@@ -69,14 +70,26 @@ unique_name_in_owner = true
 script = ExtResource("4_kee72")
 body = NodePath("..")
 model = NodePath("../SpritePivot/AnimatedSprite2D")
-coyote_time = NodePath("../CoyoteTimer")
+coyote_time = NodePath("CoyoteTimer")
 metadata/_custom_type_script = "uid://ui57to8slja3"
+
+[node name="CoyoteTimer" type="Timer" parent="MovementComponent" unique_id=918274488]
+wait_time = 0.3
+one_shot = true
 
 [node name="FacingComponent" type="Node" parent="." unique_id=577962468 node_paths=PackedStringArray("facing_root")]
 unique_name_in_owner = true
 script = ExtResource("13_j3ovn")
 facing_root = NodePath("../SpritePivot")
 metadata/_custom_type_script = "uid://1wdd0meh6i1"
+
+[node name="InvulnerabilityComponent" type="Node" parent="." unique_id=1928735213 node_paths=PackedStringArray("invulnerability_timer")]
+script = ExtResource("8_afbqv")
+invulnerability_timer = NodePath("InvulnrebilityTimer")
+metadata/_custom_type_script = "uid://butwu3sboijmu"
+
+[node name="InvulnrebilityTimer" type="Timer" parent="InvulnerabilityComponent" unique_id=337876266]
+one_shot = true
 
 [node name="PlayerStateMachine" type="Node" parent="." unique_id=900135100 node_paths=PackedStringArray("initial_state")]
 unique_name_in_owner = true
@@ -116,10 +129,6 @@ metadata/_custom_type_script = "uid://bnwt0dqh1unsi"
 
 [node name="DashTimer" type="Timer" parent="DashAbilityComponent" unique_id=1513569833]
 wait_time = 0.5
-one_shot = true
-
-[node name="CoyoteTimer" type="Timer" parent="." unique_id=918274488]
-wait_time = 0.3
 one_shot = true
 
 [node name="HurtboxComponent" type="Area2D" parent="." unique_id=5280963]
