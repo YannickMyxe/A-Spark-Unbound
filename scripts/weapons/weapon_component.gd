@@ -12,7 +12,7 @@ signal attack_finished(animation_name: StringName)
 var definition: WeaponDefinition
 
 # Runtime state
-var cooldowns: Dictionary = {}
+var cooldowns: Dictionary[String, float] = {}
 var active_attack: WeaponAttackDefinition
 var is_attacking: bool = false
 
@@ -55,11 +55,11 @@ func _on_animation_finished(animation_name: StringName) -> void:
 func use_attack(attack_id: StringName) -> bool:
 
 	if definition == null or is_attacking:
-		print("Already attacking")
+		print("Already attacking: ", cooldowns.get(attack_id))
 		return false
 
 	if cooldowns.has(attack_id):
-		print("Attack still on cooldown")
+		print("Attack still on cooldown", cooldowns.get(attack_id))
 		return false
 	
 	var attack_definition: WeaponAttackDefinition = null
