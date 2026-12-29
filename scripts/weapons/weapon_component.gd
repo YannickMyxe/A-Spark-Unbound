@@ -53,13 +53,16 @@ func _on_animation_finished(animation_name: StringName) -> void:
 
 
 func use_attack(attack_id: StringName) -> bool:
+	if definition == null:
+		print("Attack definition is null")
+		return false
 
-	if definition == null or is_attacking:
-		print("Already attacking: ", cooldowns.get(attack_id))
+	if is_attacking:
+		print("Already attacking. Active attack: ", active_attack.id)
 		return false
 
 	if cooldowns.has(attack_id):
-		print("Attack still on cooldown", cooldowns.get(attack_id))
+		print("Attack on cooldown: ", cooldowns[attack_id])
 		return false
 	
 	var attack_definition: WeaponAttackDefinition = null
