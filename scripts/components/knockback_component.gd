@@ -1,17 +1,18 @@
 class_name KnockbackComponent extends Node
 
-@export var decay_rate: float = 1200.0
+@export_range(0.1, 10000.0, 0.1) # Min, Max, Step
+var decay_rate: float = 1200.0
 @export var movement_component: MovementComponent
 
-var knockback_velocity: Vector2 = Vector2.ZERO
+var horizontal_velocity: float = 0.0
 
 var is_active: bool:
 	get:
-		return knockback_velocity.length_squared() > 1.0
+		return not is_zero_approx(horizontal_velocity)
 
 func _ready() -> void:
-	if movement_component == null:
-		push_error("Knockback-Component cannot work without a movement component")
+	if not is_instance_valid(movement_component):
+		push_error("Knockback-Component requires a MovementComponent!")
 		return
 	
 	pass
@@ -19,17 +20,32 @@ func _ready() -> void:
 
 func apply_knockback(
 		direction: Vector2,
-		force: float
+		strength: float
 ) -> void:
-	if direction.is_zero_approx() or force <= 0.0: return
+	if not is_instance_valid(movement_component):
+		return
+
+	if direction.is_zero_approx() or strength <= 0.0:
+		return
 	
-	knockback_velocity = direction.normalized() * force
+	var impulse := direction.normalized() * strength
+
+	if movement_component.apply_knockback_impulse(impulse):
+		horizontal_velocity = impulse.x
 	pass
 
 func update_knockback(delta: float) -> void:
-	knockback_velocity = knockback_velocity.move_toward(
-			Vector2.ZERO,
+	if not is_instance_valid(movement_component):
+		return
+
+	horizontal_velocity = move_toward(
+			horizontal_velocity,
+			0.0,
 			decay_rate * delta
 	)
-	movement_component.update_knockback(knockback_velocity)
+
+	if is_zero_approx(horizontal_velocity):
+		horizontal_velocity = 0.0
+
+	movement_component.update_knockback(horizontal_velocity)
 	pass

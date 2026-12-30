@@ -21,7 +21,7 @@ var velocity_override_active := false
 var velocity_override := Vector2.ZERO
 
 # Knockback
-var _knockback_vector := Vector2.ZERO
+var _knockback_horizontal_velocity := 0.0
 var allow_knockback: bool = true
 
 func tick(delta: float) -> void:
@@ -58,8 +58,15 @@ func _normal_movement_handler(delta: float) -> void:
 		wants_to_jump = false
 		_coyote_jumped = true
 
+	# Set horizontal velocity, if not allowed to move set it to Zero
+	body.velocity.x = (
+		direction.x * speed
+		if allow_movement
+		else 0.0
+	)
+	
 	if allow_knockback:
-		body.velocity += _knockback_vector
+		body.velocity.x += _knockback_horizontal_velocity
 
 	pass
 
@@ -91,9 +98,26 @@ func set_velocity_override(new_velocity: Vector2) -> void:
 func clear_velocity_override() -> void:
 	velocity_override_active = false
 
-func update_knockback(knockback_vector: Vector2) -> bool:
-	if not allow_knockback: return false
+func update_knockback(horizontal_velocity: float) -> bool:
+	if not allow_knockback:
+		_knockback_horizontal_velocity = 0.0
+		return false
 
-	_knockback_vector = knockback_vector
+	_knockback_horizontal_velocity = horizontal_velocity
 	return true
-				
+			
+func apply_knockback_impulse(impulse: Vector2) -> bool:
+	if body == null or not allow_knockback:
+		return false
+
+	# Cancel an active velocity override, such as a dash.
+	if velocity_override_active:
+		clear_velocity_override()
+
+	# Vertical impulse is applied only once. Let gravity handle vertical impulses
+	body.velocity.y += impulse.y
+
+	# Horizontal velocity is maintained separately.
+	_knockback_horizontal_velocity = impulse.x
+
+	return true
