@@ -21,3 +21,9 @@ enum AttackType {
 
 # Energy required to execute this attack.
 @export var energy_cost: float = 0.0
+
+@export_group("Hit Reaction")
+@export_range(0.0, 2000.0, 1.0)
+var knockback_strength: float = 0.0
+@export_range(0.0, 2.0, 0.01)
+var hit_stun_duration: float = 0.0

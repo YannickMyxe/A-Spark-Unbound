@@ -1,6 +1,6 @@
 class_name KnockbackComponent extends Node
 
-@export_range(0.1, 10000.0, 0.1) # Min, Max, Step
+@export_range(0.1, 10000.0, 0.1)  # Min, Max, Step
 var decay_rate: float = 1200.0
 @export var movement_component: MovementComponent
 
@@ -14,7 +14,7 @@ func _ready() -> void:
 	if not is_instance_valid(movement_component):
 		push_error("Knockback-Component requires a MovementComponent!")
 		return
-	
+
 	pass
 
 
@@ -27,7 +27,7 @@ func apply_knockback(
 
 	if direction.is_zero_approx() or strength <= 0.0:
 		return
-	
+
 	var impulse := direction.normalized() * strength
 
 	if movement_component.apply_knockback_impulse(impulse):

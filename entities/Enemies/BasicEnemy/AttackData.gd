@@ -17,4 +17,8 @@ class_name AttackData extends Resource
 @export var hitbox_offset := Vector2(45, -7)
 @export_group("Lunge")
 @export var lunge_speed: float = 0
-
+@export_group("Hit Reaction")
+@export_range(0.0, 2000.0, 1.0)
+var knockback_strength: float = 300.0
+@export_range(0.0, 2.0, 0.01)
+var hit_stun_duration: float = 0.2

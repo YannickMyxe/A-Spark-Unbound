@@ -87,9 +87,10 @@ func use_attack(attack_id: StringName) -> bool:
 		return false
 
 	# Configure the hitbox for this specific attack.
-	hitbox.damage = (
-			definition.base_damage *
-			attack_definition.damage_multiplier
+	hitbox.apply_stats(
+		definition.base_damage * attack_definition.damage_multiplier,
+		attack_definition.knockback_strength,
+		attack_definition.hit_stun_duration
 	)
 
 	# Start attack.

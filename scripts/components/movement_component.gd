@@ -105,7 +105,7 @@ func update_knockback(horizontal_velocity: float) -> bool:
 
 	_knockback_horizontal_velocity = horizontal_velocity
 	return true
-			
+
 func apply_knockback_impulse(impulse: Vector2) -> bool:
 	if body == null or not allow_knockback:
 		return false

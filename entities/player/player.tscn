@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://dkcds8sm4l5ch" path="res://scripts/components/hurtbox_component.gd" id="11_x08pd"]
 [ext_resource type="Script" uid="uid://1wdd0meh6i1" path="res://scripts/components/facing_component.gd" id="13_j3ovn"]
 [ext_resource type="Script" uid="uid://bnhrcrica360h" path="res://scripts/components/knockback_component.gd" id="14_gx6sm"]
+[ext_resource type="Script" uid="uid://wr4w3nlnjh81" path="res://scripts/components/hit_stun_component.gd" id="16_yqrof"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ypkcv"]
 animations = [{
@@ -54,6 +55,17 @@ unique_name_in_owner = true
 visible = false
 position = Vector2(0, -32)
 shape = SubResource("RectangleShape2D_tcnsb")
+
+[node name="HurtboxComponent" type="Area2D" parent="." unique_id=5280963]
+unique_name_in_owner = true
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("11_x08pd")
+metadata/_custom_type_script = "uid://dkcds8sm4l5ch"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent" unique_id=1947972841]
+position = Vector2(0, -32)
+shape = SubResource("RectangleShape2D_g4v7s")
 
 [node name="HealthComponent" type="Node" parent="." unique_id=2115453697]
 unique_name_in_owner = true
@@ -140,13 +152,12 @@ script = ExtResource("14_gx6sm")
 movement_component = NodePath("../MovementComponent")
 metadata/_custom_type_script = "uid://bnhrcrica360h"
 
-[node name="HurtboxComponent" type="Area2D" parent="." unique_id=5280963]
+[node name="HitStunComponent" type="Node" parent="." unique_id=1917974788 node_paths=PackedStringArray("stun_timer")]
 unique_name_in_owner = true
-collision_layer = 4
-collision_mask = 3
-script = ExtResource("11_x08pd")
-metadata/_custom_type_script = "uid://dkcds8sm4l5ch"
+script = ExtResource("16_yqrof")
+stun_timer = NodePath("HitStunTimer")
+metadata/_custom_type_script = "uid://wr4w3nlnjh81"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent" unique_id=1947972841]
-position = Vector2(0, -32)
-shape = SubResource("RectangleShape2D_g4v7s")
+[node name="HitStunTimer" type="Timer" parent="HitStunComponent" unique_id=16081377]
+wait_time = 0.25
+one_shot = true

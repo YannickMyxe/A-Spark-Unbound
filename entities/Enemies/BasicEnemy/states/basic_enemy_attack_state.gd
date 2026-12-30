@@ -101,7 +101,11 @@ func enterState() -> void:
 	shape.size = current_attack.hitbox_size
 	enemy.hitbox_shape.shape = shape
 	enemy.hitbox_shape.position = current_attack.hitbox_offset
-	enemy.hitbox.damage = current_attack.damage
+	enemy.hitbox.apply_stats(
+			current_attack.damage,
+			current_attack.knockback_strength,
+			current_attack.hit_stun_duration
+	)
 
 	enemy.facing.look_horizontal(enemy.target.global_position.x - enemy.global_position.x)
 	direction = enemy.facing.facing_direction_vector().x
