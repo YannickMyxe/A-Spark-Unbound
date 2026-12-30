@@ -14,7 +14,7 @@ func _ready() -> void:
 
 var is_stunned: bool:
 	get: 
-		return stun_timer.is_stopped()
+		return not stun_timer.is_stopped()
 	
 # Apply the stun for a given duration, -negatives will apply the timers wait_time instead
 func apply_stun(duration: float = -1.0) -> void:
