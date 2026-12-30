@@ -81,10 +81,11 @@ collision_mask = 4
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=964869695]
 shape = SubResource("CircleShape2D_74ll1")
 
-[node name="BasicEnemyStateMachine" type="Node" parent="." unique_id=474420577 node_paths=PackedStringArray("initial_state")]
+[node name="BasicEnemyStateMachine" type="Node" parent="." unique_id=474420577 node_paths=PackedStringArray("initial_state", "idle_state")]
 unique_name_in_owner = true
 script = ExtResource("7_sx2rm")
 initial_state = NodePath("BasicEnemyIdleState")
+idle_state = NodePath("BasicEnemyIdleState")
 metadata/_custom_type_script = "uid://kb0y84eaa2c6"
 
 [node name="BasicEnemyIdleState" type="Node" parent="BasicEnemyStateMachine" unique_id=1585411465 node_paths=PackedStringArray("chaseState")]
