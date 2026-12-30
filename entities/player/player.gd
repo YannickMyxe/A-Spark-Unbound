@@ -2,7 +2,8 @@ class_name Player extends CharacterBody2D
 
 @onready var health: HealthComponent = %HealthComponent
 @onready var inputComponent: InputComponent = %InputComponent
-@onready var movement: MovementComponent = %MovementComponent
+@onready var movement: PlayerMovementComponent = %PlayerMovementComponent
+@onready var motor: CharacterMotorComponent = %CharacterMotorComponent
 @onready var dashAbility: DashAbilityComponent = %DashAbilityComponent
 @onready var hurtBox: HurtboxComponent = %HurtboxComponent
 @onready var stateMachine: PlayerStateMachine = %PlayerStateMachine
@@ -38,12 +39,15 @@ func _physics_process(delta: float) -> void:
 
 	# First: let state_machine handle player state
 	stateMachine.physics_update(delta)
-
+	
+	# Second: Let movementComponent apply the movement
+	movement.tick(delta)
+	
 	# Update knockback.
 	knockbackComponent.update_knockback(delta)
 
-	# Second: Let movementComponent apply the movement
-	movement.tick(delta)
+	# Execute movement
+	motor.tick(delta)
 
 	if inputComponent.attack_pressed and is_instance_valid(weapon):
 		weapon.attack()

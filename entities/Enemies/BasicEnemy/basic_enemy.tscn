@@ -15,6 +15,9 @@
 [ext_resource type="Script" uid="uid://bobme5gs3m4v1" path="res://entities/Enemies/BasicEnemy/states/basic_enemy_chase_state.gd" id="9_8ghef"]
 [ext_resource type="Script" uid="uid://1wdd0meh6i1" path="res://scripts/components/facing_component.gd" id="10_8ghef"]
 [ext_resource type="Script" uid="uid://yv0c1rdt1gas" path="res://entities/Enemies/BasicEnemy/states/basic_enemy_attack_state.gd" id="10_rifd2"]
+[ext_resource type="Script" uid="uid://bdkdjs5p2c21k" path="res://scripts/components/character_motor_component.gd" id="14_qqtxy"]
+[ext_resource type="Script" uid="uid://bnhrcrica360h" path="res://scripts/components/knockback_component.gd" id="17_a2v1n"]
+[ext_resource type="Script" uid="uid://wr4w3nlnjh81" path="res://scripts/components/hit_stun_component.gd" id="18_m7wqc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ht3sd"]
 size = Vector2(72, 69)
@@ -69,17 +72,7 @@ metadata/_custom_type_script = "uid://dkcds8sm4l5ch"
 position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_vppc5")
 
-[node name="HealthComponent" type="Node" parent="." unique_id=766530733]
-unique_name_in_owner = true
-script = ExtResource("5_8ghef")
-max_health = 10.0
-metadata/_custom_type_script = "uid://il8v1ulw187x"
-
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2114185417]
-
-[node name="StaggerComponent" type="Node" parent="." unique_id=1976122798]
-script = ExtResource("6_rifd2")
-metadata/_custom_type_script = "uid://ilvri5tl6jf5"
 
 [node name="DetectionArea" type="Area2D" parent="." unique_id=1728212821]
 unique_name_in_owner = true
@@ -115,3 +108,34 @@ unique_name_in_owner = true
 script = ExtResource("10_8ghef")
 facing_root = NodePath("../SpritePivot/AttackPivot")
 metadata/_custom_type_script = "uid://1wdd0meh6i1"
+
+[node name="CharacterMotorComponent" type="Node" parent="." unique_id=2100529067 node_paths=PackedStringArray("body")]
+unique_name_in_owner = true
+script = ExtResource("14_qqtxy")
+body = NodePath("..")
+metadata/_custom_type_script = "uid://bdkdjs5p2c21k"
+
+[node name="StaggerComponent" type="Node" parent="." unique_id=1976122798]
+script = ExtResource("6_rifd2")
+metadata/_custom_type_script = "uid://ilvri5tl6jf5"
+
+[node name="HealthComponent" type="Node" parent="." unique_id=766530733]
+unique_name_in_owner = true
+script = ExtResource("5_8ghef")
+max_health = 10.0
+metadata/_custom_type_script = "uid://il8v1ulw187x"
+
+[node name="KnockbackComponent" type="Node" parent="." unique_id=944476912 node_paths=PackedStringArray("motor")]
+unique_name_in_owner = true
+script = ExtResource("17_a2v1n")
+motor = NodePath("../CharacterMotorComponent")
+metadata/_custom_type_script = "uid://bnhrcrica360h"
+
+[node name="HitStunComponent" type="Node" parent="." unique_id=112705153 node_paths=PackedStringArray("stun_timer")]
+unique_name_in_owner = true
+script = ExtResource("18_m7wqc")
+stun_timer = NodePath("HitStunTimer")
+metadata/_custom_type_script = "uid://wr4w3nlnjh81"
+
+[node name="HitStunTimer" type="Timer" parent="HitStunComponent" unique_id=740746133]
+one_shot = true

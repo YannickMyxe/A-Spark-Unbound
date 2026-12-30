@@ -1,7 +1,7 @@
 class_name PlayerDashState extends State
 
 @onready var inputComponent: InputComponent = %InputComponent
-@onready var movementComponent: MovementComponent = %MovementComponent
+@onready var movementComponent: PlayerMovementComponent = %PlayerMovementComponent
 @export var idleState: State
 @export var moveState: State
 @export var dashAbility: DashAbilityComponent

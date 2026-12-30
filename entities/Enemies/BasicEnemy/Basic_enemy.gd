@@ -4,13 +4,24 @@ class_name BasicEnemy extends EnemyBase
 
 func _physics_process(delta: float) -> void:
 
-	# Gravity
-	if not is_on_floor():
-		velocity += get_gravity() * delta
+	# Pause AI while stunned.
+	if hit_stun.is_stunned:
+		motor.set_movement_velocity(0.0)
+	else:
+		stateMachine.physics_update(delta)
 
-	# Update state machine
-	stateMachine.physics_update(delta)
+	# Update knockback.
+	knockback.update_knockback(delta)
 
-	# Apply movement
-	move_and_slide()
-	
+	# Execute physical movement.
+	motor.tick(delta)
+	pass
+
+func _on_stun_applied() -> void:
+	motor.set_movement_velocity(0.0)
+
+	# Interrupt the current attack.
+	hitbox_shape.set_deferred("disabled", true)
+
+	if stateMachine.current_state != stateMachine.idle_state:
+		stateMachine.switch_state(stateMachine.idle_state)

@@ -5,8 +5,9 @@
 [ext_resource type="Resource" uid="uid://fe3gpf55smy5" path="res://entities/weapons/Sword/SwordDefinition.tres" id="2_j3ovn"]
 [ext_resource type="Script" uid="uid://bh2d1068a1mi8" path="res://scripts/components/input_component.gd" id="3_taegk"]
 [ext_resource type="Script" uid="uid://il8v1ulw187x" path="res://scripts/components/health_component.gd" id="3_xd3k7"]
-[ext_resource type="Script" uid="uid://ui57to8slja3" path="res://scripts/components/movement_component.gd" id="4_kee72"]
+[ext_resource type="Script" uid="uid://ui57to8slja3" path="res://scripts/components/player_movement_component.gd" id="4_kee72"]
 [ext_resource type="Script" uid="uid://c0pu3wq4dilrp" path="res://entities/player/states/player_state_machine.gd" id="6_6nm46"]
+[ext_resource type="Script" uid="uid://bdkdjs5p2c21k" path="res://scripts/components/character_motor_component.gd" id="7_3wlsy"]
 [ext_resource type="Script" uid="uid://cc6hbgft48ov8" path="res://entities/player/states/player_idle_state.gd" id="7_ef06p"]
 [ext_resource type="Script" uid="uid://butwu3sboijmu" path="res://scripts/components/invulnerability_component.gd" id="8_afbqv"]
 [ext_resource type="Script" uid="uid://ccx14bh7cjhr0" path="res://entities/player/states/player_move_state.gd" id="8_i623q"]
@@ -78,17 +79,11 @@ unique_name_in_owner = true
 script = ExtResource("3_taegk")
 metadata/_custom_type_script = "uid://bh2d1068a1mi8"
 
-[node name="MovementComponent" type="Node" parent="." unique_id=1987718707 node_paths=PackedStringArray("body", "model", "coyote_time")]
+[node name="CharacterMotorComponent" type="Node" parent="." unique_id=2092706855 node_paths=PackedStringArray("body")]
 unique_name_in_owner = true
-script = ExtResource("4_kee72")
+script = ExtResource("7_3wlsy")
 body = NodePath("..")
-model = NodePath("../SpritePivot/AnimatedSprite2D")
-coyote_time = NodePath("CoyoteTimer")
-metadata/_custom_type_script = "uid://ui57to8slja3"
-
-[node name="CoyoteTimer" type="Timer" parent="MovementComponent" unique_id=918274488]
-wait_time = 0.3
-one_shot = true
+metadata/_custom_type_script = "uid://bdkdjs5p2c21k"
 
 [node name="FacingComponent" type="Node" parent="." unique_id=577962468 node_paths=PackedStringArray("facing_root")]
 unique_name_in_owner = true
@@ -133,10 +128,10 @@ moveState = NodePath("../Move")
 dashAbility = NodePath("../../DashAbilityComponent")
 metadata/_custom_type_script = "uid://cnape8mvuwrcm"
 
-[node name="DashAbilityComponent" type="Node" parent="." unique_id=1963820441 node_paths=PackedStringArray("movement_component", "facing", "cooldown")]
+[node name="DashAbilityComponent" type="Node" parent="." unique_id=1963820441 node_paths=PackedStringArray("motor", "facing", "cooldown")]
 unique_name_in_owner = true
 script = ExtResource("10_tjdhl")
-movement_component = NodePath("../MovementComponent")
+motor = NodePath("../CharacterMotorComponent")
 facing = NodePath("../FacingComponent")
 cooldown = NodePath("DashTimer")
 unlocked = true
@@ -146,10 +141,10 @@ metadata/_custom_type_script = "uid://bnwt0dqh1unsi"
 wait_time = 0.5
 one_shot = true
 
-[node name="KnockbackComponent" type="Node" parent="." unique_id=979479995 node_paths=PackedStringArray("movement_component")]
+[node name="KnockbackComponent" type="Node" parent="." unique_id=979479995 node_paths=PackedStringArray("motor")]
 unique_name_in_owner = true
 script = ExtResource("14_gx6sm")
-movement_component = NodePath("../MovementComponent")
+motor = NodePath("../CharacterMotorComponent")
 metadata/_custom_type_script = "uid://bnhrcrica360h"
 
 [node name="HitStunComponent" type="Node" parent="." unique_id=1917974788 node_paths=PackedStringArray("stun_timer")]
@@ -160,4 +155,15 @@ metadata/_custom_type_script = "uid://wr4w3nlnjh81"
 
 [node name="HitStunTimer" type="Timer" parent="HitStunComponent" unique_id=16081377]
 wait_time = 0.25
+one_shot = true
+
+[node name="PlayerMovementComponent" type="Node" parent="." unique_id=1855370585 node_paths=PackedStringArray("motor", "coyote_time")]
+unique_name_in_owner = true
+script = ExtResource("4_kee72")
+motor = NodePath("../CharacterMotorComponent")
+coyote_time = NodePath("CoyoteTimer")
+metadata/_custom_type_script = "uid://ui57to8slja3"
+
+[node name="CoyoteTimer" type="Timer" parent="PlayerMovementComponent" unique_id=918274488]
+wait_time = 0.3
 one_shot = true

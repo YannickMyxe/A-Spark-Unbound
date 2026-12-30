@@ -14,6 +14,10 @@ var target: CharacterBody2D = null
 @export var movement_speed: float = 45
 @export var preferred_engagement_distance: float = 65.0
 
+@onready var motor: CharacterMotorComponent = %CharacterMotorComponent
+@onready var knockback: KnockbackComponent = %KnockbackComponent
+@onready var hit_stun: HitStunComponent = %HitStunComponent
+
 func _ready() -> void:
 	health.health_changed.connect(_on_hp_change)
 	hurtbox.on_hit_received.connect(_on_hit_received)
@@ -22,10 +26,6 @@ func _ready() -> void:
 	# connect player detection
 	detection_area.body_entered.connect(_on_body_entered)
 	detection_area.body_exited.connect(_on_body_exited)
-
-
-func _on_hit_received(other_hitbox: HitboxComponent) -> void:
-	health.damage(other_hitbox.damage)
 	pass
 
 func _on_hp_change(current: float, max_hp: float) -> void:
@@ -63,3 +63,33 @@ func get_horizontal_distance_to_target() -> float:
 
 func get_stop_distance() -> float:
 	return preferred_engagement_distance
+
+func _on_hit_received(other_hitbox: HitboxComponent) -> void:
+
+	health.damage(other_hitbox.damage)
+
+	var attacker := other_hitbox.get_source_body()
+
+	if is_instance_valid(attacker):
+		var horizontal_direction := signf(
+				global_position.x - attacker.global_position.x
+		)
+
+		if is_zero_approx(horizontal_direction):
+			horizontal_direction = 1.0
+
+		var direction := Vector2(horizontal_direction, -0.25)
+
+		if other_hitbox.knockback_strength > 0.0:
+			knockback.apply_knockback(
+					direction,
+					other_hitbox.knockback_strength
+			)
+
+	if other_hitbox.hit_stun_duration > 0.0:
+		hit_stun.apply_stun(other_hitbox.hit_stun_duration)
+		_on_stun_applied()
+	pass
+
+func _on_stun_applied() -> void:
+	pass

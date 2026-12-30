@@ -2,6 +2,7 @@ class_name BasicEnemyStateMachine extends Node
 
 @export var initial_state: State
 var current_state: State
+@export var idle_state: State
 
 func _ready() -> void:
 	for child: State in get_children():

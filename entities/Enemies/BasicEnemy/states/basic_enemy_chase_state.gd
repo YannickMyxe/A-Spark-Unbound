@@ -24,16 +24,12 @@ func _ready() -> void:
 	rng.randomize()
 
 func enterState() -> void:
-	decision_timer = rng.randf_range(
-			decision_interval_min,
-			maxf(decision_interval_min, decision_interval_max)
-	)
+	_randomize_decision_timer()
 
 func physics_update(delta: float) -> void:
 
 	if not is_instance_valid(enemy.target):
-		enemy.velocity.x = 0.0
-		switchState(idleState)
+		_reset_and_switch_state(idleState)
 		return
 
 	var target_offset: Vector2 = (
@@ -48,34 +44,43 @@ func physics_update(delta: float) -> void:
 	# Check disengage range.
 	if enemy.get_distance_to_target() > enemy.disengage_range:
 		enemy.target = null
-		enemy.velocity.x = 0.0
-		switchState(idleState)
+		_reset_and_switch_state(idleState)
 		return
 
 	# Make combat decisions at intervals.
 	decision_timer -= delta
 
 	if decision_timer <= 0.0:
-		decision_timer = rng.randf_range(
-				decision_interval_min,
-				maxf(decision_interval_min, decision_interval_max)
-		)
+		_randomize_decision_timer()
 
 		if vertical_distance <= vertical_tolerance:
 			if attack_state.choose_attack_or_chase(chase_weight):
-				enemy.velocity.x = 0.0
-				switchState(attack_state)
+				_reset_and_switch_state(attack_state)
 				return
 
 	# Maintain preferred engagement distance.
 	if horizontal_distance <= enemy.get_stop_distance():
-		enemy.velocity.x = 0.0
+		enemy.motor.set_movement_velocity(0.0)
 		return
 
 	# Otherwise continue chasing.
-	enemy.velocity.x = (
+	enemy.motor.set_movement_velocity(
 			signf(target_offset.x) * enemy.movement_speed
 	)
+	pass
+
+func _randomize_decision_timer() -> void:
+	decision_timer = rng.randf_range(
+			decision_interval_min,
+			maxf(decision_interval_min, decision_interval_max)
+	)
+	pass
+
+func _reset_and_switch_state(state: State) -> void:
+	enemy.motor.set_movement_velocity(0.0)
+	switchState(state)
+	pass
+
 
 func getName() -> String:
 	return "BasicEnemy::Chase"
