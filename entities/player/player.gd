@@ -8,6 +8,7 @@ class_name Player extends CharacterBody2D
 @onready var stateMachine: PlayerStateMachine = %PlayerStateMachine
 @onready var facing: FacingComponent = %FacingComponent
 @onready var invulnerability: InvulnerabilityComponent = %InvulnerabilityComponent
+@onready var knockbackComponent: KnockbackComponent = %KnockbackComponent
 
 # Player weapon
 @export var starting_weapon: WeaponDefinition
@@ -36,6 +37,9 @@ func _physics_process(delta: float) -> void:
 
 	# First: let state_machine handle player state
 	stateMachine.physics_update(delta)
+
+	# Update knockback.
+	knockbackComponent.update_knockback(delta)
 
 	# Second: Let movementComponent apply the movement
 	movement.tick(delta)
