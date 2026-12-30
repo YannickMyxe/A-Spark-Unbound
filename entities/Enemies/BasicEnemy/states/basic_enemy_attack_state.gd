@@ -35,12 +35,14 @@ func physics_update(delta: float) -> void:
 			ready_at[current_attack] = Time.get_ticks_msec() \
 					+ int(current_attack.cooldown * 1000.0)
 
-			enemy.velocity.x = direction * current_attack.lunge_speed
+			enemy.motor.set_movement_velocity(
+					direction * current_attack.lunge_speed
+			)
 			enemy.hitbox_shape.set_deferred("disabled", false)
 		Phase.ACTIVE:
 			phase = Phase.RECOVERY
 			time_left = current_attack.recovery
-			enemy.velocity.x = 0
+			enemy.motor.set_movement_velocity(0.0)
 			enemy.hitbox_shape.set_deferred("disabled", true)
 		Phase.RECOVERY:
 			switchState(idleState)
@@ -109,12 +111,12 @@ func enterState() -> void:
 
 	enemy.facing.look_horizontal(enemy.target.global_position.x - enemy.global_position.x)
 	direction = enemy.facing.facing_direction_vector().x
-	enemy.velocity.x = 0
+	enemy.motor.set_movement_velocity(0.0)
 	phase = Phase.TELEGRAPH
 	time_left = current_attack.telegraph
 
 func exitState() -> void:
-	enemy.velocity.x = 0
+	enemy.motor.set_movement_velocity(0.0)
 	enemy.hitbox_shape.set_deferred("disabled", true)
 
 func getName() -> String:
