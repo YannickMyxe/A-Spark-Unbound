@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://t21h0syxxw0c" path="res://entities/weapons/Sword/weapon_sword.gd" id="1_gpaue"]
 [ext_resource type="Texture2D" uid="uid://w0so177r1a4w" path="res://assets/textures/sword.png" id="1_h3iq7"]
+[ext_resource type="PackedScene" uid="uid://jtcvrqjnoec" path="res://scenes/effects/SlashEffect.tscn" id="2_aqwx8"]
 [ext_resource type="Script" uid="uid://d3mdpakaxxntk" path="res://scripts/components/hitbox_component.gd" id="2_h3iq7"]
 
 [sub_resource type="Animation" id="Animation_h3iq7"]
@@ -81,6 +82,20 @@ tracks/2/keys = {
 "update": 1,
 "values": [true, false, true]
 }
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.23333333),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"spawn_slash_effect"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_dft3u"]
 resource_name = "swing_reset"
@@ -122,11 +137,10 @@ height = 208.0
 
 [node name="WeaponSword" type="Node2D" unique_id=707341829 node_paths=PackedStringArray("animation", "hitbox", "shape")]
 script = ExtResource("1_gpaue")
-damage = 5.75
-speed_multiplier = null
 animation = NodePath("AnimationPlayer")
 hitbox = NodePath("HitboxComponent")
 shape = NodePath("HitboxComponent/CollisionShape2D")
+slash_effect_scene = ExtResource("2_aqwx8")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=992784528]
 texture = ExtResource("1_h3iq7")

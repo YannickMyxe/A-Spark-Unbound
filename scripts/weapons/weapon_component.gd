@@ -7,6 +7,9 @@ class_name WeaponComponent extends Node
 @export var hitbox: HitboxComponent
 @export var shape: CollisionShape2D
 
+@export_group("Attack Visual Effects")
+@export var slash_effect_scene: PackedScene
+
 signal attack_finished(animation_name: StringName)
 
 var definition: WeaponDefinition
@@ -120,3 +123,36 @@ func _process(delta: float) -> void:
 		else:
 			# Update the remaining cooldown
 			cooldowns[attack_id] = remaining
+	pass
+
+func spawn_slash_effect() -> void:
+	if slash_effect_scene == null:
+		return
+
+	var weapon_node := self
+	if weapon_node == null:
+		return
+
+	var slash := slash_effect_scene.instantiate() as Line2D
+
+	if slash == null:
+		return
+
+	var world := get_tree().current_scene
+
+	if world == null:
+		slash.free()
+		return
+
+	# Determine which direction the player is facing.
+	var direction := signf(weapon_node.global_transform.x.x)
+
+	if is_zero_approx(direction):
+		direction = 1.0
+
+	# Add it to the world, not the weapon.
+	# This prevents the weapon's 0.28 scale from shrinking the effect.
+	world.add_child(slash)
+
+	slash.global_position = weapon_node.global_position
+	slash.scale.x = direction

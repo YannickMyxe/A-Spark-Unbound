@@ -10,6 +10,7 @@
 [ext_resource type="Resource" uid="uid://dfxpyagtt0q30" path="res://entities/Enemies/BasicEnemy/attackdata/quick_melee_attack.tres" id="5_4wuls"]
 [ext_resource type="Script" uid="uid://il8v1ulw187x" path="res://scripts/components/health_component.gd" id="5_8ghef"]
 [ext_resource type="Script" uid="uid://ilvri5tl6jf5" path="res://scripts/components/stagger_component.gd" id="6_rifd2"]
+[ext_resource type="PackedScene" uid="uid://jtcvrqjnoec" path="res://scenes/effects/SlashEffect.tscn" id="6_u8mfc"]
 [ext_resource type="Script" uid="uid://kb0y84eaa2c6" path="res://entities/Enemies/BasicEnemy/basic_enemy_state_machine.gd" id="7_sx2rm"]
 [ext_resource type="Script" uid="uid://cyxdix6tpmnit" path="res://entities/Enemies/BasicEnemy/states/basic_enemy_idle_state.gd" id="8_630ee"]
 [ext_resource type="Script" uid="uid://bobme5gs3m4v1" path="res://entities/Enemies/BasicEnemy/states/basic_enemy_chase_state.gd" id="9_8ghef"]
@@ -37,6 +38,7 @@ collision_layer = 2
 collision_mask = 5
 script = ExtResource("1_630ee")
 attacks = Array[ExtResource("2_u6i63")]([ExtResource("3_fbcly"), ExtResource("4_qqtxy"), ExtResource("5_4wuls")])
+slash_effect_scene = ExtResource("6_u8mfc")
 
 [node name="SpritePivot" type="Node2D" parent="." unique_id=1466486111]
 

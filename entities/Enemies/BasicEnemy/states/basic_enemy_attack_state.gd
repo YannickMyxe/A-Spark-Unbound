@@ -39,6 +39,7 @@ func physics_update(delta: float) -> void:
 					direction * current_attack.lunge_speed
 			)
 			enemy.hitbox_shape.set_deferred("disabled", false)
+			enemy.spawn_slash_effect(current_attack.hitbox_offset)
 		Phase.ACTIVE:
 			phase = Phase.RECOVERY
 			time_left = current_attack.recovery
