@@ -103,8 +103,6 @@ func use_attack(attack_id: StringName) -> bool:
 			speed_multiplier * definition.attack_speed_multiplier
 	)
 
-	print("Playing attack at speed: ", playback_speed)
-
 	animation.play(
 			attack_definition.animation_name,
 			-1.0,
