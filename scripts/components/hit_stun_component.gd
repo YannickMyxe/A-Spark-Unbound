@@ -14,7 +14,7 @@ func _ready() -> void:
 
 var is_stunned: bool:
 	get: 
-		return stun_timer.time_left >= 0
+		return stun_timer.is_stopped()
 	
 func apply_stun() -> void:
 	stun_timer.start()
