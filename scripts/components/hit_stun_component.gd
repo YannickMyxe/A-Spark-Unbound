@@ -16,7 +16,8 @@ var is_stunned: bool:
 	get: 
 		return stun_timer.is_stopped()
 	
-func apply_stun() -> void:
-	stun_timer.start()
+# Apply the stun for a given duration, -negatives will apply the timers wait_time instead
+func apply_stun(duration: float = -1.0) -> void:
+	stun_timer.start(duration)
 	pass
 	

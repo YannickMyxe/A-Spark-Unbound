@@ -9,6 +9,13 @@ var is_active: bool:
 	get:
 		return knockback_velocity.length_squared() > 1.0
 
+func _ready() -> void:
+	if movement_component == null:
+		push_error("Knockback-Component cannot work without a movement component")
+		return
+	
+	pass
+
 
 func apply_knockback(
 		direction: Vector2,
