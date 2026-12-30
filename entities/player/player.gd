@@ -33,7 +33,7 @@ func _physics_process(delta: float) -> void:
 	movement.wants_to_jump = inputComponent.jump_pressed
 
 	facing.look_direction(inputComponent.move_dir)
-	
+
 	# First: let state_machine handle player state
 	stateMachine.physics_update(delta)
 
@@ -46,10 +46,10 @@ func _physics_process(delta: float) -> void:
 	pass
 
 func _on_hit_damage_player(hit_box: HitboxComponent) -> void:
-	if invulnerability.is_invulnerable(): 
+	if invulnerability.is_invulnerable():
 		print("Cannot damage the player, invulnerable")
 		pass
-	
+
 	health.damage(hit_box.damage)
 	invulnerability.start_invulnerability_timer()
 	print("Player hit starting invulnerability timer: %s sec" % [invulnerability.invulnerability_timer.wait_time])
@@ -80,7 +80,7 @@ func equip_weapon(newWeapon: WeaponDefinition) -> void:
 
 	# Create the new weapon.
 	var instance: Node = newWeapon.weapon_scene.instantiate()
-	
+
 	if not instance is WeaponComponent:
 		push_error("Weapon scene does not contain a WeaponComponent!")
 		instance.free()
@@ -90,12 +90,12 @@ func equip_weapon(newWeapon: WeaponDefinition) -> void:
 
 	# Give the weapon its definition.
 	weapon.configure(newWeapon)
-	
+
 	# Add it to the player.
 	weapon_holder.add_child(weapon)
 
 	# Set the weapon pos and scale
 	weapon.position = newWeapon.equip_position
 	weapon.scale = newWeapon.equip_scale
-	
+
 	pass

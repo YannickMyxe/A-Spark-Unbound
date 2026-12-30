@@ -3,7 +3,7 @@ class_name BasicEnemyChaseState extends State
 @onready var enemy: EnemyBase = get_owner() as EnemyBase
 @export var vertical_tolerance: float = 48.0
 # States
-@export var idleState : State
+@export var idleState: State
 @export var attack_state: BasicEnemyAttackState
 
 @export_group("Combat Decisions")

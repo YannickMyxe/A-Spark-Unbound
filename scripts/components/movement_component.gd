@@ -57,10 +57,10 @@ func _normal_movement_handler(delta: float) -> void:
 		body.velocity.y = jump_velocity
 		wants_to_jump = false
 		_coyote_jumped = true
-		
+
 	if allow_knockback:
 		body.velocity += _knockback_vector
-	
+
 	pass
 
 # Calculates if the player can jump
@@ -91,9 +91,9 @@ func set_velocity_override(new_velocity: Vector2) -> void:
 func clear_velocity_override() -> void:
 	velocity_override_active = false
 
-func update_knockback(knockback_vector: Vector2) -> bool: 
+func update_knockback(knockback_vector: Vector2) -> bool:
 	if not allow_knockback: return false
-	
+
 	_knockback_vector = knockback_vector
 	return true
-		
+				

@@ -2,16 +2,16 @@ class_name BasicEnemyAttackState extends State
 
 @onready var enemy: EnemyBase = get_owner() as EnemyBase
 # States
-@export var idleState : State
+@export var idleState: State
 
-enum Phase { TELEGRAPH, ACTIVE, RECOVERY }
-	
+enum Phase {TELEGRAPH, ACTIVE, RECOVERY}
+
 var current_attack: AttackData
 var direction: float
 var phase: Phase
 var time_left: float = 0.0
 var ready_at := {}
-var rng := RandomNumberGenerator.new() 
+var rng := RandomNumberGenerator.new()
 
 func _ready() -> void:
 	rng.randomize()
@@ -44,7 +44,7 @@ func physics_update(delta: float) -> void:
 			enemy.hitbox_shape.set_deferred("disabled", true)
 		Phase.RECOVERY:
 			switchState(idleState)
-	
+
 	pass
 
 func choose_attack_or_chase(chase_weight: float) -> bool:
@@ -95,7 +95,7 @@ func enterState() -> void:
 		attack_name,
 		current_attack.damage
 	])
-	
+
 	# Each enemy needs its own shape, or they'd all resize together
 	var shape := RectangleShape2D.new()
 	shape.size = current_attack.hitbox_size

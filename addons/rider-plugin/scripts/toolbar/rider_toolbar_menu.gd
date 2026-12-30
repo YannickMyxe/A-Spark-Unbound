@@ -1,6 +1,6 @@
 @tool
 extends MenuButton
-class_name RiderToolbarMenu # do not rename - it is used from godot-rd
+class_name RiderToolbarMenu  # do not rename - it is used from godot-rd
 
 enum MenuItemId {
 	START_RIDER,
@@ -34,7 +34,8 @@ func setup(plugin_dir: String, plugin_cfg_path: String, preset_applier: PresetAp
 	_is_active = is_active
 
 	# DPITexture processes the SVG source for the current editor scale, the same way the built-in editor icons do.
-	icon = DPITexture.create_from_string(FileAccess.get_file_as_string(plugin_dir.path_join("icons/RiderRobot.svg")), EditorInterface.get_editor_scale())
+	icon = DPITexture.create_from_string(FileAccess.get_file_as_string(plugin_dir.path_join("icons/RiderRobot.svg")),
+			EditorInterface.get_editor_scale())
 	add_theme_color_override("icon_normal_color", Color.WHITE)
 	add_theme_color_override("icon_hover_color", Color.WHITE)
 	add_theme_color_override("icon_pressed_color", Color.WHITE)
@@ -55,14 +56,14 @@ func setup(plugin_dir: String, plugin_cfg_path: String, preset_applier: PresetAp
 	_popup_menu.add_submenu_item("Rider Installation", INSTALLATION_SUBMENU_NAME, MenuItemId.RIDER_INSTALLATION)
 	_update_installation_item()
 	_popup_menu.add_icon_item(_get_toggle_icon(_is_active),
-		"Use recommended editor settings preset", MenuItemId.TOGGLE_PRESET)
+			"Use recommended editor settings preset", MenuItemId.TOGGLE_PRESET)
 	# The toggle icon is wider than the other menu icons, so keep it within the regular editor icon width.
 	_popup_menu.set_item_icon_max_width(_popup_menu.get_item_index(MenuItemId.TOGGLE_PRESET),
-		_get_editor_icon("Tools").get_width())
+			_get_editor_icon("Tools").get_width())
 	_popup_menu.set_item_tooltip(_popup_menu.get_item_index(MenuItemId.TOGGLE_PRESET),
-		"Applies recommended editor settings, including Use External Editor. It does not change the selected Rider.")
+			"Applies recommended editor settings, including Use External Editor. It does not change the selected Rider.")
 	_popup_menu.add_icon_item(_get_editor_icon("Tools"),
-		"External Editor Settings…", MenuItemId.EXTERNAL_EDITOR_SETTINGS)
+			"External Editor Settings…", MenuItemId.EXTERNAL_EDITOR_SETTINGS)
 	_popup_menu.id_pressed.connect(_on_menu_id_pressed)
 	_popup_menu.about_to_popup.connect(_on_menu_about_to_popup)
 	_installation_menu.about_to_popup.connect(_populate_installations_menu)
@@ -98,7 +99,7 @@ func _update_installation_item() -> void:
 	var item_index := _popup_menu.get_item_index(MenuItemId.RIDER_INSTALLATION)
 	_popup_menu.set_item_icon(item_index, _get_checkbox_icon(has_rider))
 	_popup_menu.set_item_tooltip(item_index,
-		"A Rider executable is selected." if has_rider else "No Rider executable is selected.")
+			"A Rider executable is selected." if has_rider else "No Rider executable is selected.")
 
 func _on_menu_about_to_popup() -> void:
 	_update_button_tooltip()
@@ -107,7 +108,7 @@ func _on_menu_about_to_popup() -> void:
 	var has_rider := EditorSettingsUtil.is_rider_path(current_path)
 	_popup_menu.set_item_disabled(start_rider_index, not has_rider)
 	_popup_menu.set_item_tooltip(start_rider_index,
-		"Start the selected Rider." if has_rider else "Select a Rider installation to enable this action.")
+			"Start the selected Rider." if has_rider else "Select a Rider installation to enable this action.")
 	_update_installation_item()
 	_popup_menu.set_item_icon(_popup_menu.get_item_index(MenuItemId.TOGGLE_PRESET), _get_toggle_icon(_is_active))
 	# MenuButton focuses the first item only when opened from the keyboard, so focus it after the popup is shown.
@@ -121,7 +122,7 @@ func _populate_installations_menu() -> void:
 
 	var installations := _locator_service.get_installations()
 	var selected_installation_index := _locator_service.find_installation(
-		EditorSettingsUtil.get_external_editor_path())
+			EditorSettingsUtil.get_external_editor_path())
 	for index in installations.size():
 		var installation = installations[index]
 		var path: String = installation.get("path", "")
@@ -165,7 +166,7 @@ func _add_installation_status(text: String) -> void:
 func _add_manual_selection_item(text: String) -> void:
 	_installation_menu.add_icon_item(_get_editor_icon("Tools"), text, MANUAL_SELECTION_ITEM_ID)
 	_installation_menu.set_item_tooltip(_installation_menu.get_item_count() - 1,
-		"No Rider installation was detected.\nOpens Editor Settings > Text Editor > External to set the Rider executable path.")
+			"No Rider installation was detected.\nOpens Editor Settings > Text Editor > External to set the Rider executable path.")
 
 func _on_installation_id_pressed(id: int) -> void:
 	if id == MANUAL_SELECTION_ITEM_ID:

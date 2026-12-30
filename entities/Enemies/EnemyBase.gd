@@ -8,7 +8,7 @@ class_name EnemyBase extends CharacterBody2D
 @export var attacks: Array[AttackData] = []
 @onready var hitbox: HitboxComponent = %HitboxComponent
 @onready var hitbox_shape: CollisionShape2D = %HitboxComponent.get_node("CollisionShape2D")
-var target : CharacterBody2D = null
+var target: CharacterBody2D = null
 
 @export var disengage_range: float = 355
 @export var movement_speed: float = 45
@@ -22,7 +22,7 @@ func _ready() -> void:
 	# connect player detection
 	detection_area.body_entered.connect(_on_body_entered)
 	detection_area.body_exited.connect(_on_body_exited)
-	
+
 
 func _on_hit_received(other_hitbox: HitboxComponent) -> void:
 	health.damage(other_hitbox.damage)
@@ -58,7 +58,7 @@ func get_distance_to_target() -> float:
 func get_horizontal_distance_to_target() -> float:
 	if not is_instance_valid(target):
 		return INF
-	
+
 	return absf(target.global_position.x - global_position.x)
 
 func get_stop_distance() -> float:

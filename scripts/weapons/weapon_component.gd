@@ -26,7 +26,7 @@ func _ready() -> void:
 
 	hitbox.damage = definition.base_damage
 	shape.disabled = true
-	
+
 	animation.animation_finished.connect(_on_animation_finished)
 	pass
 
@@ -34,7 +34,7 @@ func _ready() -> void:
 func attack() -> void
 
 func playAnimation(animation_name: StringName) -> void:
-	animation.play(animation_name, -1.0,speed_multiplier)
+	animation.play(animation_name, -1.0, speed_multiplier)
 	pass
 
 func _on_animation_finished(animation_name: StringName) -> void:
@@ -65,9 +65,9 @@ func use_attack(attack_id: StringName) -> bool:
 		print("Attack on cooldown: ", attack_id,
 				" | Remaining: ", cooldowns[attack_id])
 		return false
-	
+
 	var attack_definition: WeaponAttackDefinition = null
-	
+
 	for atk in definition.attacks:
 		if atk.id == attack_id:
 			attack_definition = atk
@@ -81,30 +81,30 @@ func use_attack(attack_id: StringName) -> bool:
 	if attack_definition.attack_type != WeaponAttackDefinition.AttackType.MELEE:
 		push_warning("This weapon component only supports melee attacks.")
 		return false
-	
+
 	if not animation.has_animation(attack_definition.animation_name):
 		push_error("Missing animation: " + str(attack_definition.animation_name))
 		return false
-	
+
 	# Configure the hitbox for this specific attack.
 	hitbox.damage = (
-		definition.base_damage *
-		attack_definition.damage_multiplier
+			definition.base_damage *
+			attack_definition.damage_multiplier
 	)
-	
+
 	# Start attack.
 	is_attacking = true
 	active_attack = attack_definition
-	
+
 	if attack_definition.cooldown > 0.0:
-			cooldowns[attack_id] = attack_definition.cooldown
-	
+		cooldowns[attack_id] = attack_definition.cooldown
+
 	animation.play(
-	attack_definition.animation_name,
-	-1.0,
-	definition.attack_speed_multiplier
+			attack_definition.animation_name,
+			-1.0,
+			definition.attack_speed_multiplier
 	)
-	
+
 	return true
 
 

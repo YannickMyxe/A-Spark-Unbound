@@ -1,7 +1,7 @@
 class_name KnockbackComponent extends Node
 
 @export var decay_rate: float = 1200.0
-@export var movementComponent: MovementComponent
+@export var movement_component: MovementComponent
 
 var knockback_velocity: Vector2 = Vector2.ZERO
 
@@ -21,5 +21,5 @@ func update_knockback(delta: float) -> void:
 			Vector2.ZERO,
 			decay_rate * delta
 	)
-	movementComponent.update_knockback(knockback_velocity)
+	movement_component.update_knockback(knockback_velocity)
 

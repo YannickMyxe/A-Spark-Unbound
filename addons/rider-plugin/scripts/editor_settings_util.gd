@@ -61,8 +61,8 @@ static func resolve_app_bundle_path(path: String) -> String:
 static func has_dotnet_external_editor() -> bool:
 	var editor_settings := EditorInterface.get_editor_settings()
 	return (editor_settings.has_setting(DOTNET_EXTERNAL_EDITOR_SETTING)
-		and editor_settings.has_setting(DOTNET_EDITOR_PATH_SETTING)
-		and _get_dotnet_rider_editor_id() >= 0)
+			and editor_settings.has_setting(DOTNET_EDITOR_PATH_SETTING)
+			and _get_dotnet_rider_editor_id() >= 0)
 
 static func _get_dotnet_rider_editor_id() -> int:
 	if _dotnet_rider_editor_id >= 0:
@@ -70,7 +70,7 @@ static func _get_dotnet_rider_editor_id() -> int:
 	var editor_settings := EditorInterface.get_editor_settings()
 	for property in editor_settings.get_property_list():
 		if (property.get("name") != DOTNET_EXTERNAL_EDITOR_SETTING
-			or property.get("hint") != PROPERTY_HINT_ENUM):
+				or property.get("hint") != PROPERTY_HINT_ENUM):
 			continue
 		for enum_value in property.get("hint_string", "").split(",", false):
 			var separator: int = enum_value.rfind(":")
@@ -86,13 +86,13 @@ static func _get_dotnet_rider_editor_id() -> int:
 static func is_dotnet_external_editor_rider(rider_path: String) -> bool:
 	var editor_settings := EditorInterface.get_editor_settings()
 	return (is_rider_path(rider_path)
-		and has_dotnet_external_editor()
-		and editor_settings.get_setting(DOTNET_EXTERNAL_EDITOR_SETTING) == _get_dotnet_rider_editor_id()
-		and editor_settings.get_setting(DOTNET_EDITOR_PATH_SETTING) == resolve_app_bundle_path(rider_path))
+			and has_dotnet_external_editor()
+			and editor_settings.get_setting(DOTNET_EXTERNAL_EDITOR_SETTING) == _get_dotnet_rider_editor_id()
+			and editor_settings.get_setting(DOTNET_EDITOR_PATH_SETTING) == resolve_app_bundle_path(rider_path))
 
 static func set_dotnet_external_editor_rider(rider_path: String, is_enabled: bool) -> void:
 	var editor_settings := EditorInterface.get_editor_settings()
-	if !editor_settings.has_setting(DOTNET_EXTERNAL_EDITOR_SETTING) and _get_dotnet_rider_editor_id() >= 0:
+	if ! editor_settings.has_setting(DOTNET_EXTERNAL_EDITOR_SETTING) and _get_dotnet_rider_editor_id() >= 0:
 		return
 	if is_enabled:
 		if rider_path.is_empty():
@@ -101,9 +101,9 @@ static func set_dotnet_external_editor_rider(rider_path: String, is_enabled: boo
 		editor_settings.set_setting(DOTNET_EDITOR_PATH_SETTING, resolve_app_bundle_path(rider_path))
 	else:
 		editor_settings.set_setting(DOTNET_EXTERNAL_EDITOR_SETTING,
-			editor_settings.property_get_revert(DOTNET_EXTERNAL_EDITOR_SETTING))
+				editor_settings.property_get_revert(DOTNET_EXTERNAL_EDITOR_SETTING))
 		editor_settings.set_setting(DOTNET_EDITOR_PATH_SETTING,
-			editor_settings.property_get_revert(DOTNET_EDITOR_PATH_SETTING))
+				editor_settings.property_get_revert(DOTNET_EDITOR_PATH_SETTING))
 
 static func apply_rider_to_editors(rider_path: String) -> void:
 	if rider_path.is_empty():
