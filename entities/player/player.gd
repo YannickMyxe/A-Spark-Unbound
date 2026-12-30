@@ -57,7 +57,7 @@ func _physics_process(delta: float) -> void:
 func _on_hit_damage_player(hit_box: HitboxComponent) -> void:
 	if invulnerability.is_invulnerable():
 		print("Cannot damage the player, invulnerable")
-		pass
+		return
 
 	health.damage(hit_box.damage)
 
