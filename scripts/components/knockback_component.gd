@@ -30,7 +30,7 @@ func apply_knockback(
 
 	var impulse := direction.normalized() * strength
 
-	if motor.apply_knockback_impulse(impulse):
+	if motor.apply_external_impulse(impulse):
 		horizontal_velocity = impulse.x
 	pass
 
@@ -47,5 +47,5 @@ func update_knockback(delta: float) -> void:
 	if is_zero_approx(horizontal_velocity):
 		horizontal_velocity = 0.0
 
-	motor.update_knockback(horizontal_velocity)
+	motor.set_external_velocity(horizontal_velocity)
 	pass
