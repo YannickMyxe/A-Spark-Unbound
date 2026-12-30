@@ -21,7 +21,7 @@ func apply_knockback(
 		direction: Vector2,
 		force: float
 ) -> void:
-	if direction.is_zero_approx(): return
+	if direction.is_zero_approx() or force <= 0.0: return
 	
 	knockback_velocity = direction.normalized() * force
 	pass
