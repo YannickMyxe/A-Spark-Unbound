@@ -96,6 +96,7 @@ unique_name_in_owner = true
 script = ExtResource("8_afbqv")
 invulnerability_timer = NodePath("InvulnrebilityTimer")
 flash_target = NodePath("../SpritePivot/AnimatedSprite2D")
+flash_interval = 0.165
 metadata/_custom_type_script = "uid://butwu3sboijmu"
 
 [node name="InvulnrebilityTimer" type="Timer" parent="InvulnerabilityComponent" unique_id=337876266]
