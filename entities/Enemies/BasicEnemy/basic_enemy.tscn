@@ -18,6 +18,7 @@
 [ext_resource type="Script" uid="uid://bdkdjs5p2c21k" path="res://scripts/components/character_motor_component.gd" id="14_qqtxy"]
 [ext_resource type="Script" uid="uid://bnhrcrica360h" path="res://scripts/components/knockback_component.gd" id="17_a2v1n"]
 [ext_resource type="Script" uid="uid://wr4w3nlnjh81" path="res://scripts/components/hit_stun_component.gd" id="18_m7wqc"]
+[ext_resource type="Script" uid="uid://butwu3sboijmu" path="res://scripts/components/invulnerability_component.gd" id="19_m7wqc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ht3sd"]
 size = Vector2(72, 69)
@@ -139,4 +140,14 @@ stun_timer = NodePath("HitStunTimer")
 metadata/_custom_type_script = "uid://wr4w3nlnjh81"
 
 [node name="HitStunTimer" type="Timer" parent="HitStunComponent" unique_id=740746133]
+one_shot = true
+
+[node name="InvulnerabilityComponent" type="Node" parent="." unique_id=211373736 node_paths=PackedStringArray("invulnerability_timer", "flash_target")]
+unique_name_in_owner = true
+script = ExtResource("19_m7wqc")
+invulnerability_timer = NodePath("InvulnerabilityTimer")
+flash_target = NodePath("../SpritePivot/Sprite2D")
+metadata/_custom_type_script = "uid://butwu3sboijmu"
+
+[node name="InvulnerabilityTimer" type="Timer" parent="InvulnerabilityComponent" unique_id=1335936028]
 one_shot = true

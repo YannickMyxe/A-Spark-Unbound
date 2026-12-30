@@ -17,6 +17,7 @@ var target: CharacterBody2D = null
 @onready var motor: CharacterMotorComponent = %CharacterMotorComponent
 @onready var knockback: KnockbackComponent = %KnockbackComponent
 @onready var hit_stun: HitStunComponent = %HitStunComponent
+@onready var invulnerability: InvulnerabilityComponent = %InvulnerabilityComponent
 
 func _ready() -> void:
 	health.health_changed.connect(_on_hp_change)
@@ -69,6 +70,12 @@ func _on_hit_received(other_hitbox: HitboxComponent) -> void:
 	health.damage(other_hitbox.damage)
 
 	var attacker := other_hitbox.get_source_body()
+	
+	# If not alive stop invulnerability, knockback and hitstun
+	if not health.isAlive(): return
+
+	# Start the invulnerability period.
+	invulnerability.start_invulnerability_timer()
 
 	if is_instance_valid(attacker):
 		var horizontal_direction := signf(
