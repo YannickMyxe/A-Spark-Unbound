@@ -37,7 +37,13 @@ func _ready() -> void:
 func attack() -> void
 
 func playAnimation(animation_name: StringName) -> void:
-	animation.play(animation_name, -1.0, speed_multiplier)
+	var playback_speed := (
+			speed_multiplier * definition.attack_speed_multiplier
+	)
+
+	print("Playing attack at speed: ", playback_speed)
+	
+	animation.play(animation_name, -1.0, playback_speed)
 	pass
 
 func _on_animation_finished(animation_name: StringName) -> void:
