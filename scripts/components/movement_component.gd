@@ -7,16 +7,22 @@ class_name MovementComponent extends Node
 @export var gravity_multiplier: float = 1.0
 @export var allow_jump := true
 @export var allow_movement := true
-@export var coyote_time: Timer  # Set OneShot to enabled to stop a looping timer
-
-var _coyote_started := false  # If the timer has started
-var _coyote_jumped := false  # if already jumped in coyote time
 
 var direction := Vector2.ZERO
 var wants_to_jump := false
 
+# Coyote Time
+var _coyote_started := false  # If the timer has started
+var _coyote_jumped := false  # if already jumped in coyote time
+@export var coyote_time: Timer  # Set OneShot to enabled to stop a looping timer
+
+# Velocity overrides
 var velocity_override_active := false
 var velocity_override := Vector2.ZERO
+
+# Knockback
+var _knockback_vector := Vector2.ZERO
+var allow_knockback: bool = true
 
 func tick(delta: float) -> void:
 	if body == null:
@@ -51,6 +57,11 @@ func _normal_movement_handler(delta: float) -> void:
 		body.velocity.y = jump_velocity
 		wants_to_jump = false
 		_coyote_jumped = true
+		
+	if allow_knockback:
+		body.velocity += _knockback_vector
+	
+	pass
 
 # Calculates if the player can jump
 func can_jump(is_on_floor: bool) -> bool:
@@ -79,3 +90,10 @@ func set_velocity_override(new_velocity: Vector2) -> void:
 
 func clear_velocity_override() -> void:
 	velocity_override_active = false
+
+func update_knockback(knockback_vector: Vector2) -> bool: 
+	if not allow_knockback: return false
+	
+	_knockback_vector = knockback_vector
+	return true
+		

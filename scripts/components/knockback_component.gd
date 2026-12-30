@@ -1,0 +1,25 @@
+class_name KnockbackComponent extends Node
+
+@export var decay_rate: float = 1200.0
+@export var movementComponent: MovementComponent
+
+var knockback_velocity: Vector2 = Vector2.ZERO
+
+var is_active: bool:
+	get:
+		return knockback_velocity.length_squared() > 1.0
+
+
+func apply_knockback(
+		direction: Vector2,
+		force: float
+) -> void:
+	knockback_velocity = direction.normalized() * force
+
+func update_knockback(delta: float) -> void:
+	knockback_velocity = knockback_velocity.move_toward(
+			Vector2.ZERO,
+			decay_rate * delta
+	)
+	movementComponent.update_knockback(knockback_velocity)
+
