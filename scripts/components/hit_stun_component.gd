@@ -1,7 +1,7 @@
 class_name HitStunComponent
 extends Node
 
-@export var stun_timer: Timer
+@export var stun_timer: Timer # Set to One-shot
 signal hit_stun_expired
 
 func _ready() -> void:
