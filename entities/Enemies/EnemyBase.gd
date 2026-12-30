@@ -104,7 +104,10 @@ func _on_hit_received(other_hitbox: HitboxComponent) -> void:
 func _on_stun_applied() -> void:
 	pass
 
-func spawn_slash_effect(local_position: Vector2) -> void:
+func spawn_slash_effect(
+		local_position: Vector2,
+		lifetime: float
+) -> void:
 	if slash_effect_scene == null:
 		return
 
@@ -121,6 +124,9 @@ func spawn_slash_effect(local_position: Vector2) -> void:
 
 	var attack_pivot := facing.facing_root
 	var direction := facing.facing_direction_vector().x
+
+	# Set lifetime before adding to the scene tree.
+	slash.lifetime = lifetime
 
 	world.add_child(slash)
 

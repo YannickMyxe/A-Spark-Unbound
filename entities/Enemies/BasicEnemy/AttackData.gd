@@ -22,3 +22,6 @@ class_name AttackData extends Resource
 var knockback_strength: float = 300.0
 @export_range(0.0, 2.0, 0.01)
 var hit_stun_duration: float = 0.2
+@export_group("Visual Effects")
+@export_range(0.05, 1.0, 0.01)
+var slash_lifetime: float = 0.16

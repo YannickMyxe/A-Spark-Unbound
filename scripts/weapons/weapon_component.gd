@@ -150,6 +150,10 @@ func spawn_slash_effect() -> void:
 	if is_zero_approx(direction):
 		direction = 1.0
 
+	# Get lifetime from the current attack.
+	if active_attack != null:
+		slash.lifetime = active_attack.slash_lifetime
+
 	# Add it to the world, not the weapon.
 	# This prevents the weapon's 0.28 scale from shrinking the effect.
 	world.add_child(slash)

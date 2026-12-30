@@ -137,6 +137,7 @@ height = 208.0
 
 [node name="WeaponSword" type="Node2D" unique_id=707341829 node_paths=PackedStringArray("animation", "hitbox", "shape")]
 script = ExtResource("1_gpaue")
+speed_multiplier = 2.5
 animation = NodePath("AnimationPlayer")
 hitbox = NodePath("HitboxComponent")
 shape = NodePath("HitboxComponent/CollisionShape2D")

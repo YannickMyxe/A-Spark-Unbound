@@ -1,3 +1,4 @@
+class_name SlashEffect
 extends Line2D
 
 @export var lifetime: float = 0.32
