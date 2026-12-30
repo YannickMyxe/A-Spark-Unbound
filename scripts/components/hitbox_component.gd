@@ -15,9 +15,6 @@ func _on_area_entered(area: Area2D) -> void:
 		return
 
 	var hurtbox := area as HurtboxComponent
-	if hurtbox.invincible:
-		print("Hurtbox is invincible")
-		return
 
 	hurtbox.process_hit(self)
 	hit_detected.emit(hurtbox)

@@ -52,6 +52,7 @@ func _on_hit_damage_player(hit_box: HitboxComponent) -> void:
 	
 	health.damage(hit_box.damage)
 	invulnerability.start_invulnerability_timer()
+	print("Player hit starting invulnerability timer: %s sec" % [invulnerability.invulnerability_timer.wait_time])
 	pass
 
 func _player_died() -> void:

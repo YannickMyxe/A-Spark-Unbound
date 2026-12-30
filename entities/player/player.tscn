@@ -90,6 +90,7 @@ invulnerability_timer = NodePath("InvulnrebilityTimer")
 metadata/_custom_type_script = "uid://butwu3sboijmu"
 
 [node name="InvulnrebilityTimer" type="Timer" parent="InvulnerabilityComponent" unique_id=337876266]
+wait_time = 1.25
 one_shot = true
 
 [node name="PlayerStateMachine" type="Node" parent="." unique_id=900135100 node_paths=PackedStringArray("initial_state")]
