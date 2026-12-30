@@ -36,16 +36,6 @@ func _ready() -> void:
 @abstract
 func attack() -> void
 
-func playAnimation(animation_name: StringName) -> void:
-	var playback_speed := (
-			speed_multiplier * definition.attack_speed_multiplier
-	)
-
-	print("Playing attack at speed: ", playback_speed)
-	
-	animation.play(animation_name, -1.0, playback_speed)
-	pass
-
 func _on_animation_finished(animation_name: StringName) -> void:
 
 	if active_attack == null:
@@ -109,10 +99,16 @@ func use_attack(attack_id: StringName) -> bool:
 	if attack_definition.cooldown > 0.0:
 		cooldowns[attack_id] = attack_definition.cooldown
 
+	var playback_speed := (
+			speed_multiplier * definition.attack_speed_multiplier
+	)
+
+	print("Playing attack at speed: ", playback_speed)
+
 	animation.play(
 			attack_definition.animation_name,
 			-1.0,
-			definition.attack_speed_multiplier
+			playback_speed
 	)
 
 	return true
