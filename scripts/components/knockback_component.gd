@@ -14,7 +14,10 @@ func apply_knockback(
 		direction: Vector2,
 		force: float
 ) -> void:
+	if direction.is_zero_approx(): return
+	
 	knockback_velocity = direction.normalized() * force
+	pass
 
 func update_knockback(delta: float) -> void:
 	knockback_velocity = knockback_velocity.move_toward(
@@ -22,4 +25,4 @@ func update_knockback(delta: float) -> void:
 			decay_rate * delta
 	)
 	movement_component.update_knockback(knockback_velocity)
-
+	pass
